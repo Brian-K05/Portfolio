@@ -142,7 +142,11 @@ const jsonLd = {
   .hero__index a { display: block; padding: var(--s-4) 0 var(--s-5); font: 500 var(--t-label)/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--graphite); border-top: 2px solid transparent; margin-top: -1.5px; transition: color var(--d-1) var(--ease), border-color var(--d-1) var(--ease); }
   .hero__index a span { color: var(--ink); }
   .hero__index a:hover { color: var(--ink); border-color: var(--signal); }
-  @media (max-width: 1023px) {
+  @media (min-width: 1280px) and (max-width: 1439px) {
+    .hero__copy { grid-column: 1 / span 9; }
+    .hero__art { grid-column: 10 / -1; }
+  }
+  @media (max-width: 1279px) {
     .hero__copy { grid-column: 1 / -1; }
     .hero__art { display: none; }
   }

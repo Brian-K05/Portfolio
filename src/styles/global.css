@@ -68,3 +68,6 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* WCAG 2.2 target size: standalone small links get at least 24px of height */
+.label a { display: inline-block; padding-block: 6px; }

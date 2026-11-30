@@ -101,9 +101,6 @@ const stages = [
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
   const root = document.querySelector<HTMLElement>('[data-mp]');
   if (root) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -121,15 +118,15 @@ const stages = [
     const rail = root.querySelector<HTMLElement>('.mp__rail');
     const vb = svg.viewBox.baseVal;
 
-    // snap nodes onto the path; record their fraction along it
-    const at = nodes.map((n) => {
+    // snap nodes onto the path; record their fraction along it (desktop only: the SVG is hidden on mobile)
+    const at = mobile ? [] : nodes.map((n) => {
       const tx = (parseFloat(n.style.left) / 100) * vb.width;
       const ty = (parseFloat(n.style.top) / 100) * vb.height;
       let best = 0, bd = Infinity;
-      for (let s = 0; s <= 600; s++) {
-        const p = base.getPointAtLength((L * s) / 600);
+      for (let s = 0; s <= 200; s++) {
+        const p = base.getPointAtLength((L * s) / 200);
         const dd = (p.x - tx) ** 2 + (p.y - ty) ** 2;
-        if (dd < bd) { bd = dd; best = (L * s) / 600; }
+        if (dd < bd) { bd = dd; best = (L * s) / 200; }
       }
       const p = base.getPointAtLength(best);
       n.style.left = `${(p.x / vb.width) * 100}%`;
@@ -169,15 +166,23 @@ const stages = [
     if (reduce) {
       render(1);
     } else {
-      gsap.registerPlugin(ScrollTrigger);
       render(0.04);
-      ScrollTrigger.create({
-        trigger: mobile ? root.querySelector('.mp__list')! : root.querySelector('.mp__scroll')!,
-        start: mobile ? 'top 75%' : 'top 72px',
-        end: mobile ? 'bottom 60%' : 'bottom bottom',
-        scrub: true,
-        onUpdate: (st) => render(Math.max(0.04, st.progress))
-      });
+      // Load GSAP only when the section is near the viewport, so it never blocks first load.
+      const start = async () => {
+        const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.create({
+          trigger: mobile ? root.querySelector('.mp__list')! : root.querySelector('.mp__scroll')!,
+          start: mobile ? 'top 75%' : 'top 72px',
+          end: mobile ? 'bottom 60%' : 'bottom bottom',
+          scrub: true,
+          onUpdate: (st) => render(Math.max(0.04, st.progress))
+        });
+      };
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+      }, { rootMargin: '800px 0px' });
+      io.observe(root);
     }
   }
 </script>
