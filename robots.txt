@@ -5,6 +5,6 @@ Disallow: /admin.js
 Disallow: /admin.css
 Disallow: /ADMIN_README.md
 Disallow: /resume.html
-Disallow: /resume-ats.html
+Disallow: /resume/
 
 Sitemap: https://brian-k05.github.io/Portfolio/sitemap.xml

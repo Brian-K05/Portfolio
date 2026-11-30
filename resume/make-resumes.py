@@ -1,11 +1,13 @@
 """Master source for the three resume variants. Edit facts HERE, then run:
-    python make-resumes.py
-Outputs HTML only; PDFs are printed from the HTML with headless Chrome.
-Every claim below is recorded in RESUME-VALIDATION-REGISTER.md.
+    python resume/make-resumes.py
+Writes the HTML into resume/ and prints the PDFs to the repo root with headless Chrome.
+Past versions live in git history. Validation notes are kept locally in _build-sprint/.
 """
+import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+HERE = Path(__file__).parent
+ROOT = HERE.parent
 
 CSS = """
         body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.2; color: #1a1a1a; max-width: 760px; margin: 0 auto; padding: 0; }
@@ -149,7 +151,17 @@ VA = page(
     projects_h="Selected Projects",
 )
 
-(ROOT / "Brian-Kyle-Salor-Resume-Editable.html").write_text(DEV, encoding="utf-8")
-(ROOT / "resume-ats-ai.html").write_text(AI, encoding="utf-8")
-(ROOT / "resume-ats-va.html").write_text(VA, encoding="utf-8")
-print("wrote 3 HTML variants")
+OUT = [
+    ("software-developer.html", DEV, "Brian-Kyle-Salor-Software-Developer-Resume.pdf"),
+    ("ai-automation.html", AI, "Brian-Kyle-Salor-AI-Automation-Resume.pdf"),
+    ("technical-va.html", VA, "Brian-Kyle-Salor-Technical-VA-Resume.pdf"),
+]
+CHROME = next((c for c in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                           r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe") if Path(c).exists()), None)
+for html_name, html, pdf_name in OUT:
+    (HERE / html_name).write_text(html, encoding="utf-8")
+    if CHROME:
+        subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--print-to-pdf={ROOT / pdf_name}", (HERE / html_name).as_uri()],
+                       check=True, capture_output=True)
+print("wrote 3 HTML variants" + (" and 3 PDFs" if CHROME else " (no Chrome found: print PDFs manually)"))
