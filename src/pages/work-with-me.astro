@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Diagram from '../components/Diagram.astro';
+import { u } from '../lib/url';
+
+const offers = [
+  { t: 'Customer chats that answer themselves', p: "Messenger replies that use your own product information, with orders going straight into your system.", proof: 'Apexed', href: '/work/apexed/', dg: 'wwm-chat' },
+  { t: 'Follow-ups that send themselves', p: 'Email, SMS and spreadsheet updates triggered by changes in your records, instead of someone remembering.', proof: 'Machica', href: '/work/machica/', dg: 'wwm-follow' },
+  { t: 'One system for the work you track by hand', p: 'Bookings, requests or records in one web app, with roles and a clear status for every item.', proof: 'DeskFlow · SlotBook', href: '/work/public-builds/', dg: 'wwm-system' }
+];
+const steps = [
+  { t: 'Call', p: 'We talk through the workflow and what is slowing it down.' },
+  { t: 'Written scope', p: 'You get a short written scope: what will be built and what will not.' },
+  { t: 'Weekly build steps', p: 'I build in weekly steps you can see and try.' },
+  { t: 'Handover', p: 'You get the working system and notes on how to run it.' }
+];
+---
+<Base
+  title="Work with me — integrations and automation for small businesses · Brian Kyle Salor"
+  description="Messenger chat automation, email and SMS follow-ups, and simple business systems for small businesses, built by Brian Kyle Salor."
+  current="wwm"
+  image="/og/work-with-me.png"
+>
+  <section class="wrap head">
+    <p class="label">Work with me · small businesses</p>
+    <h1 class="t-h1 head__title">Less copy-paste. More of the business running itself.</h1>
+    <p class="t-lede head__p">I take on small projects that connect the tools you already use, and I'm also open to full-time roles. Every offer below links to work I've actually done.</p>
+  </section>
+
+  <section class="wrap offers" aria-label="What I can build">
+    <ol>
+      {offers.map((o, i) => (
+        <li class="grid offer">
+          <span class="label offer__n">{String(i + 1).padStart(2, '0')}</span>
+          <div class="offer__copy">
+            <h2 class="t-h3">{o.t}</h2>
+            <p>{o.p}</p>
+            <a class="lnk offer__proof" href={u(o.href)}>Proof: {o.proof} <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="offer__dg"><Diagram name={o.dg} tone="paper" /></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how">
+    <div class="chapter"><span class="label label--ink" id="how">How a project runs</span></div>
+    <ol class="steps">
+      {steps.map((s, i) => <li><span class="steps__n">{i + 1}</span><h3 class="t-h3">{s.t}</h3><p class="t-small">{s.p}</p></li>)}
+    </ol>
+    <p class="cta"><a class="btn" href={u('/contact/?intent=project')}>Start a project <span aria-hidden="true">→</span></a></p>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: clamp(48px, 7vw, 104px); padding-bottom: var(--s-8); }
+  .head__title { margin-top: var(--s-5); max-width: 20ch; }
+  .head__p { margin-top: var(--s-6); max-width: 56ch; color: var(--graphite); }
+  .offers ol { list-style: none; border-top: 1.5px solid var(--ink); }
+  .offer { padding: var(--s-7) 0; border-bottom: var(--hairline); align-items: center; row-gap: var(--s-5); }
+  .offer__n { grid-column: 1 / span 1; align-self: start; padding-top: 6px; }
+  .offer__copy { grid-column: 2 / span 5; }
+  .offer__copy p { margin-top: var(--s-3); color: #2A2C30; max-width: 46ch; }
+  .offer__proof { margin-top: var(--s-4); }
+  .offer__dg { grid-column: 8 / -1; max-width: 460px; }
+  @media (max-width: 1023px) { .offer__n, .offer__copy, .offer__dg { grid-column: 1 / -1; } }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .steps li { border-top: 1.5px solid var(--ink); padding-top: var(--s-4); }
+  .steps__n { font: 500 var(--t-label)/1 var(--font-mono); color: var(--graphite); }
+  .steps h3 { margin: var(--s-4) 0 var(--s-2); }
+  @media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); } }
+  @media (max-width: 639px) { .steps { grid-template-columns: 1fr; } }
+  .cta { margin-top: var(--s-8); }
+</style>

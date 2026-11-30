@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+import { person } from '../data/work';
+const next = new URL(u('/contact/?sent=1'), Astro.site).href;
+---
+<Base
+  title="Contact — Brian Kyle Salor, Software Developer"
+  description="Hiring, or have a project? Contact Brian Kyle Salor by email or the form. CV available to download."
+  current="contact"
+  image="/og/contact.png"
+  footerAsk={false}
+>
+  <section class="wrap grid contact">
+    <div class="contact__left">
+      <p class="label">Contact</p>
+      <h1 class="t-h1 contact__title">Hiring, or have a project?</h1>
+      <p class="t-lede contact__p">Send a note with the form, or write to me directly.</p>
+      <ul class="direct">
+        <li><span class="label">Email</span><a href={`mailto:${person.email}`}>{person.email}</a></li>
+        <li><span class="label">LinkedIn</span><a href={person.linkedin} rel="me">linkedin.com/in/briankylesalor</a></li>
+        <li><span class="label">GitHub</span><a href={person.github} rel="me">github.com/Brian-K05</a></li>
+        <li><span class="label">CV</span><a href={u('/' + person.cv)} download>Download PDF</a></li>
+      </ul>
+    </div>
+
+    <div class="contact__right">
+      <p class="sent" role="status" hidden data-sent>Thanks — your message was sent. I'll reply to the email you gave.</p>
+      <form class="form" action="https://formsubmit.co/f8449c711869699f8781e5337dc66716" method="POST" novalidate data-form>
+        <input type="hidden" name="_subject" value="Portfolio enquiry" data-subject />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value={next} />
+        <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <fieldset class="intent">
+          <legend class="label label--ink">I'm writing about</legend>
+          <label><input type="radio" name="intent" value="Hiring" checked /><span>A role I'm hiring for</span></label>
+          <label><input type="radio" name="intent" value="Project" /><span>A project</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-name" class="label label--ink">Name</label>
+          <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" />
+          <p class="err" id="e-name" hidden>Please enter your name.</p>
+        </div>
+        <div class="field">
+          <label for="f-email" class="label label--ink">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" />
+          <p class="err" id="e-email" hidden>Enter a full email address, like name@company.com.</p>
+        </div>
+        <div class="field when-hiring">
+          <label for="f-company" class="label label--ink">Company and role <span class="opt">(optional)</span></label>
+          <input id="f-company" name="company_role" autocomplete="organization" />
+        </div>
+        <div class="field when-project">
+          <label for="f-scope" class="label label--ink">Budget and timeline <span class="opt">(optional)</span></label>
+          <input id="f-scope" name="budget_timeline" />
+        </div>
+        <div class="field">
+          <label for="f-msg" class="label label--ink">Message</label>
+          <textarea id="f-msg" name="message" rows="6" required aria-describedby="e-msg"></textarea>
+          <p class="err" id="e-msg" hidden>Please add a short message.</p>
+        </div>
+        <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>
+        <p class="t-small form__note">Sent through Formsubmit to {person.email}.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { padding-block: clamp(48px, 7vw, 104px) var(--section); row-gap: var(--s-8); }
+  .contact__left { grid-column: 1 / span 5; }
+  .contact__title { margin-top: var(--s-5); max-width: 12ch; }
+  .contact__p { margin-top: var(--s-5); color: var(--graphite); }
+  .direct { list-style: none; margin-top: var(--s-7); border-top: 1.5px solid var(--ink); }
+  .direct li { display: grid; grid-template-columns: 96px 1fr; gap: var(--s-4); align-items: baseline; padding: var(--s-4) 0; border-bottom: var(--hairline); }
+  .direct a { text-decoration: none; border-bottom: 1px solid var(--rule-strong); overflow-wrap: anywhere; }
+  @media (max-width: 479px) { .direct li { grid-template-columns: 1fr; gap: 4px; } }
+  .direct a:hover { color: var(--signal-ink); border-color: var(--signal-ink); }
+  .contact__right { grid-column: 7 / -1; }
+  @media (max-width: 1023px) { .contact__left, .contact__right { grid-column: 1 / -1; } }
+
+  .form { display: grid; gap: var(--s-5); }
+  .intent { border: 0; display: flex; flex-wrap: wrap; gap: 0; }
+  .intent legend { width: 100%; margin-bottom: var(--s-3); }
+  .intent label { position: relative; cursor: pointer; }
+  .intent input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .intent span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid var(--ink); font-weight: 600; font-size: 15px; transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease); }
+  .intent label + label span { border-left: 0; }
+  .intent input:checked + span { background: var(--ink); color: var(--paper); }
+  .intent input:focus-visible + span { box-shadow: var(--focus); }
+  .field { display: grid; gap: var(--s-2); }
+  .field input, .field textarea { font: 400 16px/1.45 var(--font-sans); background: var(--paper-3); border: 1px solid var(--rule-strong); border-radius: 0; padding: 13px 14px; color: var(--ink); width: 100%; }
+  .field textarea { resize: vertical; min-height: 140px; }
+  .field input:focus, .field textarea:focus { outline: 0; border-color: var(--ink); box-shadow: var(--focus); }
+  .field [aria-invalid='true'] { border-color: var(--signal-ink); }
+  .err { font-size: var(--t-small); color: var(--signal-ink); }
+  .opt { text-transform: none; letter-spacing: 0; color: var(--graphite); font-family: var(--font-sans); }
+  .form:has(input[value='Hiring']:checked) .when-project { display: none; }
+  .form:has(input[value='Project']:checked) .when-hiring { display: none; }
+  .form .btn { justify-self: start; }
+  .form__note { margin-top: calc(var(--s-2) * -1); }
+  .sent { border-left: 2px solid var(--signal); padding: var(--s-4); background: var(--paper-2); margin-bottom: var(--s-6); font-weight: 600; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    if (params.get('intent') === 'project') (form.querySelector('input[value="Project"]') as HTMLInputElement).checked = true;
+    if (params.get('sent') === '1') document.querySelector<HTMLElement>('[data-sent]')!.hidden = false;
+    const subject = form.querySelector<HTMLInputElement>('[data-subject]')!;
+    const setSubject = () => {
+      const v = (form.querySelector('input[name="intent"]:checked') as HTMLInputElement).value;
+      subject.value = v === 'Project' ? 'Project enquiry (portfolio)' : 'Hiring enquiry (portfolio)';
+    };
+    form.addEventListener('change', setSubject); setSubject();
+    const checks: [string, (el: HTMLInputElement | HTMLTextAreaElement) => boolean][] = [
+      ['f-name', (el) => el.value.trim().length > 0],
+      ['f-email', (el) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())],
+      ['f-msg', (el) => el.value.trim().length > 0]
+    ];
+    const validate = (id: string, ok: (el: any) => boolean) => {
+      const el = document.getElementById(id) as HTMLInputElement;
+      const err = document.getElementById(id.replace('f-', 'e-'))!;
+      const valid = ok(el);
+      el.setAttribute('aria-invalid', String(!valid)); err.hidden = valid;
+      return valid;
+    };
+    checks.forEach(([id, ok]) => document.getElementById(id)!.addEventListener('blur', () => validate(id, ok)));
+    form.addEventListener('submit', (e) => {
+      const results = checks.map(([id, ok]) => validate(id, ok));
+      const first = results.indexOf(false);
+      if (first > -1) { e.preventDefault(); document.getElementById(checks[first][0])!.focus(); }
+    });
+  }
+</script>

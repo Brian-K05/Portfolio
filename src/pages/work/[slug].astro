@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Diagram from '../../components/Diagram.astro';
+import { u } from '../../lib/url';
+import { work } from '../../data/work';
+import { cases } from '../../data/cases';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const c = cases.find((x) => x.slug === slug)!;
+const w = work.find((x) => x.slug === slug)!;
+const order = work.map((x) => x.slug);
+const idx = order.indexOf(slug!);
+const next = work[(idx + 1) % work.length];
+const sections = [
+  { key: 'problem', title: 'The problem', body: [c.problem], list: false },
+  { key: 'built', title: 'What I built', body: c.built, list: true },
+  { key: 'pieces', title: 'How it fits together', body: c.pieces, list: true },
+  { key: 'reliability', title: 'Reliability', body: c.reliability, list: true },
+  { key: 'outcome', title: 'Status and outcome', body: c.outcome, list: true }
+].filter((s) => s.body.length);
+---
+<Base
+  title={`${w.title} — case study · Brian Kyle Salor`}
+  description={`${w.summary} ${c.statusLine}`}
+  current="work"
+  image={`/og/${slug}.png`}
+>
+  <link slot="head" rel="preload" href={u('/fonts/newsreader-normal-400-500.woff2')} as="font" type="font/woff2" crossorigin />
+  <header class="cover on-ink">
+    <div class="wrap grid cover__grid">
+      <div class="cover__copy">
+        <p class="label"><a href={u('/work/')}>Work</a> / Case {String(idx + 1).padStart(2, '0')} · {w.kindLabel} · {w.period}</p>
+        <h1 class="t-h1 cover__title">{w.title}</h1>
+        <p class="t-sub cover__sum">{w.summary}</p>
+        <p class="cover__tags">{w.status.map((s) => <span class="tag">{s}</span>)}</p>
+      </div>
+      <div class="cover__art"><Diagram name={c.diagram} caption={c.diagramLabel} /></div>
+    </div>
+  </header>
+
+  <div class="wrap grid body">
+    <aside class="facts" aria-label="Project facts">
+      <dl>
+        <div><dt class="label">Role</dt><dd>{c.role}</dd></div>
+        <div><dt class="label">Team</dt><dd>{c.team}</dd></div>
+        <div><dt class="label">Stack</dt><dd>{c.stack.join(' · ')}</dd></div>
+        <div><dt class="label">Status</dt><dd>{c.statusLine}</dd></div>
+      </dl>
+    </aside>
+    <article class="read">
+      {sections.map((s, i) => (
+        <section class="read__sec" aria-labelledby={`s-${s.key}`}>
+          <h2 id={`s-${s.key}`} class="label label--ink">{String(i + 1).padStart(2, '0')} · {s.title}</h2>
+          {s.list ? <ul>{s.body.map((t) => <li>{t}</li>)}</ul> : <p>{s.body[0]}</p>}
+        </section>
+      ))}
+    </article>
+    <aside class="note" aria-label="Not claimed">
+      <p class="label label--ink">Not claimed</p>
+      <ul>{c.notClaimed.map((n) => <li>{n}</li>)}</ul>
+    </aside>
+  </div>
+
+  <nav class="wrap nextcase" aria-label="Next case">
+    <a href={u(`/work/${next.slug}/`)} class="nextcase__link">
+      <span class="label">Next</span>
+      <span class="nextcase__title">{next.title}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <p class="nextcase__alt"><a class="lnk" href={u('/work/')}>All work</a></p>
+  </nav>
+</Base>
+
+<style is:global>
+  @font-face { font-family: "Newsreader"; src: url("/Portfolio/fonts/newsreader-normal-400-500.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+</style>
+<style>
+  .cover { padding-block: clamp(56px, 8vw, 112px); }
+  .cover__grid { align-items: end; row-gap: var(--s-8); }
+  .cover__copy { grid-column: 1 / span 6; }
+  .cover__copy .label a { color: var(--inv-text); }
+  .cover__title { margin: var(--s-5) 0 var(--s-4); font-size: clamp(3rem, 2rem + 4.4vw, 5.5rem); }
+  .cover__sum { color: var(--inv-mute); max-width: 30ch; }
+  .cover__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-6); }
+  .cover__art { grid-column: 8 / -1; }
+  @media (max-width: 1023px) { .cover__copy, .cover__art { grid-column: 1 / -1; } }
+
+  .body { padding-block: var(--s-9) var(--s-9); row-gap: var(--s-7); align-items: start; }
+  .facts { grid-column: 1 / span 3; position: sticky; top: 104px; }
+  .facts dl > div { padding: var(--s-4) 0; border-top: var(--hairline); }
+  .facts dd { margin-top: 6px; font-size: var(--t-small); line-height: 1.5; }
+  .read { grid-column: 4 / span 6; font-family: var(--font-read); font-size: var(--t-read); line-height: 1.6; }
+  .read__sec + .read__sec { margin-top: var(--s-8); }
+  .read__sec h2 { margin-bottom: var(--s-4); padding-bottom: var(--s-3); border-bottom: var(--hairline); }
+  .read p { max-width: var(--measure); }
+  .read ul { list-style: none; max-width: var(--measure); }
+  .read li { position: relative; padding-left: 26px; }
+  .read li + li { margin-top: var(--s-4); }
+  .read li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); }
+  .note { grid-column: 10 / -1; border-left: 2px solid var(--signal); padding-left: var(--s-4); position: sticky; top: 104px; }
+  .note ul { list-style: none; margin-top: var(--s-3); }
+  .note li { font-size: var(--t-small); line-height: 1.5; color: var(--graphite); }
+  .note li + li { margin-top: var(--s-3); }
+  @media (max-width: 1279px) { .facts { grid-column: 1 / span 3; } .read { grid-column: 4 / -1; } .note { grid-column: 4 / -1; position: static; } }
+  @media (max-width: 1023px) { .facts, .read, .note { grid-column: 1 / -1; position: static; } }
+
+  .nextcase { padding-bottom: var(--section); }
+  .nextcase__link { display: grid; grid-template-columns: 72px 1fr 24px; align-items: baseline; gap: var(--gutter); padding: var(--s-6) 0; border-top: 1.5px solid var(--ink); border-bottom: var(--hairline); text-decoration: none; }
+  .nextcase__title { font-size: var(--t-h2); font-weight: 700; letter-spacing: -.035em; transition: color var(--d-1) var(--ease); }
+  .nextcase__link:hover .nextcase__title { color: var(--signal-ink); }
+  .nextcase__alt { margin-top: var(--s-5); }
+</style>

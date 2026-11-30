@@ -1,0 +1,25 @@
+---
+import { path } from '../data/work';
+interface Props { level?: 'h3' | 'h4' }
+const { level = 'h3' } = Astro.props;
+const H = level;
+---
+<ol class="tl">
+  {path.map((p) => (
+    <li class:list={[p.now && 'now']}>
+      <span class="label">{p.when}</span>
+      <H class="tl__t">{p.title}</H>
+      <p class="t-small">{p.note}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .tl { list-style: none; position: relative; padding-left: 40px; margin-top: 4px; }
+  .tl::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; border-left: var(--line) solid var(--ink); }
+  .tl li { position: relative; padding-bottom: var(--s-6); }
+  .tl li:last-child { padding-bottom: 0; }
+  .tl li::before { content: ""; position: absolute; left: -40px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+  .tl li.now::before { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 5px var(--signal-wash); }
+  .tl__t { font-size: 19px; font-weight: 600; letter-spacing: -.01em; margin-top: 2px; }
+</style>

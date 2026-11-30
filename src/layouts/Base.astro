@@ -11,8 +11,9 @@ interface Props {
   current?: string;
   image?: string;
   jsonLd?: Record<string, unknown>;
+  footerAsk?: boolean;
 }
-const { title, description, current, image = '/og-card.png', jsonLd } = Astro.props;
+const { title, description, current, image = '/og/home.png', jsonLd, footerAsk = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(u(image), Astro.site).href;
 ---
@@ -26,6 +27,7 @@ const ogImage = new URL(u(image), Astro.site).href;
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#EFEEE9" />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={u('/sitemap.xml')} />
     <link rel="preload" href={u('/fonts/schibsted-normal-400-800.woff2')} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -36,6 +38,7 @@ const ogImage = new URL(u(image), Astro.site).href;
     <meta name="author" content={person.name} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +46,6 @@ const ogImage = new URL(u(image), Astro.site).href;
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer ask={footerAsk} />
   </body>
 </html>

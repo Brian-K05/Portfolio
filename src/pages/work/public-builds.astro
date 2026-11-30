@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import { u } from '../../lib/url';
+import { builds } from '../../data/cases';
+---
+<Base
+  title="Public builds — SlotBook, DeskFlow, PaperOut · Brian Kyle Salor"
+  description="Three public builds with source on GitHub: DeskFlow (live), SlotBook and PaperOut. Real screenshots from local runs with demo data."
+  current="work"
+  image="/og/public-builds.png"
+>
+  <section class="wrap head">
+    <p class="label"><a href={u('/work/')}>Work</a> / Public builds</p>
+    <h1 class="t-h1 head__title">Three small systems, built in the open.</h1>
+    <p class="t-lede head__note">Each one solves a single workflow end to end. The source is on GitHub. Screenshots are from local runs with demo data only.</p>
+  </section>
+
+  {builds.map((b, i) => (
+    <section class="wrap build" aria-labelledby={`b-${i}`}>
+      <div class="grid build__grid">
+        <div class="build__copy">
+          <p class="label">{String(i + 1).padStart(2, '0')} · {b.stack.join(' · ')}</p>
+          <h2 id={`b-${i}`} class="t-h2 build__title">{b.name}</h2>
+          <p class="t-lede build__what">{b.what}</p>
+          <ul class="build__pts">{b.points.map((p) => <li>{p}</li>)}</ul>
+          <p class="build__links">
+            {b.live && <a class="btn btn--sm" href={b.live} rel="noopener">Open live demo <span aria-hidden="true">↗</span></a>}
+            <a class="lnk" href={b.source} rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+          {b.live && <p class="t-small build__warn">Free hosting: the first load after idle can take about a minute.</p>}
+        </div>
+        <figure class="build__shot">
+          {b.shot ? (
+            <>
+              <div class="frame"><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>{b.shot.caption}</span></div>
+                <img src={u(b.shot.src)} alt={b.shot.alt} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></div>
+              <figcaption class="label">Real screenshot · local run · demo data</figcaption>
+            </>
+          ) : (
+            <div class="frame frame--empty"><span class="label">Source only</span></div>
+          )}
+        </figure>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .head { padding-top: clamp(48px, 7vw, 104px); padding-bottom: var(--s-8); }
+  .head .label a { color: inherit; }
+  .head__title { margin-top: var(--s-5); max-width: 18ch; }
+  .head__note { margin-top: var(--s-5); max-width: 54ch; color: var(--graphite); }
+  .build { padding-block: var(--s-9); border-top: var(--hairline); }
+  .build:last-of-type { padding-bottom: var(--section); }
+  .build__grid { row-gap: var(--s-7); align-items: start; }
+  .build__copy { grid-column: 1 / span 4; }
+  .build__title { margin: var(--s-4) 0 var(--s-3); }
+  .build__what { color: #2A2C30; }
+  .build__pts { list-style: none; margin-top: var(--s-5); border-top: var(--hairline); }
+  .build__pts li { padding: var(--s-3) 0; border-bottom: var(--hairline); font-size: var(--t-small); line-height: 1.5; }
+  .build__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin-top: var(--s-6); }
+  .build__warn { margin-top: var(--s-3); }
+  .build__shot { grid-column: 6 / -1; }
+  .frame { border: 1px solid var(--ink); background: var(--paper-3); }
+  .frame__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-bottom: 1px solid var(--ink); font: 500 10px var(--font-mono); letter-spacing: .08em; color: var(--graphite); text-transform: uppercase; }
+  .frame__bar i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--ink); }
+  .frame__bar span { margin-left: 10px; }
+  .frame img { width: 100%; height: auto; }
+  .frame--empty { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--paper-2); border-style: dashed; border-color: var(--rule-strong); }
+  .build__shot figcaption { margin-top: var(--s-3); }
+  @media (max-width: 1023px) { .build__copy, .build__shot { grid-column: 1 / -1; } }
+</style>

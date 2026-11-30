@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import { u } from '../lib/url';
+import { person } from '../data/work';
+
+const principles = [
+  { t: 'Start from the workflow, not the stack.', p: 'At Machica, email, SMS and spreadsheet automation took over routine office updates.' },
+  { t: 'Make failures recoverable.', p: 'At Apexed, failed scheduled posts can be retried and order receipts can be resent.' },
+  { t: 'Say what is not done.', p: 'Every case study lists what it does not claim, and unfinished work is labelled in progress.' }
+];
+const webinars = [
+  'Organizer — Hexagonal Architecture webinar, Leyte Normal University (Nov 2025)',
+  'AI and Machine Learning in Weather Forecasting — participation (Nov 2025)',
+  'Intellectual Property Orientation — participation (Oct 2024)',
+  'Digital Safety: deepfake and scam recognition — participation',
+  'Digital Defense and No-Code Dev — participation',
+  'DIGITS General Assembly: Emerging Digital Technologies (2022)'
+];
+---
+<Base
+  title="About — Brian Kyle Salor, Software Developer in Taguig"
+  description="Brian Kyle Salor: software developer, BSIT Leyte Normal University (2026). Internship at Machica Firm, contract work at Apexed, and independent projects."
+  current="about"
+  image="/og/about.png"
+>
+  <section class="wrap head">
+    <div class="grid head__grid">
+      <div class="head__copy">
+        <p class="label">About</p>
+        <h1 class="t-h1 head__title">Software developer, based in Taguig.</h1>
+        <p class="t-lede head__p">I build the backend and integrations that let a business run on software: APIs, data models, Messenger and email or SMS automation, and AI that answers from the business's own information.</p>
+      </div>
+      <div class="plate" aria-hidden="true">
+        <p class="plate__name">Brian<br>Kyle<br>Salor<span>.</span></p>
+        <p class="label plate__meta">14.52° N · 121.05° E — Taguig, PH</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid two">
+      <div class="two__a">
+        <div class="chapter"><span class="label label--ink">The path</span></div>
+        <Timeline level="h3" />
+        <p class="two__cv"><a class="btn" href={u('/' + person.cv)} download>Download CV <span aria-hidden="true">↓</span></a></p>
+      </div>
+      <div class="two__b">
+        <div class="chapter"><span class="label label--ink">How I work</span></div>
+        <ol class="princ">
+          {principles.map((x, i) => (
+            <li><span class="label">{String(i + 1).padStart(2, '0')}</span><h3 class="t-h3">{x.t}</h3><p>{x.p}</p></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="edu">
+    <div class="chapter"><span class="label label--ink" id="edu">Education and certificates</span></div>
+    <ul class="creds">
+      <li><span class="creds__t">BSIT, Leyte Normal University</span><span class="t-small">Competence in Practicum Award</span><span class="label">2022 – June 2026</span></li>
+      <li><span class="creds__t">TESDA Computer Systems Servicing NC II</span><span class="t-small">National certificate</span><span class="label">Certificate</span></li>
+      <li><span class="creds__t">Machica Firm internship</span><span class="t-small">Completion certificate · 486 hours</span><span class="label">2026</span></li>
+    </ul>
+    <details class="more">
+      <summary>Webinars and orientations ({webinars.length})</summary>
+      <ul>{webinars.map((w) => <li class="t-small">{w}</li>)}</ul>
+    </details>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: clamp(48px, 7vw, 104px); }
+  .head__grid { row-gap: var(--s-8); align-items: end; }
+  .head__copy { grid-column: 1 / span 7; }
+  .head__title { margin-top: var(--s-5); }
+  .head__p { margin-top: var(--s-6); max-width: 52ch; color: #2A2C30; }
+  .plate { grid-column: 9 / -1; border-top: 1.5px solid var(--ink); border-bottom: var(--hairline); padding: var(--s-5) 0; }
+  .plate__name { font-size: clamp(3rem, 2rem + 3vw, 4.75rem); font-weight: 800; line-height: .9; letter-spacing: -.05em; }
+  .plate__name span { color: var(--signal); }
+  .plate__meta { margin-top: var(--s-5); }
+  @media (max-width: 1023px) { .head__copy, .plate { grid-column: 1 / -1; } }
+  .two { row-gap: var(--s-9); }
+  .two__a { grid-column: 1 / span 5; }
+  .two__b { grid-column: 7 / -1; }
+  .two__cv { margin-top: var(--s-7); }
+  .princ { list-style: none; }
+  .princ li { padding: var(--s-5) 0; border-top: var(--hairline); }
+  .princ h3 { margin: var(--s-3) 0 var(--s-2); }
+  .princ p { color: var(--graphite); max-width: 48ch; }
+  @media (max-width: 1023px) { .two__a, .two__b { grid-column: 1 / -1; } }
+  .creds { list-style: none; border-top: 1.5px solid var(--ink); }
+  .creds li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: var(--gutter); align-items: baseline; padding: var(--s-5) 0; border-bottom: var(--hairline); }
+  .creds__t { font-size: var(--t-h3); font-weight: 600; letter-spacing: -.02em; }
+  @media (max-width: 767px) { .creds li { grid-template-columns: 1fr; gap: 4px; } }
+  .more { margin-top: var(--s-6); }
+  .more summary { cursor: pointer; font-weight: 600; padding: var(--s-3) 0; min-height: 44px; display: flex; align-items: center; gap: var(--s-3); list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: "+"; font-family: var(--font-mono); width: 20px; }
+  .more[open] summary::before { content: "−"; }
+  .more ul { list-style: none; margin-top: var(--s-3); border-top: var(--hairline); }
+  .more li { padding: var(--s-3) 0; border-bottom: var(--hairline); }
+</style>

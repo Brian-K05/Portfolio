@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkRows from '../../components/WorkRows.astro';
+import { work } from '../../data/work';
+---
+<Base
+  title="Work — Brian Kyle Salor, Software Developer"
+  description="Contract, internship, client and independent projects by Brian Kyle Salor: Messenger and RAG integration, workflow automation, and web and mobile apps."
+  current="work"
+  image="/og/work.png"
+>
+  <section class="wrap head">
+    <div class="grid">
+      <div class="head__copy">
+        <p class="label">Work · {work.length} entries</p>
+        <h1 class="t-h1 head__title">The work, strongest evidence first.</h1>
+      </div>
+      <p class="t-lede head__note">Contract, internship, client and independent projects. Private work is shown with original diagrams; public builds link to their source.</p>
+    </div>
+  </section>
+  <section class="wrap list" aria-label="Projects">
+    <WorkRows items={work} wide />
+    <p class="t-small list__key">Ordered by how much each project shows about real work, not by date.</p>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: clamp(48px, 7vw, 104px); }
+  .head__copy { grid-column: 1 / span 7; }
+  .head__title { margin-top: var(--s-5); }
+  .head__note { grid-column: 9 / -1; align-self: end; color: var(--graphite); }
+  .list { padding-block: var(--s-8) var(--section); }
+  .list__key { margin-top: var(--s-5); }
+  @media (max-width: 1023px) { .head__copy, .head__note { grid-column: 1 / -1; } .head__note { margin-top: var(--s-5); } }
+</style>

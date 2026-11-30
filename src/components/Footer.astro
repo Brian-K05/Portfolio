@@ -1,18 +1,20 @@
 ---
 import { u } from '../lib/url';
 import { person } from '../data/work';
+interface Props { ask?: boolean }
+const { ask = true } = Astro.props;
 ---
-<footer class="foot on-ink" id="contact">
+<footer class:list={['foot on-ink', !ask && 'foot--compact']} id="contact">
   <div class="wrap">
     <div class="grid foot__top">
-      <div class="foot__ask">
-        <p class="label">05 · The opportunity</p>
+      {ask && <div class="foot__ask">
+        <p class="label">Next step</p>
         <p class="t-h1 foot__q">Hiring, or have a project?</p>
         <div class="foot__ctas">
           <a class="btn btn--light" href={u('/' + person.cv)} download>Download CV <span aria-hidden="true">↓</span></a>
           <a class="lnk" href={u('/contact/')}>Start a project <span aria-hidden="true">→</span></a>
         </div>
-      </div>
+      </div>}
       <div class="foot__direct">
         <p class="label">Direct</p>
         <ul>
@@ -37,6 +39,9 @@ import { person } from '../data/work';
   .foot__q { margin-top: var(--s-5); max-width: 14ch; }
   .foot__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-6); margin-top: var(--s-7); }
   .foot__direct { grid-column: 10 / -1; }
+  .foot--compact { padding-top: var(--s-8); }
+  .foot--compact .foot__direct { grid-column: 1 / -1; }
+  .foot--compact .foot__direct ul { display: flex; flex-wrap: wrap; gap: var(--s-6); }
   .foot__direct ul { list-style: none; margin-top: var(--s-4); }
   .foot__direct li a { display: inline-block; padding: 6px 0; text-decoration: none; border-bottom: 1px solid var(--inv-rule); }
   .foot__direct li a:hover { border-color: var(--inv-text); }
