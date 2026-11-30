@@ -1,4 +1,4 @@
-"""Master source for the three resume variants. Edit facts HERE, then run:
+"""Master source for the two resume variants. Edit facts HERE, then run:
     python resume/make-resumes.py
 Writes the HTML into resume/ and prints the PDFs to the repo root with headless Chrome.
 Past versions live in git history. Validation notes are kept locally in _build-sprint/.
@@ -122,36 +122,6 @@ DEV = page(
     [MACHICA_LEAD, MACHICA_SUPPORT],
 )
 
-AI = page(
-    "Brian Kyle L. Salor — AI Integration & Automation Developer",
-    "AI Integration &amp; Automation Developer | Messenger, RAG &amp; LLM APIs",
-    "Developer focused on applied AI integration and business automation (LLM APIs and RAG, not model training). Built Meta Messenger and Facebook Page integrations, Qdrant-based RAG, and LLM-powered customer chat on a startup point-of-sale platform, and automated email, SMS, and spreadsheet workflows for an insurance system during a 486-hour internship. BSIT, June 2026.",
-    [("AI &amp; Automation", "RAG, LLM API Integration (OpenAI, DeepSeek, Gemini), Meta Messenger &amp; Graph API, Webhooks, Workflow Automation, MediaPipe, TensorFlow Lite"),
-     ("Backend &amp; APIs", "Node.js, Express, Laravel, REST APIs, Supabase Edge Functions"),
-     ("Databases", "Qdrant (vector), PostgreSQL, Supabase, MySQL, SQLite"),
-     ("Languages", "TypeScript, JavaScript, Python, PHP, Kotlin"),
-     ("Frontend &amp; Mobile", "React, Next.js, React Native, Expo"),
-     ("Tools", "Git, GitHub, Render, Railway, Debugging, Software Testing")],
-    [APEXED["team"], APEXED["rag"], APEXED["worker"], APEXED["meta"]],
-    [MACHICA_LEAD, MACHICA_SUPPORT],
-)
-
-# Technical VA: shorter body, admin skills kept from the earlier VA resume.
-VA = page(
-    "Brian Kyle L. Salor — Technical Virtual Assistant",
-    "Technical Virtual Assistant | Business Automation &amp; Web Support",
-    "Technical virtual assistant with a software background: business automation, API integrations, spreadsheet and document workflows, and desktop and printer support. Helped build Messenger-based customer chat and order automation for a startup point-of-sale platform, and email, SMS, and spreadsheet automation for an insurance office. English: strongest in writing, conversational in speaking. Open to remote, hybrid, or onsite work; based in Taguig, Philippines.",
-    [("Admin &amp; Operations", "Inbox and calendar management, documents, follow-ups, data entry, spreadsheets, simple SOPs"),
-     ("Tools", "Google Workspace, Microsoft Office, Canva, Slack, Zoom"),
-     ("Automation &amp; Integration", "Meta Messenger, email/SMS automation, spreadsheet reporting, REST APIs, RAG chat assistants"),
-     ("Build", "Node.js, Laravel, Python, React, Supabase, MySQL, Git/GitHub"),
-     ("Technical Support", "Desktop and printer support (TESDA Computer Systems Servicing NC II)")],
-    [APEXED["team"], APEXED["meta"], APEXED["worker"]],
-    [MACHICA_LEAD, MACHICA_SUPPORT],
-    projects_h="Selected Projects",
-)
-
-
 # General entry-level: IT graduate for support, admin, data, and operations roles (including non-IT).
 GEN_BODY = """    <h2>Professional Summary</h2>
     <p>Information Technology graduate (BSIT, June 2026) with a 486-hour internship, hands-on technical support experience, and practical office tools. Provided desktop and printer support, led the build of an insurance workflow system used by office staff, and worked on a startup customer-chat platform. Available for onsite, hybrid, or remote work. English: strongest in writing, conversational in speaking.</p>
@@ -200,8 +170,6 @@ GEN = f"""<!DOCTYPE html>
 
 OUT = [
     ("software-developer.html", DEV, "Brian-Kyle-Salor-Software-Developer-Resume.pdf"),
-    ("ai-automation.html", AI, "Brian-Kyle-Salor-AI-Automation-Resume.pdf"),
-    ("technical-va.html", VA, "Brian-Kyle-Salor-Technical-VA-Resume.pdf"),
     ("general-entry-level.html", GEN, "Brian-Kyle-Salor-General-Resume.pdf"),
 ]
 CHROME = next((c for c in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -212,4 +180,4 @@ for html_name, html, pdf_name in OUT:
         subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                         f"--print-to-pdf={ROOT / pdf_name}", (HERE / html_name).as_uri()],
                        check=True, capture_output=True)
-print("wrote 4 HTML variants" + (" and 4 PDFs" if CHROME else " (no Chrome found: print PDFs manually)"))
+print("wrote 2 HTML variants" + (" and 2 PDFs" if CHROME else " (no Chrome found: print PDFs manually)"))

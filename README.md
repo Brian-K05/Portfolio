@@ -8,4 +8,4 @@ Live demo: [DeskFlow](https://deskflow-w1n5.onrender.com) (Render free plan: fir
 
 Also: Apexed (part-time contract, private source), independent projects (Sign2Text, Towards Safety, CSJS), and a Machica Firm internship (led the intern build with one co-intern; no public URL).
 
-The hiring CV is [`Brian-Kyle-Salor-Software-Developer-Resume.pdf`](Brian-Kyle-Salor-Software-Developer-Resume.pdf). Variants: AI & Automation and Technical VA (`*-Resume.pdf`). Source facts: `resume/make-resumes.py`.
+The hiring CV is [`Brian-Kyle-Salor-Software-Developer-Resume.pdf`](Brian-Kyle-Salor-Software-Developer-Resume.pdf). General entry-level version: [`Brian-Kyle-Salor-General-Resume.pdf`](Brian-Kyle-Salor-General-Resume.pdf). Source facts: `resume/make-resumes.py`.
