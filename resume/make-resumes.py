@@ -151,10 +151,58 @@ VA = page(
     projects_h="Selected Projects",
 )
 
+
+# General entry-level: IT graduate for support, admin, data, and operations roles (including non-IT).
+GEN_BODY = """    <h2>Professional Summary</h2>
+    <p>Information Technology graduate (BSIT, June 2026) with a 486-hour internship, hands-on technical support experience, and practical office tools. Provided desktop and printer support, led the build of an insurance workflow system used by office staff, and worked on a startup customer-chat platform. Available for onsite, hybrid, or remote work. English: strongest in writing, conversational in speaking.</p>
+
+    <h2>Skills</h2>
+    <p class="skill"><strong>Technical Support:</strong> Desktop and printer support, troubleshooting, system servicing (TESDA CSS NC II)</p>
+    <p class="skill"><strong>Admin &amp; Office:</strong> Data entry, spreadsheets, documents, inbox and calendar management, follow-ups, simple SOPs</p>
+    <p class="skill"><strong>Tools:</strong> Google Workspace, Microsoft Office, Canva, Slack, Zoom</p>
+    <p class="skill"><strong>Technical:</strong> Web and app development (JavaScript, TypeScript, Python, PHP), Supabase, MySQL, Git/GitHub, workflow automation</p>
+
+    <h2>Experience</h2>
+    <p class="role">IT Intern — Software Development &amp; Technical Support</p>
+    <p class="meta">Machica Firm, Inc. | February 2026 – May 2026 | 486 hours</p>
+    <ul>
+        <li>Provided desktop and printer technical support to office staff.</li>
+        <li>Led development of an insurance workflow system with one co-intern, including email, SMS, and spreadsheet automation; three staff members were using it at internship completion.</li>
+        <li>Deployed, tested, and maintained the system over the internship.</li>
+    </ul>
+    <p class="role">Software Developer (Part-Time, Contract)</p>
+    <p class="meta">Apexed | February 2026 – August 2026</p>
+    <ul>
+        <li>Contributed to a startup platform connecting a retail point-of-sale with Facebook Messenger, including customer-chat automation, order receipts, and a live conversations inbox (platform still in development).</li>
+        <li>Worked in a multi-developer team: debugging, testing, and delivering assigned features.</li>
+    </ul>
+    <p class="role">Independent Developer</p>
+    <p class="meta">February 2026 – Present</p>
+    <ul>
+        <li>Built an Android sign-language recognition app, an emergency reporting app, and a school learning platform on my own.</li>
+    </ul>
+
+"""
+GEN = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Brian Kyle L. Salor — Entry-Level IT and Operations</title>
+    <style>{CSS}    </style>
+</head>
+<body>
+{HEADER.format(headline="IT Graduate | Technical Support, Administrative &amp; Data Support")}
+{GEN_BODY}{EDU}</body>
+</html>
+"""
+
 OUT = [
     ("software-developer.html", DEV, "Brian-Kyle-Salor-Software-Developer-Resume.pdf"),
     ("ai-automation.html", AI, "Brian-Kyle-Salor-AI-Automation-Resume.pdf"),
     ("technical-va.html", VA, "Brian-Kyle-Salor-Technical-VA-Resume.pdf"),
+    ("general-entry-level.html", GEN, "Brian-Kyle-Salor-General-Resume.pdf"),
 ]
 CHROME = next((c for c in (r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe") if Path(c).exists()), None)
@@ -164,4 +212,4 @@ for html_name, html, pdf_name in OUT:
         subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                         f"--print-to-pdf={ROOT / pdf_name}", (HERE / html_name).as_uri()],
                        check=True, capture_output=True)
-print("wrote 3 HTML variants" + (" and 3 PDFs" if CHROME else " (no Chrome found: print PDFs manually)"))
+print("wrote 4 HTML variants" + (" and 4 PDFs" if CHROME else " (no Chrome found: print PDFs manually)"))
