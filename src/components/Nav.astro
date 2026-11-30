@@ -1,0 +1,71 @@
+---
+import { u } from '../lib/url';
+import { person } from '../data/work';
+interface Props { current?: string }
+const { current = '' } = Astro.props;
+const links = [
+  { href: '/work/', label: 'Work', key: 'work' },
+  { href: '/about/', label: 'About', key: 'about' },
+  { href: '/work-with-me/', label: 'Work with me', key: 'wwm' },
+  { href: '/contact/', label: 'Contact', key: 'contact' }
+];
+---
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__mark" href={u('/')} aria-label="Brian Kyle Salor, home">Brian Kyle Salor<span aria-hidden="true">.</span></a>
+    <nav class="nav__links" id="site-nav" aria-label="Main">
+      <ul>
+        {links.map((l) => <li><a href={u(l.href)} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--sm" href={u('/' + person.cv)} download>CV <span aria-hidden="true">↓</span><span class="sr-only"> (PDF)</span></a>
+      <button class="btn btn--sm nav__menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color var(--d-2) var(--ease); }
+  :global(html.is-scrolled) .nav { border-bottom-color: var(--rule); }
+  .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); height: 72px; }
+  .nav__mark { font-weight: 800; font-size: 17px; letter-spacing: -.02em; text-decoration: none; padding: 10px 0; }
+  .nav__mark span { color: var(--signal); }
+  .nav__links ul { display: flex; gap: var(--s-6); list-style: none; }
+  .nav__links a { display: inline-block; font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 14px 0 12px; border-bottom: 1.5px solid transparent; transition: border-color var(--d-1) var(--ease); }
+  .nav__links a:hover { border-color: var(--rule-strong); }
+  .nav__links a[aria-current='page'] { border-color: var(--ink); }
+  .nav__actions { display: flex; gap: var(--s-3); }
+  .nav__menu { display: none; }
+
+  @media (max-width: 799px) {
+    .nav__menu { display: inline-flex; }
+    /* without JS the links stay visible as a second row */
+    :global(html:not(.js)) .nav__bar { height: auto; flex-wrap: wrap; padding-block: 12px; }
+    :global(html:not(.js)) .nav__menu { display: none; }
+    :global(html:not(.js)) .nav__links { order: 3; width: 100%; }
+    :global(html:not(.js)) .nav__links ul { flex-wrap: wrap; gap: var(--s-4); }
+    :global(html.js) .nav__links { position: fixed; inset: 72px 0 0; z-index: 49; overflow-y: auto; background: var(--paper); padding: var(--s-7) var(--margin); border-top: var(--hairline); visibility: hidden; opacity: 0; transition: opacity var(--d-2) var(--ease), visibility 0s linear var(--d-2); }
+    :global(html.js) .nav__links.is-open { visibility: visible; opacity: 1; transition: opacity var(--d-2) var(--ease); }
+    :global(html.js) .nav__links ul { flex-direction: column; gap: 0; }
+    :global(html.js) .nav__links a { font: 700 var(--t-h2)/1.1 var(--font-sans); letter-spacing: -.035em; text-transform: none; padding: var(--s-4) 0; border: 0; border-bottom: var(--hairline); display: block; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.nav__menu');
+  const panel = document.getElementById('site-nav');
+  if (btn && panel) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Close' : 'Menu';
+      panel.classList.toggle('is-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) { set(false); btn.focus(); } });
+    panel.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  }
+  const onScroll = () => document.documentElement.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>

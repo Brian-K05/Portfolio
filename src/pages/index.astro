@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroSignal from '../components/HeroSignal.astro';
+import Tangle from '../components/Tangle.astro';
+import MessagePath from '../components/MessagePath.astro';
+import Diagram from '../components/Diagram.astro';
+import { u } from '../lib/url';
+import { person, work, path } from '../data/work';
+
+const featured = work.filter((w) => w.featured);
+const rest = work.filter((w) => !w.featured);
+const caps = [
+  { n: '01', title: 'APIs & data', body: 'REST APIs, authentication and data models in Laravel, Node.js and Supabase.', proof: ['Machica', 'DeskFlow'] },
+  { n: '02', title: 'Integrations', body: 'Meta Messenger and Facebook Page APIs, plus email, SMS and spreadsheet automation.', proof: ['Apexed', 'Machica'], hi: true },
+  { n: '03', title: 'AI retrieval', body: "RAG with Qdrant and LLM APIs, so replies use a business's own information.", proof: ['Apexed'], hi: true },
+  { n: '04', title: 'Apps', body: 'React and Next.js on the web, Expo for mobile, Kotlin on Android.', proof: ['Towards Safety', 'Sign2Text'] }
+];
+const chapters = [
+  { id: 'problem', label: 'Problem' }, { id: 'system', label: 'System' }, { id: 'proof', label: 'Proof' }, { id: 'path', label: 'Path' }, { id: 'contact', label: 'Work with me' }
+];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.role,
+  url: 'https://brian-k05.github.io/Portfolio/', email: `mailto:${person.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Taguig City', addressCountry: 'PH' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Leyte Normal University' },
+  knowsAbout: ['Laravel', 'Node.js', 'TypeScript', 'Next.js', 'React', 'Supabase', 'PostgreSQL', 'Qdrant', 'RAG', 'Meta Messenger API', 'Kotlin'],
+  sameAs: [person.github, person.linkedin]
+};
+---
+<Base
+  title="Brian Kyle Salor — Software Developer | Backend, Integrations & AI Automation"
+  description="Software developer in Taguig, Philippines. I connect the systems a business runs on: backend, integrations and AI automation. Open to full-time, hybrid, remote and project work."
+  jsonLd={jsonLd}
+>
+  <!-- 00 · Arrival -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="grid hero__grid">
+      <div class="hero__copy">
+        <p class="label hero__status"><i aria-hidden="true"></i>Open to work · Taguig, Philippines</p>
+        <h1 id="hero-title" class="t-display hero__title">I connect the systems a business runs on.</h1>
+        <p class="t-sub hero__sub">Backend, integrations and AI automation.</p>
+        <p class="t-lede hero__lede">Software developer, BSIT 2026. I worked on a startup's Messenger and RAG platform, led an internship system that office staff used, and build my own apps.</p>
+        <div class="hero__ctas">
+          <a class="btn" href={u('/' + person.cv)} download>Download CV <span aria-hidden="true">↓</span></a>
+          <a class="lnk" href={u('/work/')}>See the work <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero__art"><HeroSignal /></div>
+    </div>
+    <nav class="hero__index" aria-label="Chapters">
+      <ol>{chapters.map((c, i) => <li><a href={`#${c.id}`}><span>{String(i + 1).padStart(2, '0')}</span> {c.label}</a></li>)}</ol>
+    </nav>
+  </section>
+
+  <!-- 01 · Problem -->
+  <section class="section wrap" id="problem" aria-labelledby="problem-title">
+    <div class="chapter"><span class="label label--ink">01 · The problem</span></div>
+    <div class="grid problem">
+      <div class="problem__copy">
+        <h2 id="problem-title" class="t-h2">Most small businesses run on chats, spreadsheets and follow-ups someone has to remember.</h2>
+        <p class="t-lede problem__p">Orders arrive in Messenger. Records live in spreadsheets. Updates go out when someone remembers to send them. That is the work I automate.</p>
+      </div>
+      <div class="problem__art"><Tangle /></div>
+    </div>
+  </section>
+
+  <!-- 02 · System -->
+  <section class="section" id="system" aria-labelledby="system-title">
+    <div class="wrap"><div class="chapter"><span class="label label--ink">02 · The system</span></div>
+      <h2 id="system-title" class="t-h2 system__title">Follow one customer message through a system I worked on.</h2>
+    </div>
+    <MessagePath />
+    <div class="wrap caps-wrap">
+      <div class="grid"><h3 class="t-h2 caps__title">What I build, and the work that proves it.</h3></div>
+      <ul class="caps">
+        {caps.map((c) => (
+          <li>
+            <span class="label">{c.n}</span>
+            <h4 class="t-h3">{c.title}</h4>
+            <p>{c.body}</p>
+            <p class="caps__proof">{c.proof.map((p) => <span class:list={['tag', c.hi && p === 'Apexed' && 'tag--signal']}>{p}</span>)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 · Proof -->
+  <section class="section wrap" id="proof" aria-labelledby="proof-title">
+    <div class="chapter"><span class="label label--ink">03 · The proof</span></div>
+    <h2 id="proof-title" class="sr-only">Selected work</h2>
+    <div class="covers">
+      {featured.map((w, i) => (
+        <article class="cover on-ink">
+          <div class="cover__copy">
+            <p class="label">Case {String(i + 1).padStart(2, '0')} · {w.kindLabel} · {w.period}</p>
+            <h3 class="t-h1 cover__title">{w.title}</h3>
+            <p class="cover__sum">{w.summary}</p>
+            <p class="cover__tags">{w.status.map((s) => <span class="tag">{s}</span>)}</p>
+            <a class="lnk cover__link" href={u(`/work/${w.slug}/`)}>Read the case study <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="cover__art">
+            <Diagram name={w.slug as 'apexed' | 'machica'} caption={w.slug === 'apexed' ? 'Fig. 2 — Original diagram. No private UI.' : 'Fig. 3 — Record flow. Original diagram.'} />
+          </div>
+        </article>
+      ))}
+    </div>
+    <ul class="rows">
+      {rest.map((w, i) => (
+        <li>
+          <a class="row" href={u(`/work/${w.slug}/`)}>
+            <span class="label">{String(i + 3).padStart(2, '0')}</span>
+            <span class="row__title">{w.title}</span>
+            <span class="row__stack label">{w.stack.join(' · ')}</span>
+            <span class="row__tag"><span class="tag">{w.kindLabel}{w.status[0] && w.status[0] !== 'Independent' ? ` · ${w.status[0]}` : ''}</span></span>
+            <span class="row__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="proof__all"><a class="lnk" href={u('/work/')}>All work <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <!-- 04 · Path -->
+  <section class="section wrap" id="path" aria-labelledby="path-title">
+    <div class="grid pathgrid">
+      <div class="path__head">
+        <div class="chapter"><span class="label label--ink">04 · The path</span></div>
+        <h2 id="path-title" class="t-h2">From university to contract work.</h2>
+        <p class="t-lede path__p">Most of my experience happened in 2026: an internship, a startup contract and independent client work, alongside finishing my degree.</p>
+        <a class="lnk" href={u('/about/')}>More about me <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="tl">
+        {path.map((p) => (
+          <li class:list={[p.now && 'now']}>
+            <span class="label">{p.when}</span>
+            <h3>{p.title}</h3>
+            <p class="t-small">{p.note}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { padding-top: clamp(40px, 6vw, 88px); }
+  .hero__grid { align-items: start; }
+  .hero__copy { grid-column: 1 / span 8; }
+  .hero__art { grid-column: 9 / -1; padding-top: var(--s-4); }
+  .hero__status { display: flex; align-items: center; gap: 10px; }
+  .hero__status i { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px var(--signal-wash); }
+  .hero__title { margin-top: var(--s-5); max-width: 21ch; }
+  .hero__sub { margin-top: var(--s-4); }
+  .hero__lede { margin-top: var(--s-6); max-width: 46ch; color: #2A2C30; }
+  .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-6); margin-top: var(--s-7); }
+  .hero__index { margin-top: clamp(48px, 7vw, 96px); border-top: var(--hairline); }
+  .hero__index ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .hero__index a { display: block; padding: var(--s-4) 0 var(--s-5); font: 500 var(--t-label)/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--graphite); border-top: 2px solid transparent; margin-top: -1.5px; transition: color var(--d-1) var(--ease), border-color var(--d-1) var(--ease); }
+  .hero__index a span { color: var(--ink); }
+  .hero__index a:hover { color: var(--ink); border-color: var(--signal); }
+  @media (max-width: 1023px) {
+    .hero__copy { grid-column: 1 / -1; }
+    .hero__art { display: none; }
+  }
+  @media (max-width: 639px) {
+    .hero__index ol { grid-template-columns: repeat(2, 1fr); column-gap: var(--gutter); }
+    .hero__index li:last-child { grid-column: 1 / -1; }
+  }
+
+  /* Problem */
+  .problem { align-items: center; row-gap: var(--s-7); }
+  .problem__copy { grid-column: 1 / span 7; }
+  .problem__p { margin-top: var(--s-6); max-width: 48ch; color: var(--graphite); }
+  .problem__art { grid-column: 8 / -1; }
+  @media (max-width: 1023px) { .problem__copy, .problem__art { grid-column: 1 / -1; } }
+
+  /* System */
+  .system__title { max-width: 22ch; }
+  .caps-wrap { margin-top: var(--s-9); }
+  .caps__title { grid-column: 1 / span 7; }
+  .caps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-7); border-top: 1.5px solid var(--ink); }
+  .caps li { padding: var(--s-5) var(--s-5) var(--s-5) 0; border-right: var(--hairline); }
+  .caps li + li { padding-left: var(--s-5); }
+  .caps li:last-child { border-right: 0; }
+  .caps h4 { margin: var(--s-5) 0 var(--s-3); }
+  .caps p { font-size: var(--t-small); line-height: 1.5; }
+  .caps__proof { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-4); }
+  .tag--signal { border-color: var(--signal); color: var(--signal-ink); }
+  @media (max-width: 1023px) {
+    .caps__title { grid-column: 1 / -1; }
+    .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .caps li:nth-child(2) { border-right: 0; }
+    .caps li:nth-child(3) { padding-left: 0; }
+    .caps li:nth-child(n + 3) { border-top: var(--hairline); }
+  }
+  @media (max-width: 639px) {
+    .caps { grid-template-columns: 1fr; }
+    .caps li, .caps li + li { padding: var(--s-5) 0; border-right: 0; }
+    .caps li + li { border-top: var(--hairline); }
+  }
+
+  /* Proof */
+  .covers { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gutter); }
+  .cover { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8); padding: clamp(24px, 3.4vw, 48px); }
+  .cover__art { max-width: 520px; }
+  .cover__title { margin: var(--s-5) 0 var(--s-3); }
+  .cover__sum { color: var(--inv-mute); max-width: 44ch; }
+  .cover__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-5); }
+  .cover__link { margin-top: var(--s-5); }
+  @media (max-width: 1023px) { .covers { grid-template-columns: 1fr; } }
+  .rows { list-style: none; margin-top: var(--s-8); border-top: 1.5px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 72px minmax(0, 1.3fr) minmax(0, 1fr) auto 24px; gap: var(--gutter); align-items: baseline; padding: var(--s-5) 0; border-bottom: var(--hairline); text-decoration: none; }
+  .row__title { font-size: var(--t-h3); font-weight: 600; letter-spacing: -.02em; transition: color var(--d-1) var(--ease); }
+  .row__arrow { transition: transform var(--d-1) var(--ease), color var(--d-1) var(--ease); }
+  .row:hover .row__title, .row:focus-visible .row__title { color: var(--signal-ink); }
+  .row:hover .row__arrow, .row:focus-visible .row__arrow { transform: translateX(4px); color: var(--signal-ink); }
+  .proof__all { margin-top: var(--s-6); }
+  @media (max-width: 1023px) {
+    .row { grid-template-columns: 48px minmax(0, 1fr) 24px; }
+    .row__stack, .row__tag { display: none; }
+  }
+
+  /* Path */
+  .pathgrid { row-gap: var(--s-8); }
+  .path__head { grid-column: 1 / span 5; }
+  .path__p { margin: var(--s-5) 0 var(--s-5); color: var(--graphite); max-width: 40ch; }
+  .tl { grid-column: 7 / -1; list-style: none; position: relative; padding-left: 40px; margin-top: 4px; }
+  .tl::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; border-left: var(--line) solid var(--ink); }
+  .tl li { position: relative; padding-bottom: var(--s-6); }
+  .tl li:last-child { padding-bottom: 0; }
+  .tl li::before { content: ""; position: absolute; left: -40px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+  .tl li.now::before { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 5px var(--signal-wash); }
+  .tl h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; margin-top: 2px; }
+  @media (max-width: 1023px) { .path__head, .tl { grid-column: 1 / -1; } }
+</style>

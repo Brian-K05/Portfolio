@@ -8,3 +8,11 @@ Thumbs.db
 
 # Local project memory for Claude Code
 /CLAUDE.md
+
+# Local Claude skills
+/.claude/
+
+# Node / Astro
+node_modules/
+dist/
+.astro/

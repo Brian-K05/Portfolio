@@ -1,0 +1,42 @@
+---
+// Original architecture diagrams drawn from verified facts (no private UI).
+interface Props { name: 'apexed' | 'machica'; caption: string }
+const { name, caption } = Astro.props;
+---
+<figure class="dg">
+  {name === 'apexed' ? (
+    <svg viewBox="0 0 420 210" fill="none" role="img" aria-label="Diagram: Messenger connects to a RAG engine, which uses Qdrant and LLM APIs and writes orders to the point of sale.">
+      <g class="box"><rect x="0" y="22" width="110" height="44" /><text x="12" y="48">MESSENGER</text></g>
+      <g class="box hi"><rect x="155" y="22" width="110" height="44" /><text x="167" y="48">RAG ENGINE</text></g>
+      <g class="box"><rect x="310" y="22" width="110" height="44" /><text x="322" y="48">LLM APIs</text></g>
+      <g class="box"><rect x="155" y="130" width="110" height="44" /><text x="181" y="156">QDRANT</text></g>
+      <g class="box"><rect x="0" y="130" width="110" height="44" /><text x="38" y="156">POS</text></g>
+      <path class="ln" d="M110 44H155M265 44H310M210 66V130M155 152H110" />
+      <path class="sig" d="M110 44H155" />
+      <text class="cap" x="0" y="204">LARAVEL · NEXT.JS/TS · SUPABASE · RENDER</text>
+    </svg>
+  ) : (
+    <svg viewBox="0 0 420 210" fill="none" role="img" aria-label="Diagram: insurance records stored in Supabase trigger email and SMS notifications and spreadsheet reports for office staff.">
+      <g class="box"><rect x="0" y="22" width="110" height="44" /><text x="14" y="48">STAFF INPUT</text></g>
+      <g class="box hi"><rect x="155" y="22" width="110" height="44" /><text x="176" y="48">RECORDS</text></g>
+      <g class="box"><rect x="310" y="0" width="110" height="38" /><text x="324" y="24">EMAIL</text></g>
+      <g class="box"><rect x="310" y="50" width="110" height="38" /><text x="324" y="74">SMS</text></g>
+      <g class="box"><rect x="155" y="130" width="110" height="44" /><text x="172" y="156">REPORTS</text></g>
+      <path class="ln" d="M110 44H155M265 44H290V19H310M290 44V69H310M210 66V130" />
+      <path class="sig" d="M110 44H155" />
+      <text class="cap" x="0" y="204">NODE.JS · SUPABASE · EDGE FUNCTIONS</text>
+    </svg>
+  )}
+  <figcaption class="label">{caption}</figcaption>
+</figure>
+
+<style>
+  .dg svg { width: 100%; height: auto; }
+  .box rect { stroke: #5D6068; }
+  .box.hi rect { stroke: var(--inv-text); }
+  .box text { font: 500 10px var(--font-mono); letter-spacing: .1em; fill: var(--inv-text); }
+  .ln { stroke: #8A8E96; stroke-width: 1.2; }
+  .sig { stroke: var(--inv-signal); stroke-width: 2.5; }
+  .cap { font: 500 9px var(--font-mono); letter-spacing: .1em; fill: var(--inv-mute); }
+  figcaption { margin-top: var(--s-4); }
+</style>

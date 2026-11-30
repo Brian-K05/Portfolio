@@ -178,6 +178,6 @@ for html_name, html, pdf_name in OUT:
     (HERE / html_name).write_text(html, encoding="utf-8")
     if CHROME:
         subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--print-to-pdf={ROOT / pdf_name}", (HERE / html_name).as_uri()],
+                        f"--print-to-pdf={ROOT / 'public' / pdf_name}", (HERE / html_name).as_uri()],
                        check=True, capture_output=True)
 print("wrote 2 HTML variants" + (" and 2 PDFs" if CHROME else " (no Chrome found: print PDFs manually)"))

@@ -1,0 +1,73 @@
+/* Signal design tokens — Gate 3 (approved direction: Signal). Becomes src/styles/tokens.css at Gate 5. */
+:root {
+  /* Colour — light (only theme). Contrast measured vs --paper. */
+  --paper: #EFEEE9;          /* page */
+  --paper-2: #E5E3DC;        /* recessed panels, figure wells */
+  --paper-3: #FFFFFF;        /* message bubbles, inputs */
+  --ink: #121316;            /* text, primary UI, inverse surface  15.99:1 */
+  --graphite: #5B5F66;       /* secondary text, labels             5.52:1 */
+  --rule: #CFCCC3;           /* decorative hairlines only          1.38:1 */
+  --rule-strong: #827F77;    /* input borders, meaningful lines    3.44:1 */
+  --signal: #EB3F14;         /* the one accent: line head, active node, focus  3.44:1 (graphics/large only) */
+  --signal-ink: #B8330F;     /* accent as text (link hover, small emphasis)    5.14:1 */
+  --signal-wash: rgba(235, 63, 20, 0.14);
+  /* Inverse (ink sections, case covers) */
+  --inv-bg: var(--ink);
+  --inv-text: #EFEEE9;       /* 15.99:1 */
+  --inv-mute: #A3A7AE;       /* 7.69:1 */
+  --inv-rule: #33363C;
+  --inv-signal: #EB3F14;     /* 4.65:1 on ink */
+
+  /* Type families (self-hosted woff2 at Gate 5, OFL) */
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-read: "Newsreader", Georgia, serif;   /* case-study reading column only */
+
+  /* Type scale — fluid between 360px and 1440px viewports */
+  --t-display: clamp(2.75rem, 1.6rem + 5.1vw, 5rem);      /* 44 → 80, w700, lh .98, ls -.045em */
+  --t-h1: clamp(2.5rem, 1.75rem + 3.3vw, 4rem);           /* 40 → 64, w700, lh 1.0, ls -.04em */
+  --t-h2: clamp(1.875rem, 1.45rem + 1.9vw, 2.75rem);      /* 30 → 44, w700, lh 1.05, ls -.035em */
+  --t-h3: clamp(1.375rem, 1.2rem + .75vw, 1.75rem);       /* 22 → 28, w600, lh 1.15, ls -.02em */
+  --t-sub: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);        /* 20 → 30, w500, graphite */
+  --t-lede: clamp(1.0625rem, 1rem + .3vw, 1.25rem);       /* 17 → 20, lh 1.5 */
+  --t-body: 1.0625rem;                                    /* 17, lh 1.55 */
+  --t-read: clamp(1.125rem, 1.05rem + .35vw, 1.25rem);    /* 18 → 20 serif, lh 1.6, measure 64ch */
+  --t-small: .875rem;                                     /* 14, lh 1.45 */
+  --t-label: .6875rem;                                    /* 11 mono, uppercase, ls .08em, lh 1.45 */
+  --measure: 64ch;
+
+  /* Space — 4px base */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section: clamp(96px, 6rem + 4vw, 160px);              /* vertical rhythm between chapters */
+
+  /* Grid */
+  --page-max: 1440px;
+  --margin: clamp(20px, 4.4vw, 64px);
+  --gutter: clamp(16px, 1.7vw, 24px);
+  --cols: 12;                 /* 8 at <1024, 4 at <640 */
+
+  /* Shape and depth: schematic, flat paper */
+  --radius: 0;                /* everything square; only nodes/dots are round */
+  --hairline: 1px solid var(--rule);
+  --line: 1.5px;              /* signal line stroke */
+  --line-head: 3px;           /* travelled/active segment */
+  --shadow-overlay: 0 24px 64px rgba(18, 19, 22, .18);    /* drawers/dialogs only */
+
+  /* Motion */
+  --d-1: 160ms;   /* hover, press, colour */
+  --d-2: 320ms;   /* node ignite, note open, reveals */
+  --d-3: 640ms;   /* line entry, page transition */
+  --ease: cubic-bezier(.2, 0, 0, 1);            /* standard */
+  --ease-emph: cubic-bezier(.05, .7, .1, 1);    /* emphasised entrances */
+  --stagger: 50ms;
+
+  /* Focus */
+  --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-1: 0ms; --d-2: 0ms; --d-3: 0ms; --stagger: 0ms; }
+}
+
+/* Breakpoints (use in media queries): 640 / 1024 / 1280 / 1600 */

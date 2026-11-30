@@ -1,0 +1,183 @@
+---
+// Signature: the path of one customer message through the system Brian worked on at Apexed.
+// Accessible source of truth is the <ol>; the SVG and node buttons enhance it.
+const stages = [
+  { key: 'Webhook', title: 'The message arrives', body: 'Meta Messenger and Facebook Page APIs: signed webhooks and OAuth page connection.', x: 27.5, y: 28.2, below: false },
+  { key: 'Retrieval', title: "Find the business's facts", body: "RAG with Qdrant, so answers use that business's own information.", x: 46.7, y: 28.2, below: false },
+  { key: 'Reply', title: 'Answer with tools', body: 'A customer-chat worker on LLM APIs (OpenAI, DeepSeek) that checks the catalog.', x: 57.5, y: 64.5, below: true },
+  { key: 'Order', title: 'Take the order', body: 'The worker places the order in the point of sale.', x: 77.5, y: 64.5, below: true },
+  { key: 'Handoff', title: 'Close the loop', body: 'Receipts in Messenger, owner handoff and a live conversations inbox.', x: 88.3, y: 48.5, below: false, left: true }
+];
+---
+<section class="mp" aria-labelledby="mp-title" data-mp>
+  <div class="mp__scroll">
+    <div class="mp__stage wrap">
+      <div class="mp__head">
+        <h3 id="mp-title" class="label label--ink">Fig. 1 · The message path</h3>
+        <p class="label">Select a stage to see what I built</p>
+      </div>
+      <figure class="mp__fig">
+        <svg class="mp__svg" viewBox="0 0 1200 330" fill="none" aria-hidden="true">
+          <g class="mp__bubble"><rect x="0" y="62" width="236" height="62" /><text class="k" x="16" y="86">CUSTOMER · MESSENGER</text><text class="v" x="16" y="108">“Do you have this in M?”</text></g>
+          <g class="mp__bubble"><rect x="964" y="262" width="236" height="62" /><text class="k" x="980" y="286">BACK IN MESSENGER</text><text class="v" x="980" y="308">Reply, order receipt</text></g>
+          <path class="mp__base" id="mp-path" d="M236 93 H330 H560 C620 93 630 213 690 213 H930 C1000 213 1000 160 1060 160 C1110 160 1110 262 1082 262" />
+        </svg>
+        {stages.map((s, i) => (
+          <button class:list={['mp__node', s.below && 'lbl-below', s.left && 'lbl-left']} type="button" data-stage={i}
+            style={`left:${s.x}%;top:${s.y}%`} aria-pressed="false" aria-controls={`mp-s${i}`}>
+            <i></i><span>{String(i + 1).padStart(2, '0')} {s.key}</span>
+          </button>
+        ))}
+        <figcaption class="mp__cap label"> Illustration of my work at Apexed, 2026 (platform still in development). Not live data.</figcaption>
+      </figure>
+      <div class="mp__listwrap">
+        <span class="mp__rail" aria-hidden="true"></span>
+        <ol class="mp__list" aria-label="Stages of the message path">
+          {stages.map((s, i) => (
+            <li id={`mp-s${i}`}>
+              <span class="label">{String(i + 1).padStart(2, '0')} · {s.key}</span>
+              <h4>{s.title}</h4>
+              <p>{s.body}</p>
+              <span class="mp__proof">Apexed</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mp__scroll { height: 230vh; }
+  .mp__stage { position: sticky; top: 72px; min-height: calc(100vh - 72px); display: flex; flex-direction: column; justify-content: center; padding-block: var(--s-7); }
+  .mp__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); margin-bottom: var(--s-6); padding-bottom: var(--s-3); border-bottom: var(--hairline); }
+  .mp__fig { position: relative; }
+  .mp__svg { width: 100%; height: auto; overflow: visible; }
+  .mp__base { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: .45; }
+  :global(.mp__trail) { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+  :global(.mp__headseg) { stroke: var(--signal); stroke-width: 3; fill: none; stroke-linecap: round; }
+  .mp__bubble rect { fill: var(--paper-3); stroke: var(--ink); }
+  .k { font: 500 10px var(--font-mono); letter-spacing: .1em; fill: var(--graphite); }
+  .v { font: 500 15px var(--font-sans); fill: var(--ink); }
+  .mp__node { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .mp__node i { width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); transition: background var(--d-2) var(--ease), border-color var(--d-2) var(--ease), box-shadow var(--d-2) var(--ease); }
+  .mp__node.is-on i { background: var(--ink); }
+  .mp__node.is-head i { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 6px var(--signal-wash); }
+  .mp__node[aria-pressed='true'] i { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+  .mp__node:focus-visible { outline: 0; }
+  .mp__node:focus-visible i { box-shadow: var(--focus); }
+  .mp__node span { position: absolute; white-space: nowrap; font: 500 10.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; bottom: 38px; }
+  .mp__node.lbl-below span { bottom: auto; top: 38px; }
+  .mp__node.lbl-left span { bottom: auto; right: 34px; top: 14px; }
+  .mp__cap { margin-top: var(--s-5); }
+  .mp__listwrap { position: relative; margin-top: var(--s-6); }
+  .mp__list { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); border-top: 1.5px solid var(--ink); }
+  .mp__list li { padding-top: var(--s-4); }
+  .mp__list h4 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin: 6px 0 4px; transition: color var(--d-2) var(--ease); }
+  .mp__list p { font-size: var(--t-small); line-height: 1.45; transition: color var(--d-2) var(--ease); }
+  .mp__proof { display: inline-block; margin-top: var(--s-3); font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--rule-strong); padding: 5px 7px; }
+  :global(.js) .mp__list li:not(.is-on) :is(h4, p) { color: var(--graphite); }
+  :global(.js) .mp__list li.is-selected h4 { color: var(--signal-ink); }
+  .mp__rail { display: none; }
+
+  @media (max-width: 767px) {
+    .mp__scroll { height: auto; }
+    .mp__stage { position: static; min-height: 0; padding-block: var(--s-7) 0; }
+    .mp__head { flex-direction: column; gap: 6px; }
+    .mp__svg, .mp__node { display: none; }
+    .mp__cap { margin-top: 0; }
+    .mp__list { grid-template-columns: 1fr; border-top: 0; padding-left: 36px; gap: 0; }
+    .mp__listwrap::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; border-left: 1.5px dashed rgba(18, 19, 22, .45); }
+    .mp__rail { display: block; position: absolute; left: 5px; top: 8px; border-left: 3px solid var(--signal); height: var(--rail, 0%); max-height: calc(100% - 16px); }
+    .mp__list li { position: relative; padding: 0 0 var(--s-5); }
+    .mp__list li::before { content: ""; position: absolute; left: -36px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+    .mp__list li.is-on::before { background: var(--ink); }
+    .mp__list li.is-head::before { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 6px var(--signal-wash); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mp__scroll { height: auto; }
+    .mp__stage { position: static; min-height: 0; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const root = document.querySelector<HTMLElement>('[data-mp]');
+  if (root) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobile = matchMedia('(max-width: 767px)').matches;
+    const svg = root.querySelector<SVGSVGElement>('.mp__svg')!;
+    const base = root.querySelector<SVGPathElement>('#mp-path')!;
+    const ns = 'http://www.w3.org/2000/svg';
+    const d = base.getAttribute('d')!;
+    const trail = document.createElementNS(ns, 'path'); trail.setAttribute('d', d); trail.setAttribute('class', 'mp__trail');
+    const head = document.createElementNS(ns, 'path'); head.setAttribute('d', d); head.setAttribute('class', 'mp__headseg');
+    svg.append(trail, head);
+    const L = base.getTotalLength();
+    const nodes = [...root.querySelectorAll<HTMLButtonElement>('.mp__node')];
+    const items = [...root.querySelectorAll<HTMLLIElement>('.mp__list li')];
+    const rail = root.querySelector<HTMLElement>('.mp__rail');
+    const vb = svg.viewBox.baseVal;
+
+    // snap nodes onto the path; record their fraction along it
+    const at = nodes.map((n) => {
+      const tx = (parseFloat(n.style.left) / 100) * vb.width;
+      const ty = (parseFloat(n.style.top) / 100) * vb.height;
+      let best = 0, bd = Infinity;
+      for (let s = 0; s <= 600; s++) {
+        const p = base.getPointAtLength((L * s) / 600);
+        const dd = (p.x - tx) ** 2 + (p.y - ty) ** 2;
+        if (dd < bd) { bd = dd; best = (L * s) / 600; }
+      }
+      const p = base.getPointAtLength(best);
+      n.style.left = `${(p.x / vb.width) * 100}%`;
+      n.style.top = `${(p.y / vb.height) * 100}%`;
+      return best / L;
+    });
+    const mobileAt = items.map((_, i) => (i + 0.15) / items.length);
+
+    const HEAD = 70;
+    const render = (progress: number) => {
+      const drawn = L * progress;
+      trail.style.strokeDasharray = `${drawn} ${L}`;
+      head.style.strokeDasharray = `${Math.min(HEAD, drawn)} ${L}`;
+      head.style.strokeDashoffset = String(-Math.max(0, drawn - HEAD));
+      const marks = mobile ? mobileAt : at;
+      let last = -1;
+      marks.forEach((f, i) => { if (progress >= f - 0.001) last = i; });
+      nodes.forEach((n, i) => { n.classList.toggle('is-on', i <= last); n.classList.toggle('is-head', i === last); });
+      items.forEach((li, i) => { li.classList.toggle('is-on', i <= last); li.classList.toggle('is-head', i === last); });
+      rail?.style.setProperty('--rail', `${progress * 100}%`);
+    };
+
+    const select = (i: number, focus = false) => {
+      nodes.forEach((n, k) => n.setAttribute('aria-pressed', String(k === i)));
+      items.forEach((li, k) => li.classList.toggle('is-selected', k === i));
+      if (focus) nodes[i].focus();
+    };
+    nodes.forEach((n, i) => {
+      n.addEventListener('click', () => select(i));
+      n.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(Math.min(i + 1, nodes.length - 1), true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(Math.max(i - 1, 0), true); }
+        if (e.key === 'Escape') { nodes.forEach((x) => x.setAttribute('aria-pressed', 'false')); items.forEach((x) => x.classList.remove('is-selected')); }
+      });
+    });
+
+    if (reduce) {
+      render(1);
+    } else {
+      gsap.registerPlugin(ScrollTrigger);
+      render(0.04);
+      ScrollTrigger.create({
+        trigger: mobile ? root.querySelector('.mp__list')! : root.querySelector('.mp__scroll')!,
+        start: mobile ? 'top 75%' : 'top 72px',
+        end: mobile ? 'bottom 60%' : 'bottom bottom',
+        scrub: true,
+        onUpdate: (st) => render(Math.max(0.04, st.progress))
+      });
+    }
+  }
+</script>
