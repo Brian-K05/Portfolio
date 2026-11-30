@@ -1014,7 +1014,7 @@ function setupEnquiryForm() {
         if (replyto) replyto.value = email;
 
         const summary = [
-            'Client work inquiry',
+            'Portfolio inquiry',
             'Need: ' + need,
             'Name: ' + name,
             'Email: ' + email,
@@ -1024,14 +1024,14 @@ function setupEnquiryForm() {
 
         if (window.location.protocol === 'file:') {
             window.location.href = 'mailto:briankylesalor02@gmail.com?subject=' +
-                encodeURIComponent('Client work inquiry — ' + need) +
+                encodeURIComponent('Portfolio inquiry — ' + need) +
                 '&body=' + encodeURIComponent(summary);
             return;
         }
 
         const payload = new FormData(form);
         payload.set('_replyto', email);
-        payload.set('_subject', 'Client work inquiry — ' + need);
+        payload.set('_subject', 'Portfolio inquiry — ' + need);
         payload.set('message', summary);
 
         if (status) {

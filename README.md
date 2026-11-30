@@ -2,10 +2,10 @@
 
 Live site: [brian-k05.github.io/Portfolio](https://brian-k05.github.io/Portfolio/)
 
-Junior software developer and backend developer. Laravel, Node.js, and Python.
+Software developer: full-stack, backend, and AI integration. Laravel, Node.js, TypeScript, React, and Python.
 
-Public demos you can open: [SlotBook](https://slotbook-production.up.railway.app/), [PaperOut](https://web-production-97c62.up.railway.app/), [DeskFlow](https://deskflow-w1n5.onrender.com) (Render free plan: first load after idle can take about a minute).
+Live demo: [DeskFlow](https://deskflow-w1n5.onrender.com) (Render free plan: first load after idle can take about a minute). Source code: [SlotBook](https://github.com/Brian-K05/SlotBook), [PaperOut](https://github.com/Brian-K05/PaperOut), [DeskFlow](https://github.com/Brian-K05/Deskflow). The SlotBook and PaperOut hosted demos are offline.
 
-Production internship at Machica Firm (led the intern build; no public URL).
+Also: Apexed (part-time contract, private source), independent projects (Sign2Text, Towards Safety, CSJS), and a Machica Firm internship (led the intern build with one co-intern; no public URL).
 
-The hiring CV is [`Brian-Kyle-Salor-Resume.pdf`](Brian-Kyle-Salor-Resume.pdf).
+The hiring CV is [`Brian-Kyle-Salor-Software-Developer-Resume-v3.pdf`](Brian-Kyle-Salor-Software-Developer-Resume-v3.pdf). Variants: AI & Automation and Technical VA (`*-v3.pdf`). Source facts: `make-resumes.py`.

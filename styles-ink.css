@@ -10596,3 +10596,18 @@ body.theme-studio ~ .mf-cursor-inner::after {
 
 
 
+
+/* Gate 5: text-only case rows (contract and independent work) */
+.theme-ink .work-archive--contract { margin-bottom: 2.5rem; }
+.theme-ink button.work-archive-row {
+    width: 100%;
+    background: none;
+    border-left: 0;
+    border-right: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.theme-ink .work-archive-article + .work-archive-article .work-archive-row { border-top: 0; }
+.theme-ink .footer-cv-variants { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.8; }
+.theme-ink .footer-cv-variants a { text-decoration: underline; text-underline-offset: 3px; }

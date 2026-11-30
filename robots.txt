@@ -7,3 +7,4 @@ Disallow: /ADMIN_README.md
 Disallow: /resume.html
 Disallow: /resume-ats.html
 
+Sitemap: https://brian-k05.github.io/Portfolio/sitemap.xml

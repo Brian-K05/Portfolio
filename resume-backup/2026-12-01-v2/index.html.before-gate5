@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#F5F2EC">
+    <title>Brian Kyle Salor — Software Developer | Backend</title>
+    <meta name="description" content="Virtual assistant and junior web developer in Taguig City. Admin VA work and Laravel / Node.js / Python. Open to a first client.">
+    <meta name="author" content="Brian Kyle Salor">
+    <link rel="canonical" href="https://brian-k05.github.io/Portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://brian-k05.github.io/Portfolio/">
+    <meta property="og:title" content="Brian Kyle Salor — Software Developer | Backend">
+    <meta property="og:description" content="Virtual assistant and junior web developer in Taguig City. Admin VA work and Laravel / Node.js / Python. Open to a first client.">
+    <meta property="og:image" content="https://brian-k05.github.io/Portfolio/portrait-pro.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Brian Kyle Salor — Software Developer | Backend">
+    <meta name="twitter:description" content="Virtual assistant and junior web developer in Taguig City. Admin VA work and Laravel / Node.js / Python. Open to a first client.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-ink.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mouse-follower@1.1.2/dist/mouse-follower.min.css" media="(hover: hover) and (pointer: fine)">
+    <link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Instrument+Serif:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="portfolio-body theme-ink theme-studio">
+    <a class="skip-link" href="#projects">Skip to work</a>
+    <div class="scroll-progress" aria-hidden="true"><i class="scroll-progress-bar"></i></div>
+    <div class="site-life" aria-hidden="true">
+        <i class="life-orb life-orb--a"></i>
+        <i class="life-orb life-orb--b"></i>
+        <i class="life-orb life-orb--c"></i>
+        <span class="life-grid"></span>
+    </div>
+
+    <div class="preloader" id="preloader" data-testid="preloader">
+        <div class="preloader-top">
+            <span>Brian Kyle Salor</span>
+            <span>Portfolio · 2026</span>
+        </div>
+        <div class="preloader-mid">
+            <p class="preloader-mark wordmark">Brian<span class="wordmark-dot">.</span></p>
+            <div class="preloader-track" aria-hidden="true"><div class="preloader-bar"></div></div>
+        </div>
+        <div class="preloader-bot">
+            <span>Virtual assistant · Web</span>
+            <span class="preloader-loc">Taguig City</span>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="#home" class="logo" aria-label="Brian Kyle Salor">
+                    <span class="wordmark" aria-hidden="true">Brian<span class="wordmark-dot">.</span></span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#tech-stack">Skills</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn-download-cv js-magnetic" data-cursor="HIRE →"><span>Contact</span></a>
+            <button type="button" class="mobile-menu-toggle" aria-label="Open index" aria-expanded="false" aria-controls="site-mobile-menu">
+                <span class="mobile-menu-toggle-text">Index</span>
+                <span class="mobile-menu-bars" aria-hidden="true"><i></i><i></i></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="site-mobile-menu" role="dialog" aria-modal="true" aria-label="Site index">
+        <div class="mobile-menu-top">
+            <a href="#home" class="logo logo--menu" aria-label="Brian Kyle Salor">
+                <span class="wordmark" aria-hidden="true">Brian<span class="wordmark-dot">.</span></span>
+            </a>
+            <button type="button" class="mobile-menu-close">Close</button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#projects"><span>01</span><b>Work</b></a></li>
+            <li><a href="#experience"><span>02</span><b>Experience</b></a></li>
+            <li><a href="#about"><span>03</span><b>About</b></a></li>
+            <li><a href="#tech-stack"><span>04</span><b>Skills</b></a></li>
+            <li><a href="#certificates"><span>05</span><b>Certificates</b></a></li>
+            <li><a href="#contact"><span>06</span><b>Contact</b></a></li>
+        </ul>
+        <div class="mobile-menu-foot">
+            <p class="mobile-menu-loc">Taguig City</p>
+            <p class="mobile-menu-note">Open to a first client</p>
+            <a href="Brian-Kyle-Salor-Software-Developer-Resume.pdf" class="btn-download-cv-mobile" download="Brian-Kyle-Salor-Software-Developer-Resume.pdf"><span>Download CV</span></a>
+        </div>
+    </div>
+
+    <section class="hero hero-section hero--proof" id="home">
+        <div class="hero-atmosphere" aria-hidden="true">
+            <img src="bg-studio-window.jpg" alt="" width="1920" height="1080">
+            <div class="hero-glow"></div>
+        </div>
+        <div class="hero-proof-grid">
+            <div class="hero-content">
+                <p class="hero-kicker"><i class="hero-kicker-dot" aria-hidden="true"></i> Virtual assistant · Junior web developer · Taguig City</p>
+                <h1 class="hero-heading">
+                    <span class="visually-hidden">Brian Kyle Salor. </span>
+                    <span class="hero-headline"><span class="hero-line">Systems with</span><em>clear backend.</em><span class="hero-headline-accent">Built to use.</span><span class="hero-headline-accent">Ready to run.</span></span>
+                </h1>
+                <p class="tagline">I’m Brian — a virtual assistant and junior web developer in Taguig. I take admin VA work, and I can also build or support web systems. Open to a first client in the Philippines or abroad.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-hire-me js-magnetic" data-cursor="VIEW →"><span>View work</span></a>
+                    <a href="#contact" class="hero-text-link js-magnetic" data-cursor="HIRE →">Get in touch</a>
+                </div>
+            </div>
+            <div class="hero-proof-slider" data-hero-slider>
+                <div class="hero-proof-stage" aria-live="polite">
+                    <a class="hero-proof-card is-on" href="https://slotbook-production.up.railway.app/" target="_blank" rel="noopener noreferrer" data-cursor="VIEW →" data-hero-slide="0">
+                        <img src="slotbook-pro.jpg" alt="SlotBook calendar booking demo" width="1600" height="900">
+                        <span class="hero-proof-meta">SlotBook · Live demo</span>
+                    </a>
+                    <a class="hero-proof-card" href="https://web-production-97c62.up.railway.app/" target="_blank" rel="noopener noreferrer" data-cursor="VIEW →" data-hero-slide="1" aria-hidden="true" tabindex="-1">
+                        <img src="paperout-pro.jpg" alt="PaperOut certificate press demo" width="1600" height="900" loading="lazy">
+                        <span class="hero-proof-meta">PaperOut · Live demo</span>
+                    </a>
+                    <a class="hero-proof-card" href="https://deskflow-w1n5.onrender.com" target="_blank" rel="noopener noreferrer" data-cursor="VIEW →" data-hero-slide="2" aria-hidden="true" tabindex="-1">
+                        <img src="deskflow-pro.jpg" alt="DeskFlow request desk demo" width="1600" height="900" loading="lazy">
+                        <span class="hero-proof-meta">DeskFlow · Live demo</span>
+                    </a>
+                </div>
+                <div class="hero-proof-nav">
+                    <button type="button" class="hero-proof-nav-btn" data-hero-prev aria-label="Previous project">‹</button>
+                    <div class="hero-proof-dots" role="tablist" aria-label="Hero projects">
+                        <button type="button" class="hero-proof-dot is-on" role="tab" aria-selected="true" aria-label="SlotBook" data-hero-go="0"></button>
+                        <button type="button" class="hero-proof-dot" role="tab" aria-selected="false" aria-label="PaperOut" data-hero-go="1"></button>
+                        <button type="button" class="hero-proof-dot" role="tab" aria-selected="false" aria-label="DeskFlow" data-hero-go="2"></button>
+                    </div>
+                    <button type="button" class="hero-proof-nav-btn" data-hero-next aria-label="Next project">›</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="studio-marquee" aria-hidden="true">
+        <div class="studio-marquee-track">
+            <span>Backend</span><i></i><span>Software</span><i></i><span>Laravel</span><i></i><span>Node.js</span><i></i><span>Python</span><i></i><span>Automation</span><i></i><span>APIs</span><i></i><span>Databases</span><i></i><span>Systems</span><i></i><span>Tests</span><i></i>
+            <span>Backend</span><i></i><span>Software</span><i></i><span>Laravel</span><i></i><span>Node.js</span><i></i><span>Python</span><i></i><span>Automation</span><i></i><span>APIs</span><i></i><span>Databases</span><i></i><span>Systems</span><i></i><span>Tests</span><i></i>
+        </div>
+    </div>
+
+    <section class="projects has-life" id="projects">
+        <span class="section-watermark" aria-hidden="true">Work</span>
+        <div class="section-container">
+            <div class="projects-header js-reveal">
+                <div class="projects-header-left">
+                    <div class="page-number">01 / Work</div>
+                    <h2 class="section-title">Work</h2>
+                </div>
+                <p class="projects-subtitle">Three public demos and one production internship system.</p>
+            </div>
+            <p class="work-note js-reveal">DeskFlow runs on Render’s free plan; the first open after idle can take about a minute. SlotBook and PaperOut on Railway usually open right away.</p>
+
+            <div class="work-stage js-reveal">
+                <div class="work-band">
+                <p class="work-band-kicker">Public demos</p>
+                <div class="work-index">
+                <aside class="work-index-stage" data-cursor="VIEW →" role="button" tabindex="0" aria-label="Open selected project">
+                    <div class="win work-index-frame">
+                        <span class="win-chrome">
+                            <span class="win-dots"><i></i><i></i><i></i></span>
+                            <span class="win-url" id="work-index-url">live · slotbook-production.up.railway.app</span>
+                        </span>
+                        <span class="win-body">
+                            <img src="slotbook-pro.jpg" alt="" id="work-index-img" width="1600" height="900">
+                        </span>
+                    </div>
+                </aside>
+                <div class="work-rail">
+                <div class="work-rail-head">
+                    <p class="work-rail-count" aria-live="polite"><span data-work-now>01</span> / 03</p>
+                    <p class="work-rail-hint">Swipe</p>
+                    <div class="work-rail-nav">
+                        <button type="button" class="work-rail-btn" data-work-prev>Prev</button>
+                        <button type="button" class="work-rail-btn" data-work-next>Next</button>
+                    </div>
+                </div>
+                <div class="work-rail-progress" aria-hidden="true"><i data-work-progress></i></div>
+                <div class="work-index-list" data-lenis-prevent>
+                <article class="project-row project-card work-card--lead is-on" data-cursor="VIEW →" data-project="slotbook" data-deploy-url="https://slotbook-production.up.railway.app/" data-github-url="https://github.com/Brian-K05/SlotBook">
+                    <button type="button" class="win js-open-case" data-cursor="VIEW →" aria-label="Open case study: SlotBook">
+                        <span class="win-chrome">
+                            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="win-url">live · slotbook-production.up.railway.app</span>
+                        </span>
+                        <span class="win-body">
+                            <img src="slotbook-pro.jpg" alt="SlotBook calendar: pick a day and an open hour" class="project-card-img" width="1600" height="900" fetchpriority="high">
+                        </span>
+                    </button>
+                    <div class="project-win-foot">
+                        <div class="project-win-copy">
+                            <p class="project-win-num">01 · Live + GitHub</p>
+                            <a class="project-win-live" href="https://slotbook-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Live</a>
+                            <h3 class="project-win-title">SlotBook</h3>
+                            <p class="project-win-cat">Booking calendar</p>
+                            <p class="project-win-blurb">Book a free hour on the calendar. Open Live → pick a day → choose an open slot → submit. Admin can confirm, cancel, or mark paid (demo flag only).</p>
+                            <p class="project-win-stack">Laravel · PHP · MySQL · Blade</p>
+                        </div>
+                        <div class="project-win-actions">
+                            <a href="https://slotbook-production.up.railway.app/" class="work-text-link" target="_blank" rel="noopener noreferrer">Live</a>
+                            <a href="https://github.com/Brian-K05/SlotBook" class="work-text-link" target="_blank" rel="noopener noreferrer">Source</a>
+                        </div>
+                    </div>
+                    <div class="project-details" hidden>
+                        <div class="project-category">Public demo · Booking calendar</div>
+                        <h3 class="project-title">SlotBook</h3>
+                        <p class="project-description">How to try it: open Live, pick a day on the calendar, choose an open hour, and submit the booking. That slot locks so nobody else can take it. Use the admin path to confirm, cancel, or mark paid (status flag only — no real payments). Demo data only. Built with Laravel, Blade, and MySQL on Railway.</p>
+                        <div class="project-tags"><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Blade</span></div>
+                        <div class="project-links"><a href="https://slotbook-production.up.railway.app/" class="btn-live-demo" target="_blank" rel="noopener noreferrer"><span>View live</span></a><a href="https://github.com/Brian-K05/SlotBook" class="btn-github" target="_blank" rel="noopener noreferrer"><span>View code</span></a></div>
+                    </div>
+                </article>
+
+                <article class="project-row project-card work-card--split" data-cursor="VIEW →" data-project="paperout" data-deploy-url="https://web-production-97c62.up.railway.app/" data-github-url="https://github.com/Brian-K05/PaperOut">
+                    <button type="button" class="win js-open-case" data-cursor="VIEW →" aria-label="Open case study: PaperOut">
+                        <span class="win-chrome">
+                            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="win-url">live · railway.app</span>
+                        </span>
+                        <span class="win-body">
+                            <img src="paperout-pro.jpg" alt="PaperOut: drop a CSV, proof a certificate on A4" class="project-card-img" width="1600" height="900" loading="lazy">
+                        </span>
+                    </button>
+                    <div class="project-win-foot">
+                        <div class="project-win-copy">
+                            <p class="project-win-num">02 · Live + GitHub</p>
+                            <a class="project-win-live" href="https://web-production-97c62.up.railway.app/" target="_blank" rel="noopener noreferrer">Live</a>
+                            <h3 class="project-win-title">PaperOut</h3>
+                            <p class="project-win-cat">Certificate press</p>
+                            <p class="project-win-blurb">Turn a name list into Word certificates. Open Live → upload a CSV (or use the sample) → download the ZIP. First row also shows as an A4 proof. Sample names only — not real credentials.</p>
+                            <p class="project-win-stack">Python · Flask · python-docx</p>
+                        </div>
+                        <div class="project-win-actions">
+                            <a href="https://web-production-97c62.up.railway.app/" class="work-text-link" target="_blank" rel="noopener noreferrer">Live</a>
+                            <a href="https://github.com/Brian-K05/PaperOut" class="work-text-link" target="_blank" rel="noopener noreferrer">Source</a>
+                        </div>
+                    </div>
+                    <div class="project-details" hidden>
+                        <div class="project-category">Public demo · Certificate press</div>
+                        <h3 class="project-title">PaperOut</h3>
+                        <p class="project-description">How to try it: open Live, upload a CSV with the required headers (shown on the page), or use the sample file. PaperOut checks the headers, builds one Word certificate per row into a ZIP, and shows an A4 proof of the first row. Bad headers get a clear error. Names are fictional — not real credentials. Flask and python-docx on Railway.</p>
+                        <div class="project-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">python-docx</span><span class="tag">Gunicorn</span></div>
+                        <div class="project-links"><a href="https://web-production-97c62.up.railway.app/" class="btn-live-demo" target="_blank" rel="noopener noreferrer"><span>View live</span></a><a href="https://github.com/Brian-K05/PaperOut" class="btn-github" target="_blank" rel="noopener noreferrer"><span>View code</span></a></div>
+                    </div>
+                </article>
+
+                <article class="project-row project-card" data-cursor="VIEW →" data-project="deskflow" data-deploy-url="https://deskflow-w1n5.onrender.com" data-github-url="https://github.com/Brian-K05/Deskflow">
+                    <button type="button" class="win js-open-case" data-cursor="VIEW →" aria-label="Open case study: DeskFlow">
+                        <span class="win-chrome">
+                            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="win-url">live · Render · ~1 min first load</span>
+                        </span>
+                        <span class="win-body">
+                            <img src="deskflow-pro.jpg" alt="DeskFlow sign-in: staff and client request desk" class="project-card-img" width="1600" height="900" loading="lazy">
+                        </span>
+                    </button>
+                    <div class="project-win-foot">
+                        <div class="project-win-copy">
+                            <p class="project-win-num">03 · Live + GitHub</p>
+                            <a class="project-win-live" href="https://deskflow-w1n5.onrender.com" target="_blank" rel="noopener noreferrer">Live</a>
+                            <h3 class="project-win-title">DeskFlow</h3>
+                            <p class="project-win-cat">Request desk</p>
+                            <p class="project-win-blurb">Staff vs client request desk. Open Live → sign in with a demo login on the page. Clients see only their tickets; staff see all, update status, and export CSV. First load after idle may take ~1 minute.</p>
+                            <p class="project-win-stack">Node.js · Express · SQLite</p>
+                        </div>
+                        <div class="project-win-actions">
+                            <a href="https://deskflow-w1n5.onrender.com" class="work-text-link" target="_blank" rel="noopener noreferrer">Live</a>
+                            <a href="https://github.com/Brian-K05/Deskflow" class="work-text-link" target="_blank" rel="noopener noreferrer">Source</a>
+                        </div>
+                    </div>
+                    <div class="project-details" hidden>
+                        <div class="project-category">Public demo · Request desk</div>
+                        <h3 class="project-title">DeskFlow</h3>
+                        <p class="project-description">How to try it: open Live (first open after idle can take about a minute on Render). Use a demo login shown on the sign-in page. As a client, create a request and see only your own tickets. As staff, view every ticket, change status, and export CSV. Public demo with dummy data — not a live client system. Node.js, Express, SQLite.</p>
+                        <div class="project-tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">EJS</span></div>
+                        <div class="project-links"><a href="https://deskflow-w1n5.onrender.com" class="btn-live-demo" target="_blank" rel="noopener noreferrer"><span>View live</span></a><a href="https://github.com/Brian-K05/Deskflow" class="btn-github" target="_blank" rel="noopener noreferrer"><span>View code</span></a></div>
+                    </div>
+                </article>
+                </div>
+                </div>
+                </div>
+                </div>
+
+                <div class="work-band work-band--production" id="production">
+                    <p class="work-band-kicker">Production internship</p>
+                    <article class="project-row project-card work-case work-case--feature" data-project="insurance-automation" data-deploy-url="#" data-github-url="#">
+                        <button type="button" class="work-case-stage js-open-case" data-cursor="VIEW →" aria-label="Open case study: MAXIN Insurance Data Management System">
+                            <img src="maxin-feature.jpg" alt="MAXIN Insurance Data Management System" class="work-case-stage-img" width="1920" height="1080" loading="lazy">
+                            <span class="work-case-stage-copy">
+                                <span class="project-win-num">04 / Production</span>
+                                <span class="shop-hook-title">MAXIN</span>
+                                <span class="work-case-stage-note">Intern lead · Machica Firm · no public URL</span>
+                                <span class="work-case-stage-cta">Explore case study →</span>
+                            </span>
+                        </button>
+                        <dl class="case-facts case-facts--strip">
+                            <div>
+                                <dt>Role</dt>
+                                <dd>Intern lead</dd>
+                            </div>
+                            <div>
+                                <dt>Status</dt>
+                                <dd>Production</dd>
+                            </div>
+                            <div>
+                                <dt>When I left</dt>
+                                <dd>3 staff</dd>
+                            </div>
+                            <div>
+                                <dt>Internship</dt>
+                                <dd>486 hours</dd>
+                            </div>
+                        </dl>
+                        <div class="project-details" hidden>
+                            <div class="project-category">Production system · Machica Firm, Inc. · 486-hour internship</div>
+                            <h3 class="project-title">MAXIN Insurance Data Management System</h3>
+                            <p class="project-description">The office ran insurance work on slow, manual steps. I led feature design and development with one co-intern. I built most of the backend: Node.js APIs, Supabase data model, a data-management module with CRUD for insurance records, Edge Functions, Gmail SMTP, Semaphore SMS, Excel reporting, and document generation. I also did part of the frontend, including a client portal. Leadership approved the deploy. Three staff were using it when I left. I do not own the live URL or the repository — ask about it in an interview; I cannot open it here.</p>
+                            <div class="project-tags"><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">Supabase</span><span class="tag">Edge Functions</span><span class="tag">Automation</span></div>
+                            <div class="project-links"><span class="project-link-disabled">No public URL — company owns the live system</span></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="work-archive">
+                    <p class="work-band-kicker">Also on GitHub</p>
+                    <a class="work-archive-row" href="https://github.com/Brian-K05/a4-word-barcode-generator" target="_blank" rel="noopener noreferrer" data-cursor="SRC →">
+                        <span class="work-archive-num">05</span>
+                        <span class="work-archive-copy">
+                            <span class="work-archive-title">A4 Word Barcode Generator</span>
+                            <span class="work-archive-meta">Python · Flask</span>
+                            <span class="work-archive-note">A small labeling tool, not a product demo.</span>
+                        </span>
+                        <span class="work-archive-go">Source</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience section-alt has-life" id="experience">
+        <span class="section-watermark" aria-hidden="true">Exp</span>
+        <div class="section-container">
+            <article class="experience-spread js-reveal">
+                <div class="experience-spread-head">
+                    <p class="page-number">02 / Experience</p>
+                    <h2 class="section-title">Experience</h2>
+                </div>
+                <figure class="experience-plate">
+                    <img src="machica-mark.png" alt="Machica mark" class="experience-plate-logo" width="800" height="800">
+                    <figcaption class="experience-plate-cap">Machica Firm, Inc.</figcaption>
+                </figure>
+                <ol class="experience-list">
+                    <li class="experience-item experience-item--rail">
+                        <div class="experience-when">
+                            <p class="experience-year">2026</p>
+                            <p class="experience-dates">Feb 2026 — May 2026</p>
+                        </div>
+                        <div class="experience-body">
+                            <p class="experience-org">Machica Firm, Inc.</p>
+                            <h3 class="experience-role">IT Intern</h3>
+                            <p class="experience-role-sub">Software Development &amp; Technical Support</p>
+                            <p class="experience-hours">486 hours</p>
+                            <p class="experience-tags"><span>Software development</span><span>Backend</span><span>Database</span><span>Automation</span><span>Technical support</span></p>
+                            <ul class="experience-points">
+                                <li>Led feature design and development of an Insurance Data Management &amp; Business Process Automation System with one co-intern. Leadership approved the deploy. Three staff were using it when I left. No public URL — the company owns the live system.</li>
+                                <li>Built most of the backend: REST APIs, authentication, Supabase data model, a data-management module with CRUD for insurance records, Edge Functions, Gmail SMTP, Semaphore SMS, Excel reporting, and document generation. Also contributed to the frontend.</li>
+                                <li>Deployed, tested, and maintained the live system over 486 hours. Office desktop and printer support when needed.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </article>
+        </div>
+    </section>
+
+    <section class="about has-life" id="about">
+        <span class="section-watermark" aria-hidden="true">About</span>
+        <div class="section-container">
+            <article class="about-spread js-reveal">
+                <div class="about-spread-copy">
+                    <p class="page-number">03 / About</p>
+                    <h2 class="about-headline">Systems you can run.<br><span class="highlight-orange">Backend-first.</span></h2>
+                    <p class="about-text">I build web systems end to end: <span class="about-mark">APIs</span>, <span class="about-mark">data</span> model, <span class="about-mark">screens</span>, <span class="about-mark">deploy</span>.</p>
+                    <p class="about-text-secondary">Based in Taguig City. BSIT, Leyte Normal University, graduated 16 June 2026. Led the Machica Firm internship system (486 hours). Public demos are on Work.</p>
+                    <dl class="about-index">
+                        <div>
+                            <dt>Focus</dt>
+                            <dd>Laravel · Node.js · Python</dd>
+                        </div>
+                        <div>
+                            <dt>Education</dt>
+                            <dd>BSIT, Leyte Normal University · graduated 16 June 2026</dd>
+                        </div>
+                        <div>
+                            <dt>Based in</dt>
+                            <dd>Taguig City, Philippines</dd>
+                        </div>
+                        <div>
+                            <dt>Open to</dt>
+                            <dd>Admin VA · junior web · first client</dd>
+                        </div>
+                    </dl>
+                </div>
+                <figure class="about-spread-photo">
+                    <img src="portrait-pro.jpg" alt="Portrait of Brian Kyle Salor" class="about-spread-img" width="800" height="1000">
+                </figure>
+            </article>
+        </div>
+    </section>
+
+    <div class="studio-marquee studio-marquee--rev" aria-hidden="true">
+        <div class="studio-marquee-track">
+            <span>Backend</span><i></i><span>Software</span><i></i><span>Laravel</span><i></i><span>Node.js</span><i></i><span>Python</span><i></i><span>Automation</span><i></i><span>APIs</span><i></i><span>Databases</span><i></i><span>Systems</span><i></i><span>Tests</span><i></i>
+            <span>Backend</span><i></i><span>Software</span><i></i><span>Laravel</span><i></i><span>Node.js</span><i></i><span>Python</span><i></i><span>Automation</span><i></i><span>APIs</span><i></i><span>Databases</span><i></i><span>Systems</span><i></i><span>Tests</span><i></i>
+        </div>
+    </div>
+
+    <section class="tech-stack-section has-life" id="tech-stack">
+        <span class="section-watermark" aria-hidden="true">Skills</span>
+        <div class="section-container">
+            <div class="skills-spread js-reveal">
+                <div class="skills-spread-copy">
+                    <p class="page-number">04 / Skills</p>
+                    <h2 class="section-title">Skills</h2>
+                    <p class="tech-stack-intro">Laravel, Node.js, and Python are on the public demos. Node.js, Supabase, and Edge Functions are on the Machica production system. React, React Native, Angular, Flutter, and Kotlin: coursework / practice — no public project here.</p>
+                    <p class="skills-spread-hint">01 stays open first. Tap 02 or 03 to switch — one group at a time.</p>
+                </div>
+            </div>
+            <div class="skill-accord" data-skill-accord>
+                <article class="skill-panel is-open" data-skill="shipped">
+                    <button type="button" class="skill-panel-head" id="skill-head-shipped" aria-expanded="true" aria-controls="skill-body-shipped">
+                        <span class="skill-panel-num">01</span>
+                        <span class="skill-panel-label">Used on shipped work</span>
+                        <span class="skill-panel-meta">14</span>
+                        <span class="skill-panel-chev" aria-hidden="true"></span>
+                    </button>
+                    <div class="skill-panel-body" id="skill-body-shipped" role="region" aria-labelledby="skill-head-shipped">
+                    <ul class="skill-icon-grid">
+                        <li class="skill-icon" data-group="backend" title="Used in SlotBook">
+                            <img src="https://cdn.simpleicons.org/laravel/FF2D20" alt="" width="28" height="28">
+                            <span>Laravel</span>
+                            <small>SlotBook</small>
+                        </li>
+                        <li class="skill-icon" data-group="backend" title="Used in SlotBook">
+                            <img src="https://cdn.simpleicons.org/php/777BB4" alt="" width="28" height="28">
+                            <span>PHP</span>
+                            <small>SlotBook</small>
+                        </li>
+                        <li class="skill-icon" data-group="backend" title="Used in MAXIN and DeskFlow">
+                            <img src="https://cdn.simpleicons.org/nodedotjs/339933" alt="" width="28" height="28">
+                            <span>Node.js</span>
+                            <small>MAXIN · DeskFlow</small>
+                        </li>
+                        <li class="skill-icon" data-group="backend" title="Used in DeskFlow">
+                            <img src="https://cdn.simpleicons.org/express/000000" alt="" width="28" height="28">
+                            <span>Express</span>
+                            <small>DeskFlow</small>
+                        </li>
+                        <li class="skill-icon" data-group="backend" title="Used in PaperOut">
+                            <img src="https://cdn.simpleicons.org/python/3776AB" alt="" width="28" height="28">
+                            <span>Python</span>
+                            <small>PaperOut</small>
+                        </li>
+                        <li class="skill-icon" data-group="backend" title="Used in PaperOut">
+                            <img src="https://cdn.simpleicons.org/flask/000000" alt="" width="28" height="28">
+                            <span>Flask</span>
+                            <small>PaperOut</small>
+                        </li>
+                        <li class="skill-icon" data-group="backend" title="Used on shipped work">
+                            <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" width="28" height="28">
+                            <span>JavaScript</span>
+                            <small>Shipped work</small>
+                        </li>
+                        <li class="skill-icon" data-group="backend" title="Used in PaperOut">
+                            <span class="skill-icon-mark" aria-hidden="true">dx</span>
+                            <span>python-docx</span>
+                            <small>PaperOut</small>
+                        </li>
+                        <li class="skill-icon" data-group="database" title="Used in SlotBook">
+                            <img src="https://cdn.simpleicons.org/mysql/4479A1" alt="" width="28" height="28">
+                            <span>MySQL</span>
+                            <small>SlotBook</small>
+                        </li>
+                        <li class="skill-icon" data-group="database" title="Used in DeskFlow">
+                            <img src="https://cdn.simpleicons.org/sqlite/003B57" alt="" width="28" height="28">
+                            <span>SQLite</span>
+                            <small>DeskFlow</small>
+                        </li>
+                        <li class="skill-icon" data-group="database" title="Used in MAXIN">
+                            <img src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="" width="28" height="28">
+                            <span>Supabase</span>
+                            <small>MAXIN</small>
+                        </li>
+                        <li class="skill-icon" data-group="engineering" title="Used in MAXIN">
+                            <span class="skill-icon-mark" aria-hidden="true">API</span>
+                            <span>REST APIs</span>
+                            <small>MAXIN</small>
+                        </li>
+                        <li class="skill-icon" data-group="engineering" title="Used in MAXIN">
+                            <span class="skill-icon-mark" aria-hidden="true">EF</span>
+                            <span>Edge Functions</span>
+                            <small>MAXIN</small>
+                        </li>
+                        <li class="skill-icon" data-group="engineering">
+                            <img src="https://cdn.simpleicons.org/git/F05032" alt="" width="28" height="28">
+                            <span>Git / GitHub</span>
+                            <small>All work</small>
+                        </li>
+                    </ul>
+                    </div>
+                </article>
+                <article class="skill-panel" data-skill="automation">
+                    <button type="button" class="skill-panel-head" id="skill-head-auto" aria-expanded="false" aria-controls="skill-body-auto">
+                        <span class="skill-panel-num">02</span>
+                        <span class="skill-panel-label">Automation</span>
+                        <span class="skill-panel-meta">03</span>
+                        <span class="skill-panel-chev" aria-hidden="true"></span>
+                    </button>
+                    <div class="skill-panel-body" id="skill-body-auto" role="region" aria-labelledby="skill-head-auto">
+                    <ul class="skill-icon-grid">
+                        <li class="skill-icon">
+                            <span class="skill-icon-mark" aria-hidden="true">01</span>
+                            <span>Business process automation</span>
+                            <small>MAXIN</small>
+                        </li>
+                        <li class="skill-icon">
+                            <span class="skill-icon-mark" aria-hidden="true">02</span>
+                            <span>Email &amp; SMS</span>
+                            <small>MAXIN</small>
+                        </li>
+                        <li class="skill-icon">
+                            <span class="skill-icon-mark" aria-hidden="true">03</span>
+                            <span>Document generation</span>
+                            <small>MAXIN · PaperOut</small>
+                        </li>
+                    </ul>
+                    </div>
+                </article>
+                <article class="skill-panel" data-skill="also">
+                    <button type="button" class="skill-panel-head" id="skill-head-also" aria-expanded="false" aria-controls="skill-body-also">
+                        <span class="skill-panel-num">03</span>
+                        <span class="skill-panel-label">Also used</span>
+                        <span class="skill-panel-meta">05</span>
+                        <span class="skill-panel-chev" aria-hidden="true"></span>
+                    </button>
+                    <div class="skill-panel-body" id="skill-body-also" role="region" aria-labelledby="skill-head-also">
+                    <ul class="skill-icon-grid">
+                        <li class="skill-icon">
+                            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="" width="28" height="28">
+                            <span>React</span>
+                            <small>Coursework</small>
+                        </li>
+                        <li class="skill-icon">
+                            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="" width="28" height="28">
+                            <span>React Native</span>
+                            <small>Coursework</small>
+                        </li>
+                        <li class="skill-icon">
+                            <img src="https://cdn.simpleicons.org/angular/DD0031" alt="" width="28" height="28">
+                            <span>Angular</span>
+                            <small>Coursework</small>
+                        </li>
+                        <li class="skill-icon">
+                            <img src="https://cdn.simpleicons.org/flutter/02569B" alt="" width="28" height="28">
+                            <span>Flutter</span>
+                            <small>Coursework</small>
+                        </li>
+                        <li class="skill-icon">
+                            <img src="https://cdn.simpleicons.org/kotlin/7F52FF" alt="" width="28" height="28">
+                            <span>Kotlin</span>
+                            <small>Coursework</small>
+                        </li>
+                    </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="certifications has-life" id="certificates">
+        <span class="section-watermark" aria-hidden="true">Certs</span>
+        <span id="leadership" hidden></span>
+        <div class="section-container">
+            <div class="certifications-header js-reveal">
+                <div class="certifications-header-left">
+                    <div class="page-number">05 / Certificates</div>
+                    <h2 class="section-title">Certificates</h2>
+                </div>
+            </div>
+            <div class="certifications-content">
+                <div class="certs-lead" data-cert-board>
+                    <div class="certs-scans" data-cert-stage></div>
+                    <p class="certs-swap-hint">Tap a card to swap it onto the scan above. Left side → left scan. Right side → right scan.</p>
+                    <div class="certs-files" data-cert-tray></div>
+                    <div class="certs-foot js-reveal">
+                        <p class="certifications-intro">These are the certificates I have files for. I hosted a technical webinar in November 2025; I was not the speaker.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="certificates-gallery-modal" id="certificatesGalleryModal" role="dialog" aria-modal="true" aria-labelledby="certificatesGalleryTitle" aria-hidden="true">
+        <div class="modal-overlay"></div>
+        <div class="certificates-modal-content">
+            <div class="certificates-modal-head">
+                <h2 class="certificates-modal-title" id="certificatesGalleryTitle">Selected certificates</h2>
+                <button type="button" class="modal-close" aria-label="Close gallery">&times;</button>
+            </div>
+            <div class="certificates-gallery-grid" id="certificatesGalleryGrid"></div>
+        </div>
+    </div>
+
+    <div class="case-drawer" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-hidden="true">
+        <button type="button" class="case-drawer-scrim" data-case-close aria-label="Close project details"></button>
+        <aside class="case-drawer-panel" tabindex="-1">
+            <header class="case-drawer-head">
+                <p class="case-drawer-kicker" id="case-drawer-kicker"></p>
+                <button type="button" class="case-drawer-close" data-case-close aria-label="Close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </header>
+            <figure class="case-drawer-media" id="case-drawer-media" hidden></figure>
+            <h2 class="case-drawer-title" id="project-modal-title"></h2>
+            <p class="case-drawer-copy" id="case-drawer-copy"></p>
+            <div class="case-drawer-tags" id="case-drawer-tags"></div>
+            <div class="case-drawer-links" id="case-drawer-links"></div>
+        </aside>
+    </div>
+
+    <section class="contact contact-cta-band contact-enquiry has-life" id="contact">
+        <div class="contact-enquiry-bg" aria-hidden="true">
+            <img src="contact-bg.jpg" alt="" width="1920" height="1080">
+        </div>
+        <div class="contact-enquiry-inner">
+            <div class="contact-enquiry-copy js-reveal">
+                <p class="contact-enquiry-kicker"><i aria-hidden="true"></i> Start a conversation</p>
+                <h2 class="contact-enquiry-title">Have a project <em>in mind?</em></h2>
+                <p class="contact-enquiry-lead">Hiring, a brief, or a question — send a note and I’ll reply.</p>
+                <p class="contact-enquiry-call">
+                    <span>Prefer a quick call?</span>
+                    <a href="tel:+639705406985">Call me <span aria-hidden="true">↗</span></a>
+                </p>
+            </div>
+            <form class="contact-enquiry-form js-reveal" id="enquiry-form" action="https://formsubmit.co/f8449c711869699f8781e5337dc66716" method="POST">
+                <input type="hidden" name="_subject" value="Client work inquiry">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://brian-k05.github.io/Portfolio/#contact">
+                <input type="hidden" name="_replyto" id="enquiry-replyto" value="">
+                <input type="text" name="_honey" class="enquiry-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <div class="enquiry-row">
+                    <label class="enquiry-field">
+                        <span>Name</span>
+                        <input type="text" name="name" autocomplete="name" required placeholder="Your name">
+                    </label>
+                    <label class="enquiry-field">
+                        <span>Email</span>
+                        <input type="email" name="email" autocomplete="email" required placeholder="you@company.com">
+                    </label>
+                </div>
+                <label class="enquiry-field">
+                    <span>What do you need help with?</span>
+                    <select name="need" required>
+                        <option value="" selected disabled>Select one</option>
+                        <option value="Website">Website</option>
+                        <option value="Web app">Web app</option>
+                        <option value="Virtual assistant">Virtual assistant (admin)</option>
+                        <option value="Technical VA">Technical VA (admin + web)</option>
+                        <option value="Automation">Automation</option>
+                        <option value="Something else">Something else</option>
+                    </select>
+                </label>
+                <label class="enquiry-field">
+                    <span>Tell me a little more</span>
+                    <textarea name="message" rows="4" required placeholder="The goal, timeline, or problem you’re trying to solve."></textarea>
+                </label>
+                <button type="submit" class="enquiry-submit">Send enquiry <span aria-hidden="true">↗</span></button>
+                <p class="enquiry-note">Enquiries go to <a href="mailto:briankylesalor02@gmail.com">briankylesalor02@gmail.com</a>. The first send needs a one-time Formsubmit confirm in that inbox.</p>
+                <p class="enquiry-status" data-enquiry-status hidden>Thanks — I’ll reply to that email.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer footer-editorial">
+        <div class="footer-inner js-reveal">
+            <div class="footer-grid">
+                <div class="footer-col footer-col--brand">
+                    <div class="footer-brand-row">
+                        <a href="#home" class="logo logo--footer" aria-label="Brian Kyle Salor">
+                            <span class="wordmark" aria-hidden="true">Brian<span class="wordmark-dot">.</span></span>
+                        </a>
+                    </div>
+                    <p class="footer-headline">Virtual assistant. Junior web developer. Open to a first client.</p>
+                    <p class="footer-address">Taguig City</p>
+                    <p class="footer-contact-line">
+                        <a href="mailto:briankylesalor02@gmail.com">briankylesalor02@gmail.com</a>
+                        <span class="footer-contact-sep" aria-hidden="true">·</span>
+                        <a href="tel:+639705406985">+63 970 540 6985</a>
+                    </p>
+                </div>
+                <div class="footer-col footer-col--aside">
+                    <p class="footer-newsletter-label">Elsewhere</p>
+                    <div class="footer-social-row" role="list">
+                        <a href="https://github.com/Brian-K05" target="_blank" rel="noopener noreferrer" class="footer-social-pill" role="listitem">GitHub</a>
+                        <a href="https://www.linkedin.com/in/briankylesalor" target="_blank" rel="noopener noreferrer" class="footer-social-pill" role="listitem">LinkedIn</a>
+                        <a href="https://www.facebook.com/brian.kyle.salor/" target="_blank" rel="noopener noreferrer" class="footer-social-pill" role="listitem">Facebook</a>
+                    </div>
+                    <a href="Brian-Kyle-Salor-Software-Developer-Resume.pdf" class="footer-resume-link" download="Brian-Kyle-Salor-Software-Developer-Resume.pdf">Download CV</a>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; 2026 Brian Kyle Salor. All rights reserved.</p>
+                <p class="footer-tagline">Open to a first client</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Brian Kyle Salor",
+        "jobTitle": "Virtual Assistant",
+        "description": "Virtual assistant and junior web developer in Taguig City. Admin VA work plus Laravel, Node.js, and Python. Public demos and a production internship at Machica Firm. Open to a first client.",
+        "knowsAbout": ["Laravel", "PHP", "Node.js", "Express", "SQLite", "JavaScript", "Python", "Flask", "python-docx", "REST APIs", "MySQL", "Supabase", "Edge Functions"],
+        "email": "mailto:briankylesalor02@gmail.com",
+        "telephone": "+63-970-540-6985",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Taguig City",
+            "addressCountry": "PH"
+        },
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Leyte Normal University"
+        },
+        "url": "https://brian-k05.github.io/Portfolio",
+        "sameAs": [
+            "https://github.com/Brian-K05",
+            "https://www.linkedin.com/in/briankylesalor",
+            "https://www.facebook.com/brian.kyle.salor/"
+        ]
+    }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mouse-follower@1.1.2/dist/mouse-follower.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+    <script src="motion.js"></script>
+</body>
+</html>
