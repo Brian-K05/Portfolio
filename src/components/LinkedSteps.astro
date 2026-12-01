@@ -6,11 +6,11 @@
  */
 import { steps, chat } from '../data/steps';
 ---
-<section class="ls on-slip" aria-labelledby="ls-title" data-ls>
+<section class="ls on-slip" id="steps" aria-labelledby="ls-title" data-ls>
   <div class="wrap">
     <div class="ls__intro">
       <h2 id="ls-title" class="t-h2">One order, from a chat to the desk.</h2>
-      <p class="t-lede">Each step pairs what the customer sees with what the system does. The plain line is for a shop owner; the blue line is for an engineer.</p>
+      <p class="t-lede">This is the sample order from my homepage receipt, followed through the system. Each step pairs what the customer sees with what the system does: the plain line is for a shop owner, the blue line for an engineer.</p>
     </div>
     <div class="ls__grid">
       <div class="ls-phone" aria-hidden="true">
@@ -49,7 +49,9 @@ import { steps, chat } from '../data/steps';
   .ls-msg i { width: 30px; height: 30px; border-radius: 50%; background: var(--carbon); color: #fff; display: grid; place-items: center; font: 700 12px var(--sans); font-style: normal; }
   .ls-msg b { font-size: 15px; display: block; } .ls-msg span { font-size: 12.5px; color: var(--grey); }
   .ls-chat { display: grid; gap: 6px; }
-  .ls-bub { max-width: 84%; padding: 7px 11px; border-radius: 14px; font-size: 14.5px; line-height: 1.4; transition: opacity 180ms ease, box-shadow 180ms ease; }
+  .ls-bub { max-width: 84%; padding: 7px 11px; border-radius: 14px; font-size: 14.5px; line-height: 1.4; position: relative; transition: opacity 180ms ease; }
+  /* The current-moment ring is drawn once and faded in: opacity stays on the compositor, no box-shadow repaint while scrolling. */
+  .ls-bub::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 3px var(--carbon-wash); opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
   .ls-bub.c { justify-self: start; background: #E2E3DC; border-bottom-left-radius: 4px; }
   .ls-bub.s { justify-self: end; background: var(--carbon); color: #fff; border-bottom-right-radius: 4px; }
   .ls-sys { margin: 2px 0; font: 400 12px var(--mono); color: var(--grey); text-align: center; transition: opacity 180ms ease; }
@@ -57,7 +59,7 @@ import { steps, chat } from '../data/steps';
   .ls-rc { display: block; margin-top: 6px; width: 100px; height: 40px; background: #fff; border-radius: 3px; border-top: 3px dashed #9AA0A8; }
   .ls-note { margin-top: 12px; font-size: 12.5px; color: var(--grey); text-align: center; }
   .ls-phone.has-cur .ls-bub:not(.is-cur), .ls-phone.has-cur .ls-sys:not(.is-cur) { opacity: .4; }
-  .ls-bub.is-cur { box-shadow: 0 0 0 3px var(--carbon-wash); }
+  .ls-bub.is-cur::after { opacity: 1; }
   .ls-sys.is-cur { color: var(--carbon); }
   .ls-steps { list-style: none; counter-reset: s; display: grid; gap: 4px; }
   .ls-step { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; padding: 22px 18px 22px 0; border-top: 1px dashed var(--rule); }
@@ -66,12 +68,15 @@ import { steps, chat } from '../data/steps';
   .ls-step h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
   .ls-step p { font-size: 16.5px; line-height: 1.55; color: #33363C; max-width: 56ch; }
   .ls-step .tech { font: 400 13.5px/1.7 var(--mono); color: var(--carbon); }
-  .ls__ctrl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+  /* Pinned to the viewport bottom while the steps are on screen, so scrolling to a step never hides the focused button (WCAG 2.4.11). */
+  .ls__ctrl { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; padding-block: 12px; background: var(--slip); box-shadow: 0 -1px 0 var(--rule); }
   .ls__ctrl[hidden] { display: none; }
   .ls__out { font-size: var(--t-small); color: var(--grey); }
   .ls__tested { margin-top: 28px; padding: 18px 20px; background: #fff; border-inline-start: 3px solid var(--carbon); font-size: 15.5px; max-width: 60ch; }
   @media (max-width: 1023px) { .ls__grid { grid-template-columns: 1fr; } .ls-phone { position: static; max-width: 420px; } }
-  @media (prefers-reduced-motion: reduce) { .ls-bub, .ls-sys, .ls-step::before { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .ls-bub, .ls-bub::after, .ls-sys, .ls-step::before { transition: none; } }
+  /* Forced colours drop background fills; keep the current step number marked with system colours. */
+  @media (forced-colors: active) { .ls-step.is-cur::before { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } }
 </style>
 
 <script>

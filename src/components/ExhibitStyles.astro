@@ -1,0 +1,10 @@
+---
+/**
+ * PORTFOLIO-006 DEC-22: the exhibit CSS, emitted inline once per page and only on pages that render an exhibit,
+ * instead of a shared stylesheet that blocked first paint on every case page (including AC Shop, which has none).
+ * Base and page stylesheets stay external and cached. Selectors are all under .art (see src/styles/exhibit.css).
+ */
+import css from '../styles/exhibit.css?raw';
+const min = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,])\s*/g, '$1').trim();
+---
+<style is:inline set:html={min}></style>

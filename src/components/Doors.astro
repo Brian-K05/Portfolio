@@ -7,9 +7,9 @@ const { heading, doors } = Astro.props;
 <section class="wrap doors-sec" aria-labelledby="doors-title">
   <h2 id="doors-title" class="t-h2">{heading}</h2>
   <div class="doors">
-    {doors.map((d) => (
-      <a class="door" href={d.href} download={d.download} rel={d.external ? 'noopener' : undefined}>
-        <span class="door__k">{d.k}</span><span class="door__t">{d.t}</span><span class="door__a">{d.a}</span>
+    {doors.map((d, i) => (
+      <a class="door" href={d.href} download={d.download} rel={d.external ? 'noopener' : undefined} aria-labelledby={`door-t${i} door-a${i}`} aria-describedby={`door-k${i}`}>
+        <span class="door__k" id={`door-k${i}`}>{d.k}</span><span class="door__t" id={`door-t${i}`}>{d.t}</span><span class="door__a" id={`door-a${i}`}>{d.a}</span>
       </a>
     ))}
   </div>
@@ -23,7 +23,8 @@ const { heading, doors } = Astro.props;
   .door__k { font-size: var(--t-small); color: var(--grey); }
   .door__t { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
   .door__a { margin-top: 6px; font-weight: 600; color: var(--carbon); }
-  .door:active { transform: scale(.99); }
-  @media (hover: hover) and (pointer: fine) { .door:hover { transform: translateY(-2px); } .door:hover .door__a { text-decoration: underline; text-underline-offset: 3px; } }
+  .door:active { transform: scale(.99); transition-duration: 160ms; }
+  @media (hover: hover) and (pointer: fine) { .door:hover .door__a { text-decoration: underline; text-underline-offset: 3px; } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .door:hover { transform: translateY(-2px); } }
   @media (max-width: 719px) { .doors { grid-template-columns: 1fr; } }
 </style>

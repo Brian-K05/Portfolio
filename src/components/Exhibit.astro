@@ -20,14 +20,53 @@ const { slug, size = 'md' } = Astro.props;
     </div>
   )}
   {slug === 'machica' && (
-    <div class="fan" aria-hidden="true">
-      <div class="card"><b>Insurance record</b>Updated by staff</div>
-      <svg class="fan__lines" viewBox="0 0 54 120"><path d="M0 60 C 30 60, 24 18, 54 18 M0 60 H54 M0 60 C 30 60, 24 102, 54 102" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" /></svg>
-      <div class="fan__out"><span>Email</span><span>SMS</span><span>Excel report</span></div>
+    <div class="mx">
+      <p class="sr-only">Illustration with sample data: when staff update an insurance record, the system sends an email and an SMS about the change and adds it to a spreadsheet report.</p>
+      <div class="mx-record" aria-hidden="true">
+        <p class="mx-k">Insurance record</p>
+        <dl>
+          <div><dt>Record</dt><dd>Sample 0142</dd></div>
+          <div><dt>Client</dt><dd>Sample client</dd></div>
+          <div><dt>Status</dt><dd class="mx-chg">Updated</dd></div>
+        </dl>
+        <p class="mx-by">Saved by staff</p>
+      </div>
+      <svg class="mx-lines" viewBox="0 0 56 190" aria-hidden="true"><path d="M0 95 C 30 95, 26 30, 56 30 M0 95 H56 M0 95 C 30 95, 26 160, 56 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" /></svg>
+      <div class="mx-out" aria-hidden="true">
+        <div class="mx-email">
+          <p class="mx-hd"><span>To</span>sample@example.com</p>
+          <p class="mx-hd"><span>Subject</span>Record 0142 updated</p>
+          <p class="mx-body">Record 0142 changed status to Updated.</p>
+        </div>
+        <p class="mx-sms"><span class="mx-sms__k">SMS</span>Record 0142: status Updated.</p>
+        <table class="mx-sheet">
+          <thead><tr><th>Record</th><th>Client</th><th>Status</th><th>Changed</th></tr></thead>
+          <tbody><tr><td>0141</td><td>Sample</td><td>Active</td><td>May 09</td></tr><tr class="is-new"><td>0142</td><td>Sample</td><td>Updated</td><td>May 12</td></tr></tbody>
+        </table>
+      </div>
     </div>
   )}
   {slug === 'apexed' && (
-    <div class="stack" aria-hidden="true"><span>Next.js frontend<small>TypeScript</small></span><span>Laravel API<small>Supabase auth</small></span><span>RAG engine<small>Qdrant, OpenAI, DeepSeek</small></span></div>
+    <div class="ax">
+      <p class="sr-only">Illustration with sample data: a customer asks a shop a question in Messenger; the assistant searches the shop's catalog, answers, creates the order and sends a receipt. Beside it, a Page post schedule where a failed post can be retried.</p>
+      <div class="ax-thread" aria-hidden="true">
+        <p class="ax-top"><i>S</i><span><b>Sample shop</b>Messenger, sample conversation</span></p>
+        <p class="ax-bub c">Do you have the denim jacket in size M?</p>
+        <p class="ax-note">searched the catalog</p>
+        <p class="ax-bub s">Yes, size M is in stock. Shall I place the order?</p>
+        <p class="ax-bub c">Yes, please.</p>
+        <p class="ax-note">order created</p>
+        <p class="ax-bub s">Here is your receipt.<i class="ax-rcpt"></i></p>
+      </div>
+      <div class="ax-sched" aria-hidden="true">
+        <p class="ax-sched__t">Page posts</p>
+        <ul>
+          <li><span class="ax-when">Sat 10:00</span><span>New arrivals</span><span class="ax-st ok">Published</span></li>
+          <li class="is-fail"><span class="ax-when">Sun 18:00</span><span>Weekend sale</span><span class="ax-st">Failed <b class="ax-retry">Retry</b></span></li>
+          <li><span class="ax-when">Mon 09:00</span><span>Restock notice</span><span class="ax-st">Scheduled</span></li>
+        </ul>
+      </div>
+    </div>
   )}
   {slug === 'towards-safety' && (
     <div class="duo" aria-hidden="true">
@@ -55,45 +94,6 @@ const { slug, size = 'md' } = Astro.props;
       <img src={u('/work/paperout.webp')} alt="PaperOut job ticket, local run with demo data" width="1440" height="900" loading="lazy" decoding="async" />
     </div>
   )}
-  <span class="art__label">{slug === 'public-builds' ? 'Real screenshots from local runs, demo data' : slug === 'sign2text' ? 'Concept illustration' : ['towards-safety', 'csjs'].includes(slug) ? 'Illustration, sample data' : 'Illustration'}</span>
+  <span class="art__label">{slug === 'public-builds' ? 'Real screenshots from local runs, demo data' : slug === 'sign2text' ? 'Concept illustration' : ['towards-safety', 'csjs', 'machica', 'apexed'].includes(slug) ? 'Illustration, sample data' : 'Illustration'}</span>
 </div>
 
-<style>
-  .art { position: relative; background: var(--slip); border-radius: var(--r-paper); padding: 26px 24px 42px; overflow: hidden; color: var(--carbon); }
-  .art--lg { min-height: 440px; display: grid; place-items: center; background: #DEDFD7; }
-  /* Large exhibits scale the drawing itself, not just the frame. zoom scales layout too, so nothing overlaps. */
-  @media (min-width: 1024px) { .art--lg > :not(.art__label) { zoom: 1.45; } }
-  .art__label { position: absolute; left: 18px; bottom: 12px; font-size: 12px; color: var(--grey); }
-  .mono { font: 400 13px/1.85 var(--mono); color: var(--carbon); }
-  .row { display: flex; justify-content: space-between; gap: 12px; }
-  .rcpt-mini { position: relative; width: min(360px, 100%); background: #fff; padding: 22px 22px 18px; box-shadow: var(--paper-box-shadow); }
-  .rm-head { font: 700 17px var(--sans); color: var(--ink); }
-  .rm-sub { font: 400 12px var(--mono); color: var(--grey); margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1.5px dashed #C3C5CB; }
-  .rcpt-mini .stamp { position: absolute; right: 16px; top: 16px; font-size: 14px; }
-  .card { display: grid; gap: 4px; background: #fff; border-radius: 2px; padding: 12px 14px; font-size: 14px; color: var(--ink); box-shadow: 0 1px 0 rgb(0 0 0 / .05); }
-  .card b { font-size: 12.5px; color: var(--grey); font-weight: 500; }
-  .fan, .duo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
-  .duo { grid-template-columns: 1fr auto 1fr; }
-  .art--csjs .duo { grid-template-columns: 1fr 1fr; }
-  .fan__lines { width: 48px; height: 110px; }
-  .duo__arrow { width: 36px; height: 12px; }
-  .fan__out { display: grid; gap: 8px; }
-  .fan__out span { display: block; background: #fff; border-inline-start: 3px solid var(--carbon); padding: 7px 10px; font: 400 12.5px var(--mono); }
-  .pin { display: inline-block; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; background: var(--stamp); transform: rotate(-45deg); margin: 2px 0; }
-  .stack { display: grid; perspective: 900px; }
-  .stack span { display: block; margin-top: -10px; padding: 12px 14px; background: #fff; border-radius: 2px; font-size: 14px; font-weight: 600; color: var(--ink); box-shadow: 0 6px 12px -8px rgb(30 35 60 / .4); transform: rotateX(18deg); }
-  .stack span:first-child { margin-top: 0; }
-  .stack small { display: block; font: 400 12px var(--mono); color: var(--carbon); }
-  .s2t { display: grid; gap: 16px; width: min(100%, 300px); }
-  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-  .tiles span { aspect-ratio: 1; display: grid; place-items: center; background: #fff; border-radius: 3px; font-weight: 700; font-size: 18px; color: var(--ink); }
-  .tiles span.on { background: var(--carbon); color: #fff; }
-  .s2t__hand { order: -1; display: block; width: 112px; height: auto; margin-inline: auto; }
-  .opts { display: flex; gap: 6px; margin-top: 4px; }
-  .opts span { border: 1.5px solid #C9CBD1; border-radius: 999px; padding: 2px 11px; font-size: 13px; }
-  .opts span.on { border-color: var(--carbon); color: var(--carbon); font-weight: 600; }
-  .rank { font: 400 12.5px var(--mono); color: var(--carbon); }
-  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .shots img { width: 100%; height: auto; border: 5px solid #fff; border-radius: 3px; box-shadow: 0 1px 0 rgb(0 0 0 / .05); }
-  @media (max-width: 599px) { .fan, .duo, .art--csjs .duo { grid-template-columns: 1fr; } .fan__lines, .duo__arrow { display: none; } .shots { grid-template-columns: 1fr; } }
-</style>

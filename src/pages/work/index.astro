@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Exhibit from '../../components/Exhibit.astro';
+import ExhibitStyles from '../../components/ExhibitStyles.astro';
 import Doors from '../../components/Doors.astro';
 import { u } from '../../lib/url';
 import { work, person } from '../../data/work';
@@ -18,14 +19,15 @@ const size = (slug: string) => (slug === 'ac-shop' ? 'lg' : 'md');
     <p class="t-lede">Live client work first, then the internship and the contract that shaped it, then independent builds. Private systems are shown as illustrations; public builds show real screenshots. <a class="txt-link" href="#list">Skip to the list</a></p>
   </section>
 
+  <ExhibitStyles />
   <section class="wrap wall" aria-label="Projects">
     {work.map((w) => (
-      <a class:list={['piece', place[w.slug]]} href={u(`/work/${w.slug}/`)}>
+      <a class:list={['piece', place[w.slug]]} href={u(`/work/${w.slug}/`)} aria-labelledby={`pt-${w.slug}`} aria-describedby={`pk-${w.slug} ps-${w.slug}`}>
         <Exhibit slug={w.slug} size={size(w.slug)} />
         <span class="lbl">
-          <span class="lbl__k">{w.kindLabel}, {w.period.replace('present', 'now')}{w.slug === 'ac-shop' ? '. Sole developer.' : ''}</span>
-          <h2 class="lbl__t" style={`view-transition-name: case-${w.slug}`}>{w.title}</h2>
-          <span class="lbl__s">{w.summary}</span>
+          <span class="lbl__k" id={`pk-${w.slug}`}>{w.kindLabel}, {w.period.replace('present', 'now')}{w.slug === 'ac-shop' ? '. Sole developer.' : ''}</span>
+          <h2 class="lbl__t" id={`pt-${w.slug}`} style={`view-transition-name: case-${w.slug}`}>{w.title}</h2>
+          <span class="lbl__s" id={`ps-${w.slug}`}>{w.summary}</span>
         </span>
       </a>
     ))}
@@ -64,8 +66,9 @@ const size = (slug: string) => (slug === 'ac-shop' ? 'lg' : 'md');
   .wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px var(--gutter); padding-bottom: clamp(72px, 7vw, 112px); }
   .piece { display: grid; gap: 14px; align-content: start; text-decoration: none; color: var(--ink); }
   .piece :global(.art) { transition: transform var(--d-ui) var(--ease-out); }
-  .piece:active :global(.art) { transform: scale(.99); }
-  @media (hover: hover) and (pointer: fine) { .piece:hover :global(.art) { transform: translateY(-3px); } .piece:hover .lbl__t { text-decoration: underline; text-underline-offset: 4px; } }
+  .piece:active :global(.art) { transform: scale(.99); transition-duration: 160ms; }
+  @media (hover: hover) and (pointer: fine) { .piece:hover .lbl__t { text-decoration: underline; text-underline-offset: 4px; } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .piece:hover :global(.art) { transform: translateY(-3px); } }
   .lbl { display: grid; gap: 2px; }
   .lbl__k { font-size: 14px; color: var(--grey); }
   .lbl__t { font-size: clamp(1.375rem, 1.2rem + .7vw, 1.875rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }

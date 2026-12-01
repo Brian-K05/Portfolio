@@ -54,7 +54,7 @@ const next = new URL(u('/contact/?sent=1'), Astro.site).href;
         </div>
         <div class="pad__send">
           <button class="btn" type="submit">Send note</button>
-          <p class="t-small">Sent through Formsubmit to {person.email}.</p>
+          <p class="t-small">Your note goes through Formsubmit, a third-party form service, to my Gmail inbox ({person.email}). This website has no database and does not store it.</p>
         </div>
       </form>
       <p class="direct">Prefer email? Write to <a href={`mailto:${person.email}`}>{person.email}</a>.</p>
@@ -78,7 +78,7 @@ const next = new URL(u('/contact/?sent=1'), Astro.site).href;
   .paths legend { grid-column: 1 / -1; font-size: 17px; margin-bottom: 0; float: left; width: 100%; }
   .path { position: relative; display: block; }
   .path input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .path span { display: grid; gap: 4px; min-height: 100%; padding: 16px 18px; border-radius: var(--r-paper); border: 1.5px solid #B6B8BF; background: #fff; transition: border-color 150ms ease, box-shadow 150ms ease; }
+  .path span { display: grid; gap: 4px; min-height: 100%; padding: 16px 18px; border-radius: var(--r-paper); border: 1.5px solid #85888F; background: #fff; } /* 3.55:1 on the card, 3.27:1 on the pad (1.4.11) */
   .path b { font-size: 18px; letter-spacing: -.01em; }
   .path small { font-size: var(--t-small); color: var(--grey); }
   .path input:checked + span { border-color: var(--carbon); box-shadow: inset 4px 0 0 var(--carbon); }

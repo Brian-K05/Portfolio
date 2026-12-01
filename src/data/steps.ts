@@ -18,7 +18,7 @@ export const chat: ChatMoment[] = [
   { s: 1, from: 'c', t: 'Roses for Saturday pickup?' },
   { s: 2, from: 'sys', t: 'checking the catalog' },
   { s: 2, from: 's', t: 'Yes. These two are available for Saturday.' },
-  { s: 3, from: 'c', t: 'The red one, please. Pickup Saturday, card says "Happy birthday, Ma".' },
+  { s: 3, from: 'c', t: 'The red one, please. Pickup Saturday, card says “Happy birthday, Ma”.' },
   { s: 4, from: 's', t: 'Here is the payment QR for your order.', qr: true },
   { s: 5, from: 'c', t: 'Paid. Sending the proof now.' },
   { s: 5, from: 'sys', t: 'staff reviewing payment' },

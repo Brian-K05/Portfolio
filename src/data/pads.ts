@@ -39,8 +39,8 @@ export const pads: Pad[] = [
       ['Staff desk', 'payment proof approved'],
       ['Receipt', 'image sent in Messenger']
     ],
-    proof: 'Built for AC Shop of Flowers, live since October 2026.',
-    link: ['Read the case', '/work/ac-shop/'],
+    proof: 'The same order as the receipt above, in the live system I built for AC Shop of Flowers.',
+    link: ['Follow it step by step', '/work/ac-shop/#steps'],
     stamp: 'Live'
   },
   {
@@ -50,7 +50,7 @@ export const pads: Pad[] = [
     topLabel: 'What staff see',
     form: [['Record', 'Sample policy record'], ['Client', 'Sample client'], ['Status', 'Updated']],
     save: 'Save record',
-    saved: 'Saved. Client notified.',
+    saved: 'Saved. Email and SMS sent.',
     carbon: [
       ['Record', 'saved in Supabase'],
       ['Edge Function', 'ran on the change'],

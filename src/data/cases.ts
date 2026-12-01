@@ -10,6 +10,8 @@ export interface Case {
   team: string;
   stack: string[];
   statusLine: string;
+  /** Executive summary: my contribution in one or two sentences, restating `built` (no new facts). */
+  did: string;
   links?: { label: string; href: string }[];
   problem: string;
   built: string[];
@@ -27,6 +29,7 @@ export const cases: Case[] = [
     team: 'Built and maintained on my own',
     stack: ['React', 'Vite', 'TypeScript', 'Supabase', 'Edge Functions', 'Claude (Anthropic API)', 'Meta Messenger', 'Vercel', 'Playwright'],
     statusLine: 'Live, used daily by the owner and staff. Source is private.',
+    did: 'I built and maintain the whole system on my own: the staff point-of-sale desk, payment review, receipts in Messenger, and a Messenger agent on Claude that searches the catalog and collects order details.',
     problem: 'The shop takes most orders on Facebook Messenger, and a chat is not a stock system. On busy days it is easy to miss or double-book orders, sell flowers that are out of stock, and lose pickup, delivery and card-message details.',
     built: [
       'A staff point-of-sale desk for orders from Messenger, walk-ins and calls, with pickup or delivery, date and location.',
@@ -55,6 +58,7 @@ export const cases: Case[] = [
     team: 'One developer on a multi-developer startup team; part-time, alongside my internship and final semester',
     stack: ['Laravel', 'Next.js', 'TypeScript', 'Node.js/Express', 'Supabase', 'PostgreSQL', 'Qdrant', 'OpenAI', 'DeepSeek', 'Meta Graph API', 'Render'],
     statusLine: 'Still in development. Source is private.',
+    did: "On a multi-developer team, I built the Messenger and Facebook Page integration, replies drawn from each business's own information (RAG), the customer-chat worker and the Page post scheduler.",
     problem: 'Small retailers answer the same Messenger questions all day, then copy orders into their point of sale by hand. The platform connects the two: an assistant that answers from the shop\'s own information and turns conversations into orders.',
     built: [
       'Meta Messenger and Facebook Page integration: signed webhooks, OAuth page connection and reconnect links.',
@@ -83,6 +87,7 @@ export const cases: Case[] = [
     team: 'Led feature design and development with one co-intern',
     stack: ['Node.js', 'REST APIs', 'Supabase', 'Edge Functions', 'Gmail SMTP', 'Semaphore SMS', 'Excel reporting'],
     statusLine: 'Used by staff at the end of the internship. No public URL; the company owns the system.',
+    did: 'With one co-intern, I led feature design and development, and built most of the backend: REST APIs, authentication, the Supabase data model, and the email, SMS and spreadsheet automation.',
     problem: 'The office handled insurance records through slow, manual steps, and updates went out only when someone sent them.',
     built: [
       'Led feature design and development of an insurance data management and process automation system, with one co-intern.',
@@ -101,6 +106,7 @@ export const cases: Case[] = [
     team: 'Built on my own',
     stack: ['React', 'Expo', 'React Native', 'Supabase'],
     statusLine: 'Client project, February – October 2026. No public URL.',
+    did: 'I built a React web app and an Expo mobile app on one Supabase backend, with role-based access, real-time incident updates, GPS location and notifications.',
     problem: 'Emergency reports need to reach the people responding quickly, with a location and a clear status.',
     built: [
       'React web and Expo mobile applications for emergency reporting and response.',
@@ -118,6 +124,7 @@ export const cases: Case[] = [
     team: 'Built on my own',
     stack: ['Kotlin', 'Android', 'MediaPipe', 'TensorFlow Lite'],
     statusLine: 'In progress since April 2026.',
+    did: 'I am building a Kotlin Android app that reads hand signs from the camera with MediaPipe and classifies them on the phone with a TensorFlow Lite model.',
     problem: 'The goal: read the ASL alphabet from a phone camera, with the model running on the device.',
     built: [
       'A Kotlin Android app that reads hand signs from the camera and shows the matching letters, A to Z.',
@@ -125,7 +132,7 @@ export const cases: Case[] = [
     ],
     pieces: ['MediaPipe hand landmarks are classified by a TensorFlow Lite model that runs on the phone.'],
     reliability: [],
-    outcome: ['Still in progress.'],
+    outcome: ['In progress since April 2026. It reads single letters, A to Z.'],
     notClaimed: ['Accuracy figures, a public release or full sign-language translation (letters only).']
   },
   {
@@ -134,6 +141,7 @@ export const cases: Case[] = [
     team: 'Built on my own',
     stack: ['React', 'Vite', 'Supabase'],
     statusLine: 'Client project for Colegio de San Juan Samar, April – July 2026. No public URL.',
+    did: 'I built the platform on my own: lessons, quizzes and rankings for students, and an administration area for teachers, with Supabase authentication.',
     problem: 'Grade 7–10 students needed lessons and quizzes in one place, and teachers needed a way to manage them.',
     built: [
       'A learning platform with lessons, quizzes and rankings for Grade 7–10 students.',

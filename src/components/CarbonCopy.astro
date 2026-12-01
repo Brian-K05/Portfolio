@@ -90,12 +90,13 @@ import { pads } from '../data/pads';
   .cc__panel-h { font-size: var(--t-h3); font-weight: 700; letter-spacing: -.015em; margin-bottom: 14px; }
   :global(html.js) .cc__panel-h { display: none; }
   :global(html:not(.js)) .cc__panel + .cc__panel { margin-top: 32px; }
-  .cc__tab { display: grid; gap: 4px; text-align: start; background: none; border: 0; cursor: pointer; padding: 16px 0 16px 18px; border-left: 3px solid transparent; transition: border-color 150ms ease; }
-  .cc__tab-t { font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: #676A71; transition: color 150ms ease; }
+  .cc__tab { display: grid; gap: 4px; text-align: start; background: none; border: 0; cursor: pointer; padding: 16px 0 16px 18px; border-left: 3px solid transparent; }
+  .cc__tab-t { font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: #676A71; }
   .cc__tab-d { font-size: 15px; line-height: 1.45; color: var(--grey); max-width: 30ch; }
   .cc__tab[aria-selected='true'] { border-left-color: var(--carbon); }
   .cc__tab[aria-selected='true'] .cc__tab-t { color: var(--ink); }
-  @media (hover: hover) and (pointer: fine) { .cc__tab[aria-selected='false']:hover .cc__tab-t { color: #4C4F55; } }
+  /* Selection (click or arrow keys) is instant; only the pointer hover tint eases in. */
+  @media (hover: hover) and (pointer: fine) { .cc__tab[aria-selected='false']:hover .cc__tab-t { color: #4C4F55; transition: color 150ms ease; } }
   @media (forced-colors: active) { .cc__tab[aria-selected='true'] { border-left-color: Highlight; } }
   .cc__lift[hidden] { display: none; }
   .cc__under { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; max-width: 620px; }
@@ -207,7 +208,8 @@ import { pads } from '../data/pads';
       tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
       panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('is-active', k === i); });
       if (focus) tabs[i].focus();
-      sync();
+      /* The newly shown panel's view timeline resolves on the next frame; read the lift state after it. */
+      requestAnimationFrame(() => requestAnimationFrame(sync));
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(i, false));
