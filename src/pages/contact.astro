@@ -96,6 +96,7 @@ const next = new URL(u('/contact/?sent=1'), Astro.site).href;
   .pad:has(input[value='Hiring']:checked) .when-project { display: none; }
   .pad:has(input[value='Project']:checked) .when-hiring { display: none; }
   .pad__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+  .pad__send .btn:disabled { cursor: progress; } /* while "Sending…" */
 </style>
 
 <script>
@@ -123,10 +124,15 @@ const next = new URL(u('/contact/?sent=1'), Astro.site).href;
       return valid;
     };
     checks.forEach(([id, ok]) => document.getElementById(id)!.addEventListener('blur', () => validate(id, ok)));
+    const send = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    /* Coming back from the browser cache must not leave the button stuck on "Sending…". */
+    addEventListener('pageshow', (ev) => { if (ev.persisted) { send.textContent = 'Send note'; send.disabled = false; } });
     form.addEventListener('submit', (e) => {
       const results = checks.map(([id, ok]) => validate(id, ok));
       const first = results.indexOf(false);
-      if (first > -1) { e.preventDefault(); document.getElementById(checks[first][0])!.focus(); }
+      if (first > -1) { e.preventDefault(); document.getElementById(checks[first][0])!.focus(); return; }
+      /* Formsubmit can take a while to answer: show progress and block a second (duplicate) send. */
+      send.textContent = 'Sending…'; send.disabled = true;
     });
   }
 </script>
