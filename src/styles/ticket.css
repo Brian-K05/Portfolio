@@ -1,0 +1,107 @@
+/* Ticket design system (DESIGN.md). Gate 5: used by the homepage; Gate 6 moves every page onto it. */
+
+@font-face { font-family: "Familjen Grotesk"; src: url("/Portfolio/fonts/familjen-grotesk-400-700.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spline Sans Mono"; src: url("/Portfolio/fonts/spline-sans-mono-400-500.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+
+:root {
+  /* Colour (contrast on --desk): ink 13.7, grey 5.4, carbon 7.2, stamp 4.9; white on carbon 8.9 */
+  --desk: #E8E8E1;
+  --slip: #F6F6F1;
+  --ink: #1B1D22;
+  --grey: #5A5D64;
+  --carbon: #2340A6;
+  --carbon-deep: #1B3288;
+  --stamp: #B4362A;
+  --carbon-wash: #C9D2EE;   /* decorative, selection; never text */
+  --printer: #2A2D33;
+  --rule: #C9CBC2;          /* decorative lines only */
+  --on-ink: #F6F6F1;
+  --on-ink-mute: #C2C5CC;   /* 10.6 on ink */
+
+  --sans: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Spline Sans Mono", ui-monospace, Consolas, monospace;   /* receipts and printed slips only */
+
+  /* Fluid type, 360 → 1440 */
+  --t-display: clamp(2.75rem, 1.83rem + 4.07vw, 5rem);
+  --t-h2: clamp(1.875rem, 1.58rem + 1.3vw, 2.75rem);
+  --t-h3: clamp(1.3125rem, 1.2rem + .46vw, 1.625rem);
+  --t-lede: clamp(1.125rem, 1.08rem + .19vw, 1.25rem);
+  --t-body: 1.0625rem;
+  --t-small: .90625rem;
+
+  --page-max: 1440px;
+  --margin: clamp(20px, 4.9vw, 72px);
+  --gutter: clamp(16px, 1.7vw, 24px);
+  --section: clamp(88px, 5rem + 4vw, 144px);
+
+  --r-paper: 2px;
+  --r-device: 10px;
+  --paper-shadow: drop-shadow(0 1px 0 rgb(0 0 0 / .05)) drop-shadow(0 18px 22px rgb(30 35 60 / .22));
+
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --d-press: 160ms;
+  --d-ui: 220ms;
+  --d-page: 320ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { background: var(--desk); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; text-size-adjust: 100%; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { font-size: var(--t-body); line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--carbon-wash); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; border-radius: 2px; }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: var(--ease-out); }
+::view-transition-group(*) { animation-duration: var(--d-page); animation-timing-function: var(--ease-in-out); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 150ms !important; }
+}
+
+.wrap { max-width: var(--page-max); margin: 0 auto; padding-inline: var(--margin); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+@media (max-width: 1023px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--margin); top: -60px; z-index: 100; background: var(--ink); color: var(--on-ink); padding: 10px 14px; font-weight: 600; text-decoration: none; border-radius: 999px; }
+.skip:focus { top: 12px; }
+
+/* Type roles */
+.t-display { font-size: var(--t-display); font-weight: 700; line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.t-h2 { font-size: var(--t-h2); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.t-h3 { font-size: var(--t-h3); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
+.t-lede { font-size: var(--t-lede); line-height: 1.45; text-wrap: pretty; }
+.t-small { font-size: var(--t-small); line-height: 1.45; color: var(--grey); }
+
+/* Controls: pills; primary carbon, secondary ink outline */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer; border: 1.5px solid transparent; background: var(--carbon); color: #fff; transition: transform var(--d-press) var(--ease-out), background-color var(--d-press) ease; }
+.btn:active { transform: scale(.97); }
+.btn--line { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--sm { min-height: 44px; padding: 0 18px; font-size: 14.5px; }
+.btn--paper { background: var(--slip); color: var(--ink); }
+.btn--line-light { background: transparent; color: var(--on-ink); border-color: var(--on-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--carbon-deep); }
+  .btn--line:hover { background: var(--ink); color: var(--slip); }
+  .btn--paper:hover { background: #fff; }
+  .btn--line-light:hover { background: var(--on-ink); color: var(--ink); }
+}
+.txt-link { color: var(--carbon); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; display: inline-block; padding-block: 4px; }
+
+/* Stamp: outcome words only */
+.stamp { display: inline-block; border: 2.5px solid var(--stamp); color: var(--stamp); font: 700 1rem/1 var(--sans); padding: 5px 12px 4px; border-radius: 6px; transform: rotate(-7deg); letter-spacing: .01em; }
+
+.section { padding-block: var(--section); }
+.on-slip { background: var(--slip); }
+.on-ink { background: var(--ink); color: var(--on-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

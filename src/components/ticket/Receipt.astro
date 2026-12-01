@@ -1,0 +1,193 @@
+---
+/**
+ * Signature: a receipt that prints the path a customer message takes through the live
+ * AC Shop of Flowers system. The stub is a real CV download link.
+ * Without JS (or before it runs) the finished receipt for the first message is shown.
+ */
+import { u } from '../../lib/url';
+import { person } from '../../data/work';
+import { receipts } from '../../data/receipts';
+const first = receipts[0];
+---
+<div class="demo" data-demo>
+  <p class="demo__ask" id="demo-ask">Pick a customer message</p>
+  <div class="chips" role="group" aria-labelledby="demo-ask">
+    {receipts.map((r, i) => (
+      <button class="chip" type="button" data-msg={r.key} aria-pressed={i === 0 ? 'true' : 'false'}>{r.message}</button>
+    ))}
+  </div>
+
+  <figure class="rcpt" aria-labelledby="rcpt-cap">
+    <div class="rcpt__printer" aria-hidden="true"><i></i></div>
+    <div class="rcpt__feed">
+      <div class="rcpt__paper" data-paper>
+        <div class="rcpt__head">
+          <div>
+            <p class="rcpt__title">Order path</p>
+            <p class="rcpt__sub">AC Shop of Flowers, Tacloban</p>
+          </div>
+          <span class="stamp rcpt__stamp" data-stamp>Live</span>
+        </div>
+        <p class="rcpt__msg">Customer: <q data-q>{first.message}</q></p>
+        <ol class="rcpt__lines" data-lines>
+          {first.lines.map(([a, b]) => <li><span>{a}</span><b>{b}</b></li>)}
+        </ol>
+        <div class="rcpt__stub" data-stub>
+          <a class="rcpt__tear" href={u('/' + person.cv)} download data-tear>
+            <span data-tear-label>Tear off to download my CV</span><span class="sr-only"> (PDF)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <figcaption class="rcpt__cap" id="rcpt-cap">How a customer message moves through the live system I built for AC Shop of Flowers. Sample messages; no customer data.</figcaption>
+  </figure>
+  <p class="sr-only" aria-live="polite" data-status></p>
+  <script type="application/json" data-receipts set:html={JSON.stringify(receipts)} />
+</div>
+
+<style>
+  .demo { position: relative; }
+  .demo__ask { font-size: var(--t-small); color: var(--grey); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { min-height: 40px; padding: 0 15px; border-radius: 999px; border: 1.5px solid var(--carbon); background: #fff; color: var(--carbon); font: 500 14.5px/1 var(--sans); cursor: pointer; transition: transform var(--d-press) var(--ease-out), background-color var(--d-press) ease, color var(--d-press) ease; }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed='true'] { background: var(--carbon); color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .chip[aria-pressed='false']:hover { background: var(--carbon-wash); } }
+
+  .rcpt { margin-top: 26px; position: relative; }
+  .rcpt__printer { position: relative; z-index: 2; height: 28px; margin-inline: -14px; background: var(--printer); border-radius: var(--r-device) var(--r-device) 4px 4px; }
+  .rcpt__printer i { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 3px; border-radius: 2px; background: #101114; }
+  .rcpt__feed { position: relative; margin-top: -9px; filter: var(--paper-shadow); }
+  .rcpt__paper { position: relative; background: var(--slip); border-radius: 0 0 var(--r-paper) var(--r-paper); padding: 30px clamp(18px, 2.2vw, 28px) 0; font: 400 13.5px/2.05 var(--mono); color: var(--ink); }
+  .rcpt__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; border-bottom: 1.5px dashed #C3C5CB; font-family: var(--sans); }
+  .rcpt__title { font-weight: 700; font-size: 19px; line-height: 1.25; }
+  .rcpt__sub { font: 400 12.5px/1.5 var(--mono); color: var(--grey); }
+  .rcpt__stamp { flex: none; font-size: 17px; margin-top: 2px; }
+  .rcpt__msg { margin-top: 10px; color: var(--grey); font-size: 12.5px; line-height: 1.6; }
+  .rcpt__msg q { color: var(--ink); }
+  .rcpt__lines { list-style: none; counter-reset: ln; margin-top: 8px; }
+  .rcpt__lines li { counter-increment: ln; display: flex; justify-content: space-between; gap: 16px; }
+  .rcpt__lines li span::before { content: counter(ln) "  "; white-space: pre; }
+  .rcpt__lines b { font-weight: 400; color: var(--carbon); text-align: right; }
+  .rcpt__stub { position: relative; margin: 14px calc(clamp(18px, 2.2vw, 28px) * -1) 0; border-top: 2px dashed #B6B8BF; text-align: center; }
+  .rcpt__tear { display: block; padding: 16px 12px 18px; font: 700 15.5px/1.2 var(--sans); color: var(--carbon); text-decoration: none; }
+  .rcpt__tear:focus-visible { outline-offset: -4px; }
+  @media (hover: hover) and (pointer: fine) { .rcpt__tear:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; } }
+  .rcpt__cap { margin-top: 18px; font-size: 13.5px; line-height: 1.45; color: var(--grey); max-width: 46ch; }
+
+  /* Before the script takes over: hold the receipt unprinted (motion users only), with a failsafe that reveals it. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .rcpt__paper { clip-path: inset(0 0 100% 0); animation: rcpt-failsafe 1ms linear 3s forwards; }
+  }
+  @keyframes rcpt-failsafe { to { clip-path: inset(0 0 0 0); } }
+  .rcpt__ghost { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+  .rcpt__swap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--grey); font: 700 15.5px/1.2 var(--sans); opacity: 0; pointer-events: none; }
+</style>
+
+<script>
+  type R = { key: string; message: string; lines: [string, string][] };
+  const root = document.querySelector<HTMLElement>('[data-demo]');
+  if (root) {
+    const data: R[] = JSON.parse(root.querySelector('[data-receipts]')!.textContent || '[]');
+    const paper = root.querySelector<HTMLElement>('[data-paper]')!;
+    const feed = paper.parentElement!;
+    const list = root.querySelector<HTMLOListElement>('[data-lines]')!;
+    const q = root.querySelector<HTMLElement>('[data-q]')!;
+    const stamp = root.querySelector<HTMLElement>('[data-stamp]')!;
+    const stub = root.querySelector<HTMLElement>('[data-stub]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('.chip')];
+    const tear = root.querySelector<HTMLAnchorElement>('[data-tear]')!;
+    const tearLabel = root.querySelector<HTMLElement>('[data-tear-label]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const OUT = 'cubic-bezier(.23,1,.32,1)', DRAWER = 'cubic-bezier(.32,.72,0,1)';
+    const GAPS = [0, 140, 270, 390, 500, 600, 690]; // eased: gaps shrink 140 → 90ms
+    let running: Animation[] = [];
+    let current = data[0].key;
+
+    const edge = (el: HTMLElement) => el.offsetTop + el.offsetHeight;
+    const clipTo = (y: number) => `inset(0 0 ${Math.max(0, paper.offsetHeight - y)}px 0)`;
+    const anim = (el: Element, kf: Keyframe[], o: KeyframeAnimationOptions) => { const a = el.animate(kf, o); running.push(a); return a; };
+
+    function stop() { running.forEach((a) => a.cancel()); running = []; }
+
+    function render(r: R) {
+      q.textContent = r.message;
+      list.innerHTML = r.lines.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('');
+    }
+
+    // Print: header unrolls, then each line prints while the paper edge advances with it; stamp and stub land with the last line.
+    function print(t: { head: number; headDur: number; first: number }) {
+      const lines = [...list.children] as HTMLElement[];
+      const head = root!.querySelector<HTMLElement>('.rcpt__msg')!;
+      paper.style.animation = 'none';
+      paper.style.clipPath = clipTo(0);
+      anim(paper, [{ clipPath: clipTo(0) }, { clipPath: clipTo(edge(head) + 6) }], { delay: t.head, duration: t.headDur, easing: DRAWER, fill: 'forwards' });
+      let prev = edge(head) + 6;
+      lines.forEach((li, i) => {
+        const at = t.first + GAPS[i];
+        anim(li, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { delay: at, duration: 220, easing: OUT, fill: 'backwards' });
+        const y = edge(li) + 6;
+        anim(paper, [{ clipPath: clipTo(prev) }, { clipPath: clipTo(y) }], { delay: at, duration: 220, easing: OUT, fill: 'forwards' });
+        prev = y;
+      });
+      const land = t.first + GAPS[GAPS.length - 1] + 90;
+      anim(paper, [{ clipPath: clipTo(prev) }, { clipPath: clipTo(paper.offsetHeight) }], { delay: land, duration: 220, easing: OUT, fill: 'forwards' });
+      anim(stamp, [{ opacity: 0, transform: 'rotate(-14deg) scale(1.25)' }, { opacity: 1, transform: 'rotate(-5deg) scale(.96)', offset: .7 }, { opacity: 1, transform: 'rotate(-7deg) scale(1)' }], { delay: land, duration: 260, easing: OUT, fill: 'backwards' });
+      const last = anim(stub, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { delay: land, duration: 220, easing: OUT, fill: 'backwards' });
+      // Inline 'none' (not '') so the pre-script CSS hold can never re-hide the finished receipt.
+      last.finished.then(() => { stop(); paper.style.clipPath = 'none'; }).catch(() => {});
+    }
+
+    function pick(key: string) {
+      const r = data.find((d) => d.key === key);
+      if (!r) return;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.msg === key)));
+      status.textContent = `Order path for "${r.message}"`;
+      if (reduce.matches) { // frames, not animation
+        if (key !== current) { render(r); list.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 }); }
+        current = key; return;
+      }
+      // Interruption: the old slip (in whatever state it is) is torn off and drops; the new one prints.
+      const clip = getComputedStyle(paper).clipPath;
+      stop();
+      const ghost = paper.cloneNode(true) as HTMLElement;
+      ghost.classList.add('rcpt__ghost'); ghost.removeAttribute('data-paper'); ghost.setAttribute('aria-hidden', 'true');
+      ghost.querySelectorAll('a,button').forEach((n) => n.setAttribute('tabindex', '-1'));
+      ghost.style.clipPath = clip === 'none' ? '' : clip; ghost.style.animation = 'none';
+      feed.append(ghost);
+      ghost.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(28px) rotate(1.5deg)', opacity: 0 }], { duration: 180, easing: OUT }).finished.then(() => ghost.remove());
+      render(r); current = key;
+      print({ head: 100, headDur: 240, first: 260 });
+    }
+
+    chips.forEach((c) => c.addEventListener('click', () => pick(c.dataset.msg!)));
+
+    // Tear-off: the download is never delayed; the stub drops and a replacement reads "CV downloading".
+    let swapTimer = 0;
+    tear.addEventListener('click', () => {
+      if (tear.querySelector('.rcpt__swap')) return;
+      const swap = document.createElement('span');
+      swap.className = 'rcpt__swap'; swap.setAttribute('aria-hidden', 'true'); swap.textContent = 'CV downloading';
+      tear.append(swap);
+      status.textContent = 'CV downloading';
+      if (reduce.matches) { tearLabel.style.opacity = '0'; swap.style.opacity = '1'; }
+      else {
+        tearLabel.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(12px) rotate(3deg)', opacity: 0 }], { duration: 260, easing: OUT, fill: 'forwards' });
+        swap.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 120, duration: 200, easing: OUT, fill: 'forwards' });
+      }
+      clearTimeout(swapTimer);
+      swapTimer = window.setTimeout(() => {
+        tearLabel.getAnimations().forEach((a) => a.cancel()); tearLabel.style.opacity = '';
+        swap.remove();
+        tearLabel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce.matches ? 0 : 200, easing: OUT });
+      }, 2600);
+    });
+
+    // First paint: print the default receipt once (motion users only).
+    if (!reduce.matches) {
+      const go = () => print({ head: 150, headDur: 420, first: 520 });
+      if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(go); else go();
+    }
+  }
+</script>

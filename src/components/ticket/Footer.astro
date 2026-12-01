@@ -1,0 +1,24 @@
+---
+import { u } from '../../lib/url';
+import { person } from '../../data/work';
+---
+<footer class="foot">
+  <div class="wrap foot__bar">
+    <ul class="foot__links">
+      <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+      <li><a href={person.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={person.github} rel="me">GitHub</a></li>
+      <li><a href={u('/' + person.cvGeneral)} download>General CV, for roles outside IT</a></li>
+    </ul>
+    <p class="foot__base">© 2026 {person.name}, {person.location}. <a href={person.repo}>Source on GitHub</a></p>
+  </div>
+</footer>
+
+<style>
+  .foot { padding-block: 40px 32px; }
+  .foot__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: baseline; }
+  .foot__links { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
+  .foot a { display: inline-block; padding-block: 8px; color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .foot__base { font-size: var(--t-small); color: var(--grey); }
+  .foot__base a { color: var(--grey); }
+</style>

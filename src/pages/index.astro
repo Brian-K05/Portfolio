@@ -1,25 +1,19 @@
 ---
-import Base from '../layouts/Base.astro';
-import HeroSignal from '../components/HeroSignal.astro';
-import Tangle from '../components/Tangle.astro';
-import MessagePath from '../components/MessagePath.astro';
-import CoverArt from '../components/CoverArt.astro';
-import Timeline from '../components/Timeline.astro';
-import WorkRows from '../components/WorkRows.astro';
+import Layout from '../layouts/Ticket.astro';
+import Receipt from '../components/ticket/Receipt.astro';
 import { u } from '../lib/url';
-import { person, work, stack } from '../data/work';
+import { person, work, path } from '../data/work';
 
 const featured = work.filter((w) => w.featured);
-const rest = work.filter((w) => !w.featured);
-const caps = [
-  { n: '01', title: 'Business systems', body: 'Point-of-sale desks, records and workflows with roles, built on Supabase, Laravel and Node.js.', proof: ['AC Shop', 'Machica'], hi: true },
-  { n: '02', title: 'Integrations', body: 'Meta Messenger and Facebook Page APIs, plus email, SMS and spreadsheet automation.', proof: ['AC Shop', 'Apexed', 'Machica'], hi: true },
-  { n: '03', title: 'AI agents', body: "Claude, OpenAI and DeepSeek agents that use a business's own catalog and facts, including RAG with Qdrant.", proof: ['AC Shop', 'Apexed'], hi: true },
-  { n: '04', title: 'Apps', body: 'React and Next.js on the web, Expo for mobile, Kotlin on Android.', proof: ['Towards Safety', 'Sign2Text'] }
+const more = work.filter((w) => !w.featured);
+const outcome = new Set(['Live', 'Used by staff']);
+const tilt = ['-1.2deg', '.8deg', '-.5deg'];
+const builds = [
+  { title: 'Order and record desks', body: 'Orders, stock, payments and records in one place, with roles for each member of staff.', proof: 'AC Shop of Flowers, Machica Firm' },
+  { title: 'Messenger agents', body: "Agents that answer customers from the business's own catalog and hand the conversation to staff when needed.", proof: 'AC Shop of Flowers, Apexed' },
+  { title: 'Follow-ups that send themselves', body: 'Email, SMS and reports triggered by the records, so nobody has to remember to send them.', proof: 'Machica Firm' }
 ];
-const chapters = [
-  { id: 'problem', label: 'Problem' }, { id: 'system', label: 'System' }, { id: 'proof', label: 'Proof' }, { id: 'path', label: 'Path' }, { id: 'contact', label: 'Work with me' }
-];
+const card = path.map((p) => ({ when: p.when.replace('present', 'now'), title: p.title, now: !!p.now }));
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.role,
   url: 'https://brian-k05.github.io/Portfolio/', email: `mailto:${person.email}`,
@@ -29,237 +23,211 @@ const jsonLd = {
   sameAs: [person.github, person.linkedin]
 };
 ---
-<Base
-  title="Brian Kyle Salor — Software Developer | Backend, Integrations & AI Automation"
-  description="Software developer in Taguig, Philippines. I connect the systems a business runs on: backend, integrations and AI automation. Open to full-time, hybrid, remote and project work."
+<Layout
+  title="Brian Kyle Salor, Software Developer: backend, integrations and AI agents"
+  description="Software developer in Taguig, Philippines. I build the systems behind the counter: a live point-of-sale and Messenger agent for a flower shop, backend, integrations and AI automation. Open to full-time, hybrid, onsite, remote and project work."
   jsonLd={jsonLd}
 >
-  <!-- 00 · Arrival -->
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="grid hero__grid">
       <div class="hero__copy">
-        <p class="label hero__status"><i aria-hidden="true"></i>Open to work · Taguig, Philippines</p>
-        <h1 id="hero-title" class="t-display hero__title">I connect the systems a business runs on.</h1>
-        <p class="t-sub hero__sub">Backend, integrations and AI automation.</p>
-        <p class="t-lede hero__lede">Software developer, BSIT 2026. I built and run a live point-of-sale and Messenger system for a flower shop, led an internship system that office staff used, and worked on a startup's Messenger and RAG platform.</p>
+        <h1 id="hero-title" class="t-display hero__title">I build the systems behind the counter.</h1>
+        <p class="t-lede hero__lede">I'm a software developer in Taguig. A flower shop in Tacloban runs its orders through software I wrote: a point-of-sale desk for staff and a Messenger agent for customers.</p>
         <div class="hero__ctas">
-          <a class="btn" href={u('/' + person.cv)} download>Download CV <span aria-hidden="true">↓</span></a>
-          <a class="lnk" href={u('/work/')}>See the work <span aria-hidden="true">→</span></a>
+          <a class="btn" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a>
+          <a class="btn btn--line" href={u('/work/')}>See the work</a>
         </div>
-        <p class="hero__stack"><span class="label label--ink">Stack</span> <span class="label">{stack.join(' · ')}</span></p>
-        <div class="hero__strip" aria-hidden="true">
-          <svg viewBox="0 0 640 70" fill="none">
-            <rect x="0" y="12" width="180" height="40" fill="#fff" stroke="#121316" />
-            <text x="12" y="37" font-family="Schibsted Grotesk, sans-serif" font-size="13" fill="#121316">“Do you have this in M?”</text>
-            <path class="hs2" d="M180 32 H640" pathLength="1" />
-            <path class="hs2h" d="M180 32 H300" pathLength="1" />
-            <circle cx="300" cy="32" r="6" fill="#EB3F14" /><text x="288" y="62" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1" fill="#121316">01 WEBHOOK</text>
-            <circle cx="430" cy="32" r="5" fill="#EFEEE9" stroke="#121316" stroke-width="1.5" /><text x="408" y="62" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1" fill="#5B5F66">02 RETRIEVAL</text>
-            <circle cx="560" cy="32" r="5" fill="#EFEEE9" stroke="#121316" stroke-width="1.5" /><text x="548" y="62" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1" fill="#5B5F66">03 REPLY</text>
-          </svg>
-        </div>
+        <p class="hero__facts">Live since October 2026 and used every day by the owner and staff. I'm the only developer on it.</p>
+        <p class="hero__facts">Open to full-time, hybrid, onsite and remote roles, and to project work.</p>
       </div>
-      <div class="hero__art"><HeroSignal /></div>
-    </div>
-    <nav class="hero__index" aria-label="Chapters">
-      <ol>{chapters.map((c, i) => <li><a href={`#${c.id}`}><span>{String(i + 1).padStart(2, '0')}</span> {c.label}</a></li>)}</ol>
-    </nav>
-  </section>
-
-  <div class="spine-wrap" data-spine>
-  <div class="spine" aria-hidden="true"><i class="spine__fill"></i></div>
-
-  <!-- 01 · Problem -->
-  <section class="section wrap" id="problem" aria-labelledby="problem-title">
-    <div class="chapter"><span class="label label--ink">01 · The problem</span></div>
-    <div class="grid problem">
-      <div class="problem__copy">
-        <h2 id="problem-title" class="t-h2">Most small businesses run on chats, spreadsheets and follow-ups someone has to remember.</h2>
-        <p class="t-lede problem__p">Orders arrive in Messenger. Records live in spreadsheets. Updates go out when someone remembers to send them. That is the work I automate.</p>
-      </div>
-      <div class="problem__art"><Tangle /></div>
+      <div class="hero__demo"><Receipt /></div>
     </div>
   </section>
 
-  <!-- 02 · System -->
-  <section class="section" id="system" aria-labelledby="system-title">
-    <div class="wrap"><div class="chapter"><span class="label label--ink">02 · The system</span></div>
-      <h2 id="system-title" class="t-h2 system__title">Follow one customer message through a system I worked on.</h2>
-    </div>
-    <MessagePath />
-    <div class="wrap caps-wrap">
-      <div class="grid"><h3 class="t-h2 caps__title">What I build, and the work that proves it.</h3></div>
-      <ul class="caps">
-        {caps.map((c) => (
+  <section class="section on-slip" aria-labelledby="build-title">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="build-title" class="t-h2 build__title">What I build for businesses that run on chat and paper.</h2>
+        <p class="t-lede build__intro">Three kinds of system. Each one is backed by work you can read about below.</p>
+      </div>
+      <ul class="grid build__list">
+        {builds.map((b) => (
           <li>
-            <span class="label">{c.n}</span>
-            <h4 class="t-h3">{c.title}</h4>
-            <p>{c.body}</p>
-            <p class="caps__proof">{c.proof.map((p, k) => <span class:list={['tag', c.hi && k === 0 && 'tag--signal']}>{p}</span>)}</p>
+            <h3 class="t-h3">{b.title}</h3>
+            <p>{b.body}</p>
+            <p class="t-small build__proof">Built for {b.proof}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- 03 · Proof -->
-  <section class="section wrap" id="proof" aria-labelledby="proof-title">
-    <div class="chapter"><span class="label label--ink">03 · The proof</span></div>
-    <h2 id="proof-title" class="sr-only">Selected work</h2>
-    <div class="covers">
-      {featured.map((w, i) => (
-        <article class="cover on-ink">
-          <div class="cover__copy">
-            <p class="label">Case {String(i + 1).padStart(2, '0')} · {w.kindLabel} · {w.period}</p>
-            <h3 class="t-h1 cover__title" style={`view-transition-name: case-${w.slug}`}>{w.title}</h3>
-            <p class="cover__sum">{w.summary}</p>
-            <p class="cover__tags">{w.status.map((s) => <span class="tag">{s}</span>)}</p>
-            <a class="lnk cover__link" href={u(`/work/${w.slug}/`)}>Read the case study <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="cover__art"><CoverArt name={w.slug} /></div>
-        </article>
-      ))}
+  <section class="section wrap" aria-labelledby="rail-title">
+    <div class="grid">
+      <h2 id="rail-title" class="t-h2 rail__title">The work, on the rail.</h2>
+      <p class="t-small rail__hint">Live client work first. Open a ticket for the full case.</p>
     </div>
-    <div class="rows-wrap"><WorkRows items={rest} start={featured.length + 1} /></div>
-    <p class="proof__all"><a class="lnk" href={u('/work/')}>All work <span aria-hidden="true">→</span></a></p>
+    <div class="rail">
+      <ul class="rail__tickets">
+        {featured.map((w, i) => (
+          <li style={`--tilt:${tilt[i] ?? '0deg'}`}>
+            <a class="ticket" href={u(`/work/${w.slug}/`)}>
+              <span class="ticket__hook" aria-hidden="true"></span>
+              <span class="ticket__meta">{w.kindLabel}, {w.period.replace('present', 'now')}</span>
+              <h3 class="ticket__title" style={`view-transition-name: case-${w.slug}`}>{w.title}</h3>
+              <span class="ticket__sum">{w.summary}</span>
+              {w.status.filter((s) => outcome.has(s)).slice(0, 1).map((s) => <span class="stamp ticket__stamp">{s}</span>)}
+              {!w.status.some((s) => outcome.has(s)) && <span class="ticket__note">{w.status.join(', ')}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="more">
+      <p class="t-small">Also on the rail</p>
+      <ul class="more__list">
+        {more.map((w) => (
+          <li><a class="more__item" href={u(`/work/${w.slug}/`)}><span class="more__t" style={`view-transition-name: case-${w.slug}`}>{w.title}</span><span class="t-small">{w.kindLabel}, {w.period.replace('present', 'now')}</span></a></li>
+        ))}
+      </ul>
+      <a class="txt-link" href={u('/work/')}>See all work as a list</a>
+    </div>
   </section>
 
-  <!-- 04 · Path -->
-  <section class="section wrap" id="path" aria-labelledby="path-title">
-    <div class="grid pathgrid">
-      <div class="path__head">
-        <div class="chapter"><span class="label label--ink">04 · The path</span></div>
-        <h2 id="path-title" class="t-h2">From university to contract work.</h2>
-        <p class="t-lede path__p">Most of my experience happened in 2026, alongside my final semester: an internship, a part-time startup contract and client projects. Since October I have run a live system for a flower shop.</p>
-        <a class="lnk" href={u('/about/')}>More about me <span aria-hidden="true">→</span></a>
+  <section class="section on-slip" aria-labelledby="card-title">
+    <div class="wrap grid card">
+      <div class="card__head">
+        <h2 id="card-title" class="t-h2">My time card.</h2>
+        <p class="t-lede card__p">Most of it is 2026: an internship, a part-time contract and client projects, alongside my final semester. Since October I have run a live system for a flower shop.</p>
+        <a class="txt-link" href={u('/about/')}>More about me</a>
       </div>
-      <div class="tl-wrap"><Timeline /></div>
+      <div class="card__wrap">
+        <table class="timecard">
+          <caption><span class="timecard__tag">Time card</span>{person.name}</caption>
+          <tbody>
+            {card.map((c) => <tr class:list={[c.now && 'is-now']}><th scope="row">{c.when}</th><td>{c.title}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
-  </div>
-</Base>
+
+  <section class="section on-ink" id="note" aria-labelledby="note-title">
+    <div class="wrap grid note">
+      <div class="note__head">
+        <h2 id="note-title" class="t-h2">Leave a note at the counter.</h2>
+        <p class="t-lede note__p">Hiring for a role, or have a project in mind? Pick one and the form opens with it selected, or email me at <a href={`mailto:${person.email}`}>{person.email}</a>.</p>
+        <div class="note__ctas">
+          <a class="btn btn--paper" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a>
+        </div>
+      </div>
+      <div class="pad">
+        <p class="pad__top">Order pad</p>
+        <p class="pad__q" id="pad-q">I'm writing about</p>
+        <ul class="pad__lines" aria-labelledby="pad-q">
+          <li><a href={u('/contact/')}>A role I'm hiring for</a></li>
+          <li><a href={u('/contact/?intent=project')}>A project for my business</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
 
 <style>
   /* Hero */
-  .hero { padding-top: clamp(40px, 6vw, 88px); }
-  .hero__grid { align-items: start; }
-  .hero__copy { grid-column: 1 / span 8; }
-  .hero__art { grid-column: 9 / -1; padding-top: var(--s-4); }
-  .hero__status { display: flex; align-items: center; gap: 10px; }
-  .hero__status i { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px var(--signal-wash); }
-  .hero__title { margin-top: var(--s-5); max-width: 21ch; }
-  .hero__sub { margin-top: var(--s-4); }
-  .hero__lede { margin-top: var(--s-6); max-width: 46ch; color: #2A2C30; }
-  .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-6); margin-top: var(--s-7); }
-  .hero__index { margin-top: clamp(48px, 7vw, 96px); border-top: var(--hairline); }
-  .hero__index ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); }
-  .hero__index a { display: block; padding: var(--s-4) 0 var(--s-5); font: 500 var(--t-label)/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--graphite); border-top: 2px solid transparent; margin-top: -1.5px; transition: color var(--d-1) var(--ease), border-color var(--d-1) var(--ease); }
-  .hero__index a span { color: var(--ink); }
-  .hero__index a:hover { color: var(--ink); border-color: var(--signal); }
-  @media (min-width: 1280px) and (max-width: 1439px) {
-    .hero__copy { grid-column: 1 / span 9; }
-    .hero__art { grid-column: 10 / -1; }
-  }
-  @media (max-width: 1279px) {
-    .hero__copy { grid-column: 1 / -1; }
-    .hero__art { display: none; }
-  }
-  @media (max-width: 639px) {
-    .hero__index ol { grid-template-columns: repeat(2, 1fr); column-gap: var(--gutter); }
-    .hero__index li:last-child { grid-column: 1 / -1; }
-  }
-
-  .hero__stack { margin-top: var(--s-7); display: flex; flex-wrap: wrap; gap: 6px var(--s-3); max-width: 64ch; line-height: 1.7; }
-  .hero__strip { display: none; }
-  .hs2 { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: .5; }
-  .hs2h { stroke: var(--signal); stroke-width: 3; stroke-linecap: round; }
-  @media (min-width: 768px) and (max-width: 1279px) { .hero__strip { display: block; margin-top: var(--s-7); max-width: 640px; } .hero__strip svg { width: 100%; height: auto; } }
-  @media (prefers-reduced-motion: no-preference) { .hs2h { stroke-dasharray: 1; stroke-dashoffset: 1; animation: strip-draw .64s var(--ease-emph) .2s forwards; } }
-  @keyframes strip-draw { to { stroke-dashoffset: 0; } }
-
-  /* Signal spine: one line that threads chapters 01–04 (desktop) */
-  .spine-wrap { position: relative; }
-  .spine { display: none; }
-  @media (min-width: 1024px) {
-    .spine { display: block; position: absolute; top: var(--s-9); bottom: var(--s-9); left: calc(max(0px, (100% - var(--page-max)) / 2) + var(--margin) * .45); width: 0; border-left: 1.5px dashed rgba(18, 19, 22, .35); pointer-events: none; }
-    .spine__fill { position: absolute; left: -2px; top: 0; width: 2.5px; height: calc(var(--p, 0) * 100%); background: var(--signal); }
-    .spine-wrap :global(.chapter) { position: relative; }
-    .spine-wrap :global(.chapter)::before { position: absolute; left: calc(var(--margin) * -.55 - 5px); background: var(--paper); border: 1.5px solid var(--ink); box-shadow: none; width: 10px; height: 10px; transition: background var(--d-2) var(--ease), border-color var(--d-2) var(--ease), box-shadow var(--d-2) var(--ease); }
-    .spine-wrap :global(.chapter.is-passed)::before { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 5px var(--signal-wash); }
-    :global(html:not(.js)) .spine-wrap :global(.chapter)::before { background: var(--signal); border-color: var(--signal); }
-  }
-  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) { .spine__fill { height: 100%; } .spine-wrap :global(.chapter)::before { background: var(--signal); border-color: var(--signal); } }
-
-  /* Problem */
-  .problem { align-items: center; row-gap: var(--s-7); }
-  .problem__copy { grid-column: 1 / span 7; }
-  .problem__p { margin-top: var(--s-6); max-width: 48ch; color: var(--graphite); }
-  .problem__art { grid-column: 8 / -1; }
-  @media (max-width: 1023px) { .problem__copy, .problem__art { grid-column: 1 / -1; } }
-
-  /* System */
-  .system__title { max-width: 22ch; }
-  .caps-wrap { margin-top: var(--s-9); }
-  .caps__title { grid-column: 1 / span 7; }
-  .caps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-7); border-top: 1.5px solid var(--ink); }
-  .caps li { padding: var(--s-5) var(--s-5) var(--s-5) 0; border-right: var(--hairline); }
-  .caps li + li { padding-left: var(--s-5); }
-  .caps li:last-child { border-right: 0; }
-  .caps h4 { margin: var(--s-5) 0 var(--s-3); }
-  .caps p { font-size: var(--t-small); line-height: 1.5; }
-  .caps__proof { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-4); }
-  .tag--signal { border-color: var(--signal); color: var(--signal-ink); }
+  .hero { padding-top: clamp(24px, 4vw, 56px); padding-bottom: clamp(64px, 7vw, 112px); }
+  .hero__grid { align-items: start; row-gap: 48px; }
+  .hero__copy { grid-column: 1 / span 7; padding-top: clamp(8px, 3vw, 40px); }
+  .hero__title { max-width: 13.5ch; }
+  .hero__lede { margin-top: 26px; max-width: 34em; color: #33363C; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero__facts { margin-top: 18px; font-size: var(--t-small); color: var(--grey); max-width: 46ch; }
+  .hero__facts + .hero__facts { margin-top: 4px; }
+  .hero__demo { grid-column: 8 / -1; }
   @media (max-width: 1023px) {
-    .caps__title { grid-column: 1 / -1; }
-    .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .caps li:nth-child(2) { border-right: 0; }
-    .caps li:nth-child(3) { padding-left: 0; }
-    .caps li:nth-child(n + 3) { border-top: var(--hairline); }
-  }
-  @media (max-width: 639px) {
-    .caps { grid-template-columns: 1fr; }
-    .caps li, .caps li + li { padding: var(--s-5) 0; border-right: 0; }
-    .caps li + li { border-top: var(--hairline); }
+    .hero__copy, .hero__demo { grid-column: 1 / -1; }
+    .hero__demo { max-width: 520px; }
   }
 
-  /* Proof */
-  .covers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
-  .cover { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8); padding: clamp(24px, 3.4vw, 48px); }
-  .cover__art { max-width: 520px; }
-  .cover:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: var(--s-8); }
-  .cover:first-child .cover__art { max-width: 620px; justify-self: end; width: 100%; }
-  @media (max-width: 1023px) { .cover:first-child { grid-template-columns: 1fr; } .cover:first-child .cover__art { justify-self: start; } }
-  .cover__title { margin: var(--s-5) 0 var(--s-3); }
-  .cover__sum { color: var(--inv-mute); max-width: 44ch; }
-  .cover__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-5); }
-  .cover__link { margin-top: var(--s-5); }
-  @media (max-width: 1023px) { .covers { grid-template-columns: 1fr; } }
-  .rows-wrap { margin-top: var(--s-8); }
-  .proof__all { margin-top: var(--s-6); }
+  /* What I build */
+  .build__title { grid-column: 1 / span 6; }
+  .build__intro { grid-column: 8 / -1; align-self: end; color: #33363C; }
+  .build__list { list-style: none; margin-top: clamp(40px, 5vw, 64px); row-gap: 36px; }
+  .build__list li { grid-column: span 4; }
+  .build__list li p:not(.build__proof) { margin-top: 10px; max-width: 36ch; }
+  .build__proof { margin-top: 12px; }
+  @media (max-width: 1023px) { .build__title, .build__intro { grid-column: 1 / -1; } .build__intro { margin-top: 16px; } .build__list li { grid-column: 1 / -1; } }
 
-  /* Path */
-  .pathgrid { row-gap: var(--s-8); }
-  .path__head { grid-column: 1 / span 5; }
-  .path__p { margin: var(--s-5) 0 var(--s-5); color: var(--graphite); max-width: 40ch; }
-  .tl-wrap { grid-column: 7 / -1; }
-  @media (max-width: 1023px) { .path__head, .tl-wrap { grid-column: 1 / -1; } }
+  /* Rail */
+  .rail__title { grid-column: 1 / span 7; }
+  .rail__hint { grid-column: 9 / -1; align-self: end; }
+  @media (max-width: 1023px) { .rail__title, .rail__hint { grid-column: 1 / -1; } .rail__hint { margin-top: 10px; } }
+  .rail { position: relative; margin-top: 72px; }
+  .rail::before { content: ""; position: absolute; left: calc(var(--margin) * -1); right: calc(var(--margin) * -1); top: -20px; height: 4px; border-radius: 2px; background: #C4C5BD; }
+  .rail__tickets { list-style: none; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: clamp(20px, 3vw, 44px); align-items: start; }
+  .rail__tickets li:nth-child(2) { margin-top: 12px; }
+  .ticket { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(22px, 2.4vw, 32px); background: var(--slip); border-radius: var(--r-paper); filter: var(--paper-shadow); text-decoration: none; color: var(--ink); transform: rotate(var(--tilt)); transform-origin: 50% -20px; transition: transform var(--d-ui) var(--ease-out); }
+  .ticket:active { transform: rotate(0deg) translateY(1px) scale(.99); }
+  @media (hover: hover) and (pointer: fine) { .ticket:hover { transform: rotate(0deg) translateY(-3px); } }
+  .ticket__hook { position: absolute; top: -27px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #9EA0A6; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .15); }
+  .ticket__meta { font-size: var(--t-small); color: var(--grey); }
+  .ticket__title { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.025em; }
+  li:not(:first-child) .ticket__title { font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); }
+  .ticket__sum { font-size: 16px; line-height: 1.5; color: #33363C; max-width: 40ch; }
+  .ticket__stamp { margin-top: 10px; font-size: 15px; }
+  .ticket__note { margin-top: 6px; font-size: var(--t-small); color: var(--grey); }
+  @media (max-width: 1023px) {
+    .rail::before { display: none; }
+    .rail { margin-top: 40px; }
+    .rail__tickets { grid-template-columns: 1fr; gap: 28px; }
+    .rail__tickets li:nth-child(2) { margin-top: 0; }
+    .ticket { transform: none; }
+    .ticket__hook { display: none; }
+  }
+  .more { margin-top: 64px; }
+  .more__list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0 20px; }
+  .more__item { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--slip); border-radius: var(--r-paper); text-decoration: none; color: var(--ink); border-top: 2px dashed #B6B8BF; transition: transform var(--d-ui) var(--ease-out); }
+  .more__t { font-weight: 700; font-size: 17px; }
+  @media (hover: hover) and (pointer: fine) { .more__item:hover { transform: translateY(-2px); } }
+  @media (max-width: 1023px) { .more__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 519px) { .more__list { grid-template-columns: 1fr; } }
+
+  /* Time card */
+  .card { align-items: start; row-gap: 40px; }
+  .card__head { grid-column: 1 / span 5; }
+  .card__p { margin: 18px 0 14px; color: #33363C; max-width: 40ch; }
+  .card__wrap { grid-column: 7 / -1; }
+  @media (max-width: 1023px) { .card__head, .card__wrap { grid-column: 1 / -1; } }
+  .timecard { width: 100%; border-collapse: collapse; background: #fff; border: 1.5px solid var(--ink); font: 400 14px/1.4 var(--mono); }
+  .timecard caption { caption-side: top; text-align: left; padding: 14px 22px 10px; font: 700 15px var(--sans); background: #fff; border: 1.5px solid var(--ink); border-bottom: 0; }
+  .timecard__tag { float: right; font-weight: 500; color: var(--grey); }
+  .timecard tbody { border-top: 1.5px solid var(--ink); }
+  .timecard th, .timecard td { padding: 9px 22px; text-align: left; vertical-align: top; }
+  .timecard th { font-weight: 400; white-space: nowrap; width: 1%; color: var(--grey); }
+  .timecard td { text-align: right; }
+  .timecard tr + tr { border-top: 1px dashed var(--rule); }
+  .timecard tbody tr:first-child th, .timecard tbody tr:first-child td { padding-top: 14px; }
+  .timecard tbody tr:last-child th, .timecard tbody tr:last-child td { padding-bottom: 16px; }
+  .timecard .is-now th, .timecard .is-now td { color: var(--stamp); font-weight: 500; }
+  @media (max-width: 519px) {
+    .timecard th, .timecard td { display: block; width: auto; text-align: left; padding: 0 16px; }
+    .timecard tr { display: block; padding: 10px 0; }
+    .timecard caption { padding-inline: 16px; }
+  }
+
+  /* Note (contact) */
+  .note { align-items: center; row-gap: 48px; }
+  .note__head { grid-column: 1 / span 5; }
+  .note__p { margin-top: 16px; color: var(--on-ink-mute); max-width: 38ch; }
+  .note__p a { color: var(--on-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .note__ctas { margin-top: 28px; }
+  .note :focus-visible { outline-color: var(--carbon-wash); }
+  .pad { grid-column: 7 / -1; background: var(--slip); color: var(--ink); border-radius: var(--r-paper); padding: clamp(22px, 2.6vw, 34px); transform: rotate(.8deg); filter: var(--paper-shadow); }
+  .pad :focus-visible { outline-color: var(--carbon); }
+  .pad__top { font-size: var(--t-small); color: var(--grey); padding-bottom: 12px; border-bottom: 2px dashed #B6B8BF; }
+  .pad__q { margin-top: 18px; font-size: 17px; }
+  .pad__lines { list-style: none; margin-top: 6px; }
+  .pad__lines a { display: block; padding: 16px 0 12px; border-bottom: 1px solid #C9CBD1; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); font-weight: 700; letter-spacing: -.015em; color: var(--carbon); text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .pad__lines a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; } }
+  @media (max-width: 1023px) { .note__head, .pad { grid-column: 1 / -1; } .pad { transform: none; } }
 </style>
-
-<script>
-  const wrap = document.querySelector<HTMLElement>('[data-spine]');
-  if (wrap && matchMedia('(min-width: 1024px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const chapters = [...wrap.querySelectorAll<HTMLElement>('.chapter')];
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = wrap.getBoundingClientRect();
-      const line = innerHeight * 0.6;
-      const p = Math.min(1, Math.max(0, (line - r.top - 96) / (r.height - 192)));
-      wrap.style.setProperty('--p', p.toFixed(4));
-      chapters.forEach((c) => c.classList.toggle('is-passed', c.getBoundingClientRect().top < line));
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update);
-    update();
-  }
-</script>
