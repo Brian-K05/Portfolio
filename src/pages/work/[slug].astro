@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Diagram from '../../components/Diagram.astro';
+import CoverArt from '../../components/CoverArt.astro';
 import { u } from '../../lib/url';
 import { work } from '../../data/work';
 import { cases } from '../../data/cases';
@@ -34,11 +35,11 @@ const sections = [
     <div class="wrap grid cover__grid">
       <div class="cover__copy">
         <p class="label"><a href={u('/work/')}>Work</a> / Case {String(idx + 1).padStart(2, '0')} · {w.kindLabel} · {w.period}</p>
-        <h1 class="t-h1 cover__title">{w.title}</h1>
+        <h1 class="t-h1 cover__title" style={`view-transition-name: case-${w.slug}`}>{w.title}</h1>
         <p class="t-sub cover__sum">{w.summary}</p>
         <p class="cover__tags">{w.status.map((s) => <span class="tag">{s}</span>)}</p>
       </div>
-      <div class="cover__art"><Diagram name={c.diagram} caption={c.diagramLabel} /></div>
+      <div class="cover__art"><CoverArt name={c.slug} /></div>
     </div>
   </header>
 
@@ -56,6 +57,7 @@ const sections = [
         <section class="read__sec" aria-labelledby={`s-${s.key}`}>
           <h2 id={`s-${s.key}`} class="label label--ink">{String(i + 1).padStart(2, '0')} · {s.title}</h2>
           {s.list ? <ul>{s.body.map((t) => <li>{t}</li>)}</ul> : <p>{s.body[0]}</p>}
+          {s.key === 'pieces' && <div class="read__fig"><Diagram name={c.diagram} caption={c.diagramLabel} tone="paper" /></div>}
         </section>
       ))}
     </article>
@@ -95,6 +97,7 @@ const sections = [
   .facts dd { margin-top: 6px; font-size: var(--t-small); line-height: 1.5; }
   .read { grid-column: 4 / span 6; font-family: var(--font-read); font-size: var(--t-read); line-height: 1.6; }
   .read__sec + .read__sec { margin-top: var(--s-8); }
+  .read__fig { margin-top: var(--s-6); font-family: var(--font-sans); max-width: 560px; }
   .read__sec h2 { margin-bottom: var(--s-4); padding-bottom: var(--s-3); border-bottom: var(--hairline); }
   .read p { max-width: var(--measure); }
   .read ul { list-style: none; max-width: var(--measure); }

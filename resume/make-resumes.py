@@ -39,24 +39,24 @@ APEXED = {
     "meta": "Integrated Meta Messenger and Facebook Page APIs: signed webhooks, OAuth page connection, order receipts, owner handoff, and a live conversations inbox.",
     "rag": "Implemented Retrieval-Augmented Generation (RAG) with Qdrant and LLM APIs (OpenAI, DeepSeek) so customer replies draw on business-specific information.",
     "worker": "Built a customer-chat worker that calls business tools (catalog and orders) to answer product questions and take orders through Messenger.",
+    "teamfull": "Contributed to a multi-developer team building an AI-assisted retail point-of-sale and Meta Messenger automation platform (still in development), across the Next.js/TypeScript frontend, Laravel API, and Supabase authentication.",
     "sched": "Built a Facebook Page post scheduler (scheduled publishing, retry, status polling); contributed to the Next.js/TypeScript frontend, Laravel API, and Supabase authentication.",
 }
-MACHICA_LEAD = "Led feature design and development of an insurance workflow system with one co-intern using Node.js and Supabase, integrating email, SMS, and spreadsheet automation; deployment was approved and three staff members were using it at internship completion."
+MACHICA_LEAD = "Led feature design and development of an insurance workflow system with one co-intern using Node.js and Supabase, integrating email, SMS, and spreadsheet automation; deployment was approved and three staff were using it at internship completion."
 MACHICA_BUILD = "Built most of the backend: REST APIs, authentication, the Supabase data model, a data-management module, and Edge Functions; also contributed to the frontend."
 MACHICA_SUPPORT = "Provided desktop and printer technical support."
 FREELANCE = [
+    ("AC Shop of Flowers | October 2026 – Present", "Built and maintain a live point-of-sale and Messenger automation system for a flower shop, used daily by the owner and staff: orders, inventory, payment review, and a Claude agent in a Supabase Edge Function (React, TypeScript, Supabase, Vercel)."),
     ("Sign2Text | April 2026 – Present", "Developed a Kotlin Android application for ASL alphabet recognition using camera-based hand landmark processing, MediaPipe, and on-device TensorFlow Lite inference."),
     ("Towards Safety | February 2026 – October 2026", "Developed React and Expo applications for emergency reporting and response, integrating Supabase authentication, role-based access, real-time incident updates, GPS, and notifications."),
     ("CSJS Learning Platform | April 2026 – July 2026", "Developed a Grade 7–10 learning platform for Colegio de San Juan Samar using React, Vite, and Supabase: lessons, quizzes, rankings, authentication, and teacher administration."),
 ]
-PROJECTS = """    <p><strong>SlotBook</strong> — Appointment booking system with scheduling, reservation management, and administrative controls. Laravel, PHP, MySQL. <a href="https://github.com/Brian-K05/SlotBook">GitHub</a></p>
-    <p><strong>DeskFlow</strong> — Support ticket management system with role-based access, status tracking, and CSV export. Node.js, Express, SQLite. <a href="https://deskflow-w1n5.onrender.com">Live demo</a> · <a href="https://github.com/Brian-K05/Deskflow">GitHub</a></p>
-    <p><strong>PaperOut</strong> — Automated document generation tool that converts CSV records into Word certificates. Python, Flask. <a href="https://github.com/Brian-K05/PaperOut">GitHub</a></p>
+PROJECTS = """    <p><strong>SlotBook</strong> — Booking calendar with one-booking-per-slot rules and an admin path. Laravel, PHP, MySQL. <a href="https://github.com/Brian-K05/SlotBook">GitHub</a></p>
+    <p><strong>DeskFlow</strong> — Request desk with role-based visibility and CSV export. Node.js, Express, SQLite. <a href="https://deskflow-w1n5.onrender.com">Live demo</a> · <a href="https://github.com/Brian-K05/Deskflow">GitHub</a></p>
+    <p><strong>PaperOut</strong> — CSV to Word certificates with header checks. Python, Flask. <a href="https://github.com/Brian-K05/PaperOut">GitHub</a></p>
 """
-EDU = """    <h2>Education</h2>
-    <p><strong>Bachelor of Science in Information Technology</strong> — Leyte Normal University | 2022 – June 2026<br>Competence in Practicum Award</p>
-
-    <h2>Certifications</h2>
+EDU = """    <h2>Education and Certifications</h2>
+    <p><strong>Bachelor of Science in Information Technology</strong> — Leyte Normal University | 2022 – June 2026 · Competence in Practicum Award</p>
     <p>TESDA Computer Systems Servicing NC II · Machica Internship Completion Certificate — 486 hours</p>
 """
 
@@ -111,14 +111,14 @@ def page(title, headline, summary, skill_rows, apexed, machica, projects_h="Sele
 DEV = page(
     "Brian Kyle L. Salor — Software Developer",
     "Software Developer | Full-Stack, Backend &amp; AI Integration",
-    "Software Developer (BSIT, June 2026) with hands-on experience in full-stack web and mobile development, backend APIs, and AI-assisted business automation. Contributed to a startup point-of-sale and Messenger automation platform, led an internship insurance workflow system with one co-intern, and delivered independent React, Expo, and Kotlin projects.",
+    "Software Developer (BSIT, June 2026) building backends, integrations and AI automation. Sole developer of a live point-of-sale and Messenger system used daily by a flower shop; led an internship insurance workflow system with one co-intern; contributed to a startup Messenger and RAG platform.",
     [("Languages", "JavaScript, TypeScript, PHP, Python, Kotlin"),
      ("Web &amp; Backend", "React, Next.js, Node.js, Express, Laravel, REST APIs"),
      ("Mobile", "React Native, Expo, Android (Kotlin)"),
      ("Databases", "PostgreSQL, Supabase, MySQL, SQLite, Qdrant"),
-     ("AI &amp; Automation", "RAG, LLM API Integration (OpenAI, DeepSeek, Gemini), Meta Messenger API, MediaPipe, TensorFlow Lite"),
+     ("AI &amp; Automation", "AI agents, RAG, LLM APIs (Claude, OpenAI, DeepSeek, Gemini), Meta Messenger API, MediaPipe, TensorFlow Lite"),
      ("Tools &amp; Practices", "Git, GitHub, Render, Railway, Debugging, Software Testing")],
-    [APEXED["team"], APEXED["meta"], APEXED["rag"], APEXED["sched"]],
+    [APEXED["teamfull"], APEXED["meta"], APEXED["rag"]],
     [MACHICA_LEAD, MACHICA_SUPPORT],
 )
 
@@ -149,7 +149,8 @@ GEN_BODY = """    <h2>Professional Summary</h2>
     <p class="role">Independent Developer</p>
     <p class="meta">February 2026 – Present</p>
     <ul>
-        <li>Built an Android sign-language recognition app, an emergency reporting app, and a school learning platform on my own.</li>
+        <li>Built and maintain a live point-of-sale and Messenger ordering system for AC Shop of Flowers, used daily by the owner and staff.</li>
+        <li>Also built an Android sign-language recognition app, an emergency reporting app, and a school learning platform on my own.</li>
     </ul>
 
 """

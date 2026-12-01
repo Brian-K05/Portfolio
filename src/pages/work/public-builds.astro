@@ -33,7 +33,11 @@ import { builds } from '../../data/cases';
           {b.shot ? (
             <>
               <div class="frame"><div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>{b.shot.caption}</span></div>
-                <img src={u(b.shot.src)} alt={b.shot.alt} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></div>
+                <div class="frame__img">
+                  <img src={u(b.shot.src)} alt={b.shot.alt} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                  {b.notes?.map((n, k) => <span class="mark" style={`left:${n.x}%;top:${n.y}%;--d:${k * 90}ms`} aria-hidden="true">{k + 1}</span>)}
+                </div></div>
+              {b.notes && <ol class="legend">{b.notes.map((n, k) => <li><span class="legend__n" aria-hidden="true">{k + 1}</span>{n.label}</li>)}</ol>}
               <figcaption class="label">Real screenshot · local run · demo data</figcaption>
             </>
           ) : (
@@ -66,6 +70,14 @@ import { builds } from '../../data/cases';
   .frame__bar i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--ink); }
   .frame__bar span { margin-left: 10px; }
   .frame img { width: 100%; height: auto; }
+  .frame__img { position: relative; }
+  .mark { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; background: var(--signal); color: var(--paper); font: 600 12px/24px var(--font-mono); text-align: center; box-shadow: 0 0 0 4px rgba(235, 63, 20, .22); }
+  @media (prefers-reduced-motion: no-preference) { .mark { animation: mark-in .4s var(--ease-emph) both; animation-delay: calc(var(--d) + .3s); animation-timeline: view(); animation-range: entry 20% cover 40%; } }
+  @keyframes mark-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+  .legend { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--gutter); margin-top: var(--s-4); }
+  .legend li { display: flex; gap: var(--s-3); align-items: baseline; font-size: var(--t-small); line-height: 1.45; }
+  .legend__n { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 11px/20px var(--font-mono); text-align: center; }
+  @media (max-width: 639px) { .legend { grid-template-columns: 1fr; } .mark { width: 20px; height: 20px; font-size: 10px; line-height: 20px; } }
   .frame--empty { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--paper-2); border-style: dashed; border-color: var(--rule-strong); }
   .build__shot figcaption { margin-top: var(--s-3); }
   @media (max-width: 1023px) { .build__copy, .build__shot { grid-column: 1 / -1; } }

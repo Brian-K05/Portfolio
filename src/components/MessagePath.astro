@@ -2,11 +2,11 @@
 // Signature: the path of one customer message through the system Brian worked on at Apexed.
 // Accessible source of truth is the <ol>; the SVG and node buttons enhance it.
 const stages = [
-  { key: 'Webhook', title: 'The message arrives', body: 'Meta Messenger and Facebook Page APIs: signed webhooks and OAuth page connection.', x: 27.5, y: 28.2, below: false },
-  { key: 'Retrieval', title: "Find the business's facts", body: "RAG with Qdrant, so answers use that business's own information.", x: 46.7, y: 28.2, below: false },
-  { key: 'Reply', title: 'Answer with tools', body: 'A customer-chat worker on LLM APIs (OpenAI, DeepSeek) that checks the catalog.', x: 57.5, y: 64.5, below: true },
-  { key: 'Order', title: 'Take the order', body: 'The worker places the order in the point of sale.', x: 77.5, y: 64.5, below: true },
-  { key: 'Handoff', title: 'Close the loop', body: 'Receipts in Messenger, owner handoff and a live conversations inbox.', x: 88.3, y: 48.5, below: false, left: true }
+  { key: 'Webhook', title: 'The message arrives', body: 'Meta Messenger webhooks, signed and verified before anything runs.', more: ['Apexed: signed webhooks and OAuth page connection.', "AC Shop of Flowers: a Supabase Edge Function receives the live shop's Messenger events."], proof: ['Apexed', 'AC Shop'], x: 27.5, y: 28.2, below: false },
+  { key: 'Retrieval', title: "Find the business's facts", body: "Look up the business's own information before answering.", more: ["Apexed: RAG with Qdrant over each business's registered information.", 'AC Shop of Flowers: the agent searches the live catalog.'], proof: ['Apexed', 'AC Shop'], x: 46.7, y: 28.2, below: false },
+  { key: 'Reply', title: 'Answer with tools', body: 'An agent on LLM APIs that calls business tools, not a scripted bot.', more: ['Apexed: a customer-chat worker on OpenAI and DeepSeek with catalog and order tools.', 'AC Shop of Flowers: a Claude agent that collects the order details.'], proof: ['Apexed', 'AC Shop'], x: 57.5, y: 64.5, below: true },
+  { key: 'Order', title: 'Take the order', body: 'The conversation becomes an order in the point of sale.', more: ['AC Shop of Flowers: the right payment QR goes out and staff review the proof.', 'Apexed: the worker places the order in the POS.'], proof: ['AC Shop', 'Apexed'], x: 77.5, y: 64.5, below: true },
+  { key: 'Handoff', title: 'Close the loop', body: 'Receipts, a person when needed, and one inbox.', more: ['Apexed: receipts with a text fallback and resend, owner handoff, live inbox.', 'AC Shop of Flowers: inbox for drafts, staff handoff and cash-pickup confirmation.'], proof: ['Apexed', 'AC Shop'], x: 88.3, y: 48.5, below: false, left: true }
 ];
 ---
 <section class="mp" aria-labelledby="mp-title" data-mp>
@@ -28,7 +28,7 @@ const stages = [
             <i></i><span>{String(i + 1).padStart(2, '0')} {s.key}</span>
           </button>
         ))}
-        <figcaption class="mp__cap label"> Illustration of my work at Apexed, 2026 (platform still in development). Not live data.</figcaption>
+        <figcaption class="mp__cap label">Illustration of my work at Apexed (2026, in development) and AC Shop of Flowers (live). Not live data.</figcaption>
       </figure>
       <div class="mp__listwrap">
         <span class="mp__rail" aria-hidden="true"></span>
@@ -38,7 +38,8 @@ const stages = [
               <span class="label">{String(i + 1).padStart(2, '0')} · {s.key}</span>
               <h4>{s.title}</h4>
               <p>{s.body}</p>
-              <span class="mp__proof">Apexed</span>
+              <div class="mp__more"><ul>{s.more.map((m) => <li>{m}</li>)}</ul></div>
+              <p class="mp__proofs">{s.proof.map((pr) => <span class="mp__proof">{pr}</span>)}</p>
             </li>
           ))}
         </ol>
@@ -48,7 +49,7 @@ const stages = [
 </section>
 
 <style>
-  .mp__scroll { height: 230vh; }
+  .mp__scroll { height: 160vh; }
   .mp__stage { position: sticky; top: 72px; min-height: calc(100vh - 72px); display: flex; flex-direction: column; justify-content: center; padding-block: var(--s-7); }
   .mp__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); margin-bottom: var(--s-6); padding-bottom: var(--s-3); border-bottom: var(--hairline); }
   .mp__fig { position: relative; }
@@ -72,12 +73,18 @@ const stages = [
   .mp__cap { margin-top: var(--s-5); }
   .mp__listwrap { position: relative; margin-top: var(--s-6); }
   .mp__list { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); border-top: 1.5px solid var(--ink); }
-  .mp__list li { padding-top: var(--s-4); }
+  .mp__list > li { padding-top: var(--s-4); }
   .mp__list h4 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin: 6px 0 4px; transition: color var(--d-2) var(--ease); }
   .mp__list p { font-size: var(--t-small); line-height: 1.45; transition: color var(--d-2) var(--ease); }
-  .mp__proof { display: inline-block; margin-top: var(--s-3); font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--rule-strong); padding: 5px 7px; }
-  :global(.js) .mp__list li:not(.is-on) :is(h4, p) { color: var(--graphite); }
-  :global(.js) .mp__list li.is-selected h4 { color: var(--signal-ink); }
+  .mp__proofs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-3); }
+  .mp__more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--d-2) var(--ease); }
+  .mp__more ul { overflow: hidden; list-style: none; }
+  .mp__more li { font-size: 13px; line-height: 1.45; color: var(--graphite); padding-top: var(--s-2); }
+  :global(.js) .mp__list > li:not(.is-head):not(.is-selected) .mp__more { grid-template-rows: 0fr; }
+  :global(.js) .mp__list > li.is-selected { background: var(--paper-2); box-shadow: inset 2px 0 0 var(--signal); padding-left: var(--s-3); }
+  .mp__proof { display: inline-block; font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--rule-strong); padding: 5px 7px; }
+  :global(.js) .mp__list > li:not(.is-on) > :is(h4, p) { color: var(--graphite); }
+  :global(.js) .mp__list > li.is-selected h4 { color: var(--signal-ink); }
   .mp__rail { display: none; }
 
   @media (max-width: 767px) {
@@ -89,10 +96,10 @@ const stages = [
     .mp__list { grid-template-columns: 1fr; border-top: 0; padding-left: 36px; gap: 0; }
     .mp__listwrap::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; border-left: 1.5px dashed rgba(18, 19, 22, .45); }
     .mp__rail { display: block; position: absolute; left: 5px; top: 8px; border-left: 3px solid var(--signal); height: var(--rail, 0%); max-height: calc(100% - 16px); }
-    .mp__list li { position: relative; padding: 0 0 var(--s-5); }
-    .mp__list li::before { content: ""; position: absolute; left: -36px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
-    .mp__list li.is-on::before { background: var(--ink); }
-    .mp__list li.is-head::before { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 6px var(--signal-wash); }
+    .mp__list > li { position: relative; padding: 0 0 var(--s-5); }
+    .mp__list > li::before { content: ""; position: absolute; left: -36px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+    .mp__list > li.is-on::before { background: var(--ink); }
+    .mp__list > li.is-head::before { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 6px var(--signal-wash); }
   }
   @media (prefers-reduced-motion: reduce) {
     .mp__scroll { height: auto; }
@@ -114,7 +121,7 @@ const stages = [
     svg.append(trail, head);
     const L = base.getTotalLength();
     const nodes = [...root.querySelectorAll<HTMLButtonElement>('.mp__node')];
-    const items = [...root.querySelectorAll<HTMLLIElement>('.mp__list li')];
+    const items = [...root.querySelectorAll<HTMLLIElement>('.mp__list > li')];
     const rail = root.querySelector<HTMLElement>('.mp__rail');
     const vb = svg.viewBox.baseVal;
 

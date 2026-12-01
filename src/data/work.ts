@@ -32,14 +32,14 @@ export interface Work {
 
 export const work: Work[] = [
   {
-    slug: 'apexed',
-    title: 'Apexed',
-    kind: 'contract',
-    kindLabel: 'Contract',
-    period: 'Feb – Aug 2026',
-    status: ['In development', 'Private source'],
-    summary: 'Messenger and RAG for a retail point of sale. I was one developer on a multi-developer team.',
-    stack: ['Laravel', 'Next.js', 'TypeScript', 'Supabase', 'Qdrant'],
+    slug: 'ac-shop',
+    title: 'AC Shop of Flowers',
+    kind: 'client',
+    kindLabel: 'Client',
+    period: 'Oct 2026 – present',
+    status: ['Live', 'Used daily', 'Sole developer'],
+    summary: 'A live point-of-sale and Messenger automation system for a flower shop in Tacloban, used daily by the owner and staff.',
+    stack: ['React', 'TypeScript', 'Supabase', 'Claude', 'Vercel'],
     featured: true
   },
   {
@@ -51,6 +51,17 @@ export const work: Work[] = [
     status: ['Used by staff', 'No public URL'],
     summary: 'An insurance workflow system I led with one co-intern. Three staff were using it when the internship ended.',
     stack: ['Node.js', 'Supabase', 'Email · SMS'],
+    featured: true
+  },
+  {
+    slug: 'apexed',
+    title: 'Apexed',
+    kind: 'contract',
+    kindLabel: 'Contract',
+    period: 'Feb – Aug 2026',
+    status: ['In development', 'Private source'],
+    summary: 'Messenger and RAG for a retail point of sale. A part-time contract on a multi-developer team.',
+    stack: ['Laravel', 'Next.js', 'TypeScript', 'Supabase', 'Qdrant'],
     featured: true
   },
   {
@@ -95,10 +106,13 @@ export const work: Work[] = [
   }
 ];
 
+export const stack = ['Laravel', 'Node.js', 'TypeScript', 'React', 'Next.js', 'Supabase', 'PostgreSQL', 'Python', 'Kotlin', 'Meta Messenger API', 'LLM APIs: Claude, OpenAI, DeepSeek', 'RAG with Qdrant'];
+
 export const path = [
   { when: '2022 – June 2026', title: 'BSIT, Leyte Normal University', note: 'Competence in Practicum Award' },
   { when: 'Feb – May 2026', title: 'IT Intern, Machica Firm', note: 'Led an insurance workflow system with one co-intern · 486 hours' },
-  { when: 'Feb – Aug 2026', title: 'Software Developer, Apexed', note: 'Part-time contract · Messenger and RAG' },
+  { when: 'Feb – Aug 2026', title: 'Software Developer, Apexed', note: 'Part-time contract, alongside the internship and final semester · Messenger and RAG' },
   { when: 'Feb 2026 – present', title: 'Independent projects', note: 'Sign2Text, Towards Safety, CSJS' },
+  { when: 'Oct 2026 – present', title: 'AC Shop of Flowers', note: 'Sole developer · live POS and Messenger automation' },
   { when: 'Now', title: 'Open to work', note: 'Full-time, hybrid, remote and project work', now: true }
 ];

@@ -14,10 +14,10 @@ import { u } from '../lib/url';
       <rect x="0" y="40" width="170" height="52" fill="#fff" stroke="#121316" />
       <text x="14" y="62" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1" fill="#5B5F66">REQUEST</text>
       <text x="14" y="80" font-family="Schibsted Grotesk, sans-serif" font-size="14" fill="#121316">GET /this-page</text>
-      <path d="M170 66 H260" stroke="#121316" stroke-width="1.5" />
-      <path d="M260 66 L276 58" stroke="#EB3F14" stroke-width="3" stroke-linecap="round" />
+      <path class="nf__try" d="M170 66 H260" stroke="#121316" stroke-width="1.5" pathLength="1" />
+      <path class="nf__snap" d="M260 66 L276 58" stroke="#EB3F14" stroke-width="3" stroke-linecap="round" />
       <path d="M300 66 H380 C420 66 420 160 460 160 H520" stroke="#121316" stroke-width="1.5" stroke-dasharray="3 6" opacity=".45" />
-      <circle cx="260" cy="66" r="6" fill="#EB3F14" />
+      <circle class="nf__dot" cx="260" cy="66" r="6" fill="#EB3F14" />
       <text x="232" y="44" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1" fill="#121316">404 · NO ROUTE</text>
     </svg>
   </section>
@@ -30,5 +30,13 @@ import { u } from '../lib/url';
   .nf__p { margin-top: var(--s-5); color: var(--graphite); }
   .nf__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-6); margin-top: var(--s-7); }
   .nf__art { grid-column: 7 / -1; width: 100%; height: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .nf__try { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nf-draw .8s var(--ease-emph) .2s forwards; }
+    .nf__snap { transform-box: fill-box; transform-origin: left center; animation: nf-snap 2.6s var(--ease) 1s infinite; }
+    .nf__dot { transform-box: fill-box; transform-origin: center; animation: nf-pulse 2.6s var(--ease) 1s infinite; }
+  }
+  @keyframes nf-draw { to { stroke-dashoffset: 0; } }
+  @keyframes nf-snap { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-22deg); } 80% { transform: rotate(8deg); } }
+  @keyframes nf-pulse { 0%, 100% { transform: scale(1); } 70% { transform: scale(1.35); } }
   @media (max-width: 1023px) { .nf__copy, .nf__art { grid-column: 1 / -1; } }
 </style>

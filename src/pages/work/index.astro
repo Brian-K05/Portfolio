@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WorkRows from '../../components/WorkRows.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import { u } from '../../lib/url';
 import { work } from '../../data/work';
 ---
 <Base
   title="Work — Brian Kyle Salor, Software Developer"
-  description="Contract, internship, client and independent projects by Brian Kyle Salor: Messenger and RAG integration, workflow automation, and web and mobile apps."
+  description="Client, internship, contract and independent projects by Brian Kyle Salor: a live flower-shop POS with Messenger automation, workflow automation, and web and mobile apps."
   current="work"
   image="/og/work.png"
 >
@@ -15,12 +17,28 @@ import { work } from '../../data/work';
         <p class="label">Work · {work.length} entries</p>
         <h1 class="t-h1 head__title">The work, strongest evidence first.</h1>
       </div>
-      <p class="t-lede head__note">Contract, internship, client and independent projects. Private work is shown with original diagrams; public builds link to their source.</p>
+      <p class="t-lede head__note">Live client work first, then the internship and contract that shaped it. Private work is shown with original illustrations; public builds link to their source.</p>
     </div>
   </section>
-  <section class="wrap list" aria-label="Projects">
-    <WorkRows items={work} wide />
-    <p class="t-small list__key">Ordered by how much each project shows about real work, not by date.</p>
+  <section class="wrap grid list" aria-label="Projects">
+    <div class="list__rows" data-rows>
+      <WorkRows items={work} wide />
+      <p class="t-small list__key">Ordered by evidence: what is live and used, then what I led, then team and independent work.</p>
+    </div>
+    <aside class="pv on-ink" aria-hidden="true" data-preview>
+      {work.map((w, i) => (
+        <div class:list={['pv__item', i === 0 && 'is-on']} data-k={w.slug}>
+          <p class="label">{w.kindLabel} · {w.period}</p>
+          <p class="pv__title">{w.title}</p>
+          <div class="pv__art">
+            {w.slug === 'public-builds'
+              ? <img src={u('/work/deskflow.webp')} alt="" width="1440" height="900" loading="lazy" />
+              : <CoverArt name={w.slug} caption={false} />}
+          </div>
+          <p class="pv__tags">{w.status.map((s) => <span class="tag">{s}</span>)}</p>
+        </div>
+      ))}
+    </aside>
   </section>
 </Base>
 
@@ -29,7 +47,36 @@ import { work } from '../../data/work';
   .head__copy { grid-column: 1 / span 7; }
   .head__title { margin-top: var(--s-5); }
   .head__note { grid-column: 9 / -1; align-self: end; color: var(--graphite); }
-  .list { padding-block: var(--s-8) var(--section); }
+  .list { padding-block: var(--s-8) var(--section); align-items: start; }
+  .list__rows { grid-column: 1 / -1; }
   .list__key { margin-top: var(--s-5); }
+  .pv { display: none; }
+  @media (min-width: 1280px) {
+    .list__rows { grid-column: 1 / span 8; }
+    .list__rows :global(.row__stack) { display: none; }
+    .list__rows :global(.row) { grid-template-columns: 56px minmax(0, 1fr) auto 24px; }
+    .pv { display: grid; grid-column: 9 / -1; position: sticky; top: 104px; aspect-ratio: 4 / 5; }
+    .pv__item { grid-area: 1 / 1; padding: var(--s-6); display: flex; flex-direction: column; opacity: 0; transform: translateY(6px); transition: opacity var(--d-2) var(--ease), transform var(--d-2) var(--ease); }
+    .pv__item.is-on { opacity: 1; transform: none; }
+    .pv__title { font-size: var(--t-h3); font-weight: 700; letter-spacing: -.02em; margin-top: var(--s-3); }
+    .pv__art { margin-top: auto; padding-top: var(--s-5); }
+    .pv__art img { width: 100%; height: auto; border: 1px solid var(--inv-rule); }
+    .pv__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-5); }
+  }
   @media (max-width: 1023px) { .head__copy, .head__note { grid-column: 1 / -1; } .head__note { margin-top: var(--s-5); } }
 </style>
+
+<script>
+  const rows = document.querySelector('[data-rows]');
+  const pv = document.querySelector('[data-preview]');
+  if (rows && pv) {
+    const show = (slug: string | undefined) => {
+      if (!slug) return;
+      pv.querySelectorAll<HTMLElement>('.pv__item').forEach((el) => el.classList.toggle('is-on', el.dataset.k === slug));
+    };
+    rows.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+      row.addEventListener('mouseenter', () => show(row.dataset.slug));
+      row.addEventListener('focus', () => show(row.dataset.slug));
+    });
+  }
+</script>

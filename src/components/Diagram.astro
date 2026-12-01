@@ -5,6 +5,11 @@ interface Spec { aria: string; boxes: Box[]; lines: string; signal: string; foot
 
 const H = 40;
 const specs: Record<string, Spec> = {
+  'ac-shop': {
+    aria: 'A Messenger order reaches a Claude agent in a Supabase Edge Function, which searches the catalog and creates the order; staff review payments and orders in the POS desk.',
+    boxes: [[0, 22, 110, 'MESSENGER'], [155, 22, 110, 'CLAUDE AGENT', true], [310, 22, 110, 'CATALOG'], [155, 130, 110, 'ORDERS · QR'], [310, 130, 110, 'STAFF DESK']],
+    lines: 'M110 42H155M265 42H310M210 62V130M265 150H310', signal: 'M110 42H155', foot: 'REACT · SUPABASE EDGE FUNCTION · VERCEL'
+  },
   apexed: {
     aria: 'Messenger connects to a RAG engine, which uses Qdrant and LLM APIs and writes orders to the point of sale.',
     boxes: [[0, 22, 110, 'MESSENGER'], [155, 22, 110, 'RAG ENGINE', true], [310, 22, 110, 'LLM APIs'], [155, 130, 110, 'QDRANT'], [0, 130, 110, 'POS']],

@@ -8,9 +8,9 @@ const tagFor = (w: Work) => (w.status[0] && w.status[0] !== 'Independent' ? `${w
 <ul class:list={['rows', wide && 'rows--wide']}>
   {items.map((w, i) => (
     <li class:list={[w.kind === 'public-build' && 'is-well']}>
-      <a class="row" href={u(`/work/${w.slug}/`)}>
+      <a class="row" href={u(`/work/${w.slug}/`)} data-slug={w.slug}>
         <span class="label">{String(i + start).padStart(2, '0')}</span>
-        <span class="row__main"><span class="row__title">{w.title}</span>{wide && <span class="row__sum t-small">{w.summary}</span>}</span>
+        <span class="row__main"><span class="row__title" style={`view-transition-name: case-${w.slug}`}>{w.title}</span>{wide && <span class="row__sum t-small">{w.summary}</span>}</span>
         <span class="row__stack label">{w.stack.join(' · ')}</span>
         <span class="row__tag"><span class="tag">{tagFor(w)}</span></span>
         <span class="row__arrow" aria-hidden="true">→</span>

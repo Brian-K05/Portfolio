@@ -5,8 +5,10 @@ import { u } from '../lib/url';
 import { person } from '../data/work';
 
 const principles = [
-  { t: 'Start from the workflow, not the stack.', p: 'At Machica, email, SMS and spreadsheet automation took over routine office updates.' },
+  { t: 'Start from how the business already works.', p: 'AC Shop of Flowers takes orders on Messenger, so the desk keeps Messenger as the channel and adds stock, schedule and payment review around it.' },
+  { t: 'Automate the routine, keep a person in the loop.', p: 'At Machica, email, SMS and spreadsheet automation took over routine office updates; at AC Shop, the agent hands off to staff.' },
   { t: 'Make failures recoverable.', p: 'At Apexed, failed scheduled posts can be retried and order receipts can be resent.' },
+  { t: 'Test the paths money moves through.', p: 'AC Shop of Flowers has end-to-end tests for payments, payment-QR routing and the Messenger agent flows.' },
   { t: 'Say what is not done.', p: 'Every case study lists what it does not claim, and unfinished work is labelled in progress.' }
 ];
 const webinars = [
@@ -29,11 +31,19 @@ const webinars = [
       <div class="head__copy">
         <p class="label">About</p>
         <h1 class="t-h1 head__title">Software developer, based in Taguig.</h1>
-        <p class="t-lede head__p">I build the backend and integrations that let a business run on software: APIs, data models, Messenger and email or SMS automation, and AI that answers from the business's own information.</p>
+        <p class="t-lede head__p">I build the backend and integrations that let a business run on software: APIs, data models, Messenger and email or SMS automation, and AI agents that answer from the business's own information. Since October 2026 I have run a live point-of-sale and Messenger system for a flower shop in Tacloban, as its sole developer.</p>
       </div>
       <div class="plate" aria-hidden="true">
         <p class="plate__name">Brian<br>Kyle<br>Salor<span>.</span></p>
         <p class="label plate__meta">14.52° N · 121.05° E — Taguig, PH</p>
+        <div class="now">
+          <p class="label label--ink"><i aria-hidden="true"></i>Now</p>
+          <ul>
+            <li>Supporting the live AC Shop of Flowers system.</li>
+            <li>Open to full-time, hybrid and remote roles.</li>
+            <li>Taking small integration and automation projects.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -80,6 +90,11 @@ const webinars = [
   .plate__name { font-size: clamp(3rem, 2rem + 3vw, 4.75rem); font-weight: 800; line-height: .9; letter-spacing: -.05em; }
   .plate__name span { color: var(--signal); }
   .plate__meta { margin-top: var(--s-5); }
+  .now { margin-top: var(--s-6); padding-top: var(--s-4); border-top: var(--hairline); }
+  .now .label { display: flex; align-items: center; gap: 8px; }
+  .now .label i { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px var(--signal-wash); }
+  .now ul { list-style: none; margin-top: var(--s-3); }
+  .now li { font-size: var(--t-small); line-height: 1.5; padding: 4px 0; }
   @media (max-width: 1023px) { .head__copy, .plate { grid-column: 1 / -1; } }
   .two { row-gap: var(--s-9); }
   .two__a { grid-column: 1 / span 5; }

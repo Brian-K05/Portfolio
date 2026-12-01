@@ -1,0 +1,158 @@
+---
+// Project-specific cover illustrations for ink backgrounds. Original, code-made, decorative.
+// Each one shows the idea of the project, never real data. A caption labels it an illustration.
+interface Props { name: string; caption?: boolean }
+const { name, caption = true } = Astro.props;
+
+// MediaPipe-style 21-point hand (open palm), for Sign2Text
+const hand: [number, number][] = [
+  [262, 286], [228, 262], [206, 232], [192, 206], [180, 182],
+  [236, 196], [228, 152], [224, 124], [222, 98],
+  [262, 190], [262, 142], [262, 110], [262, 82],
+  [288, 196], [294, 152], [298, 122], [300, 96],
+  [310, 210], [324, 178], [332, 156], [338, 136]
+];
+const bones = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+// deterministic pseudo-QR pattern
+// decorative QR-like grid (11x11) with three finder squares; not a scannable code
+const N = 11;
+const finder = (x: number, y: number) => [[0, 0], [8, 0], [0, 8]].some(([fx, fy]) => x >= fx && x < fx + 3 && y >= fy && y < fy + 3);
+const qr = Array.from({ length: N * N }, (_, i) => { const x = i % N, y = Math.floor(i / N); return !finder(x, y) && ((x * 7 + y * 13 + x * y) % 3 === 0); });
+const labels: Record<string, string> = {
+  'ac-shop': 'Illustration — a Messenger order becomes a ticket on the staff desk. Not real order data.',
+  machica: 'Illustration — records trigger email, SMS and reports.',
+  apexed: 'Illustration — a message, the business facts it retrieves, and a reply.',
+  'towards-safety': 'Illustration — an incident ping and a responder route on a map grid.',
+  sign2text: 'Illustration — 21 hand landmarks on a phone camera, read as letters.',
+  csjs: 'Illustration — a quiz question and a class ranking.'
+};
+---
+<figure class="art" data-art={name}>
+  <svg viewBox="0 0 520 340" fill="none" aria-hidden="true">
+    {name === 'ac-shop' && (
+      <g>
+        <g class="bub"><rect x="16" y="34" width="210" height="44" /><text class="t" x="30" y="61">Roses for Saturday pickup?</text></g>
+        <g class="bub me"><rect x="56" y="94" width="210" height="44" /><text class="t" x="70" y="121">Available. Sending the form.</text></g>
+        <g class="bub"><rect x="16" y="154" width="210" height="44" /><text class="t" x="30" y="181">Paid. Receipt attached.</text></g>
+        <path class="sig draw" pathLength="1" d="M226 176 H262 C282 176 282 120 302 120 H318" />
+        <g class="card"><rect x="318" y="34" width="186" height="250" />
+          <text class="k" x="334" y="60">ORDER · PICKUP · SAT</text>
+          <path class="row" d="M334 80H488M334 100H460M334 120H476M334 140H440" />
+          <g transform="translate(334 158)">
+            {qr.map((on, i) => on && <rect class="px" x={(i % N) * 6} y={Math.floor(i / N) * 6} width="5" height="5" />)}
+            {[[0, 0], [48, 0], [0, 48]].map(([x, y]) => <g><rect class="fz" x={x} y={y} width="17" height="17" /><rect class="px" x={x + 5} y={y + 5} width="7" height="7" /></g>)}
+          </g>
+          <text class="k" x="410" y="178">SHOP QR</text>
+          <text class="k" x="410" y="194">GCASH · BANK</text>
+          <rect class="chip" x="334" y="244" width="154" height="24" /><text class="k hi" x="344" y="260">PAYMENT · FOR REVIEW</text>
+        </g>
+      </g>
+    )}
+    {name === 'machica' && (
+      <g>
+        {[0, 1, 2].map((i) => (
+          <g class="card" transform={`translate(${40 + i * 18} ${70 - i * 18})`}>
+            <rect width="190" height="200" /><text class="k" x="16" y="26">{`RECORD · ${3 - i}`}</text>
+            <path class="row" d="M16 50H170M16 72H140M16 94H160M16 116H120M16 138H150" />
+          </g>
+        ))}
+        <path class="sig draw" pathLength="1" d="M266 120 H310 C330 120 330 70 350 70 H372" />
+        <path class="ln draw2" pathLength="1" d="M310 120 C330 120 330 170 350 170 H372M310 120 C330 120 330 250 350 250 H372" />
+        <g class="card"><rect x="372" y="46" width="120" height="48" /><path class="row" d="M380 54L432 78L484 54" /><text class="k" x="384" y="88">EMAIL</text></g>
+        <g class="card"><rect x="372" y="146" width="120" height="48" /><text class="k" x="384" y="176">SMS · UPDATE</text></g>
+        <g class="card"><rect x="372" y="226" width="120" height="58" />
+          <path class="row" d="M372 246H492M372 266H492M412 226V284M452 226V284" /><text class="k" x="380" y="240">REPORT</text></g>
+      </g>
+    )}
+    {name === 'apexed' && (
+      <g>
+        <g class="bub"><rect x="16" y="40" width="200" height="44" /><text class="t" x="30" y="67">Do you have this in M?</text></g>
+        <path class="sig draw" pathLength="1" d="M116 84 V130 C116 150 130 160 150 160 H220" />
+        {[0, 1, 2].map((i) => <g class="card"><rect x={220 + i * 10} y={128 + i * 12} width="120" height="70" /></g>)}
+        <text class="k" x="252" y="186">BUSINESS FACTS</text>
+        {[[396,92],[410,120],[430,104],[448,132],[420,150],[460,96],[472,124],[440,80]].map(([x, y], i) => <circle class={i === 3 ? 'dot hi' : 'dot'} cx={x} cy={y} r={i === 3 ? 6 : 4} />)}
+        <text class="k" x="396" y="64">VECTORS · QDRANT</text>
+        <path class="ln draw2" pathLength="1" d="M360 170 C390 170 420 160 448 132" />
+        <g class="bub me"><rect x="290" y="240" width="214" height="44" /><text class="t" x="304" y="267">Yes, size M is in stock.</text></g>
+        <path class="ln draw2" pathLength="1" d="M280 222 V262 H290" />
+      </g>
+    )}
+    {name === 'towards-safety' && (
+      <g>
+        <path class="grid" d="M0 70 C120 60 220 90 520 74M0 160 C140 150 300 180 520 150M0 250 C160 262 320 230 520 246M90 0 C80 120 110 220 96 340M240 0 C250 110 226 230 246 340M400 0 C390 120 420 230 408 340" />
+        <circle class="ping p1" cx="320" cy="140" r="34" /><circle class="ping p2" cx="320" cy="140" r="58" />
+        <circle class="pin" cx="320" cy="140" r="9" />
+        <text class="k hi" x="340" y="118">INCIDENT · LIVE</text>
+        <rect class="resp" x="88" y="238" width="16" height="16" /><text class="k" x="112" y="272">RESPONDER</text>
+        <path class="sig draw" pathLength="1" d="M104 246 C180 244 230 230 244 200 C256 170 280 150 312 144" />
+        <text class="k" x="380" y="300">GPS · REAL-TIME</text>
+      </g>
+    )}
+    {name === 'sign2text' && (
+      <g>
+        <rect class="phone" x="150" y="12" width="220" height="316" rx="22" />
+        <rect class="screen" x="164" y="40" width="192" height="230" />
+        {bones.map(([a, b]) => <path class="bone" d={`M${hand[a][0]} ${hand[a][1]}L${hand[b][0]} ${hand[b][1]}`} />)}
+        {hand.map(([x, y], i) => <circle class="lm" style={`--i:${i}`} cx={x} cy={y} r={i === 0 ? 5 : 3.5} />)}
+        <g transform="translate(200 284)">{['A', 'B', 'C'].map((l, i) => (<g><rect class={i === 1 ? 'tile hi' : 'tile'} x={i * 42} width="34" height="30" /><text class="t big" x={i * 42 + 10} y="21">{l}</text></g>))}</g>
+        <text class="k" x="392" y="80">21 LANDMARKS</text>
+        <path class="ln" d="M386 76 H340" />
+        <text class="k" x="392" y="300">ON-DEVICE</text>
+      </g>
+    )}
+    {name === 'csjs' && (
+      <g>
+        <g class="card"><rect x="24" y="36" width="250" height="250" />
+          <text class="k" x="40" y="62">LESSON 4 · QUIZ · Q3</text>
+          <path class="row" d="M40 84H250M40 104H210" />
+          {['A', 'B', 'C', 'D'].map((l, i) => (<g><rect class={i === 1 ? 'opt hi' : 'opt'} x="40" y={128 + i * 36} width="218" height="28" /><text class="k" x="52" y={147 + i * 36}>{l}</text></g>))}
+        </g>
+        <text class="k" x="306" y="62">CLASS RANKING</text>
+        {[190, 162, 140, 118, 92].map((w, i) => (<g><text class="k" x="306" y={98 + i * 40}>{i + 1}</text><rect class={i === 0 ? 'bar hi' : 'bar'} x="326" y={86 + i * 40} width={w} height="16" /></g>))}
+        <path class="sig draw" pathLength="1" d="M258 156 H286 C298 156 298 94 312 94" />
+      </g>
+    )}
+  </svg>
+  {caption && <figcaption class="label">{labels[name]}</figcaption>}
+</figure>
+
+<style>
+  .art svg { width: 100%; height: auto; overflow: visible; }
+  .art figcaption { margin-top: var(--s-4); color: var(--inv-mute); }
+  .t { font: 500 13px var(--font-sans); fill: var(--inv-text); }
+  .t.big { font: 700 16px var(--font-sans); }
+  .k { font: 500 9.5px var(--font-mono); letter-spacing: .1em; fill: var(--inv-mute); }
+  .k.hi { fill: var(--inv-text); }
+  .bub rect { fill: #1A1C20; stroke: #3A3D44; }
+  .bub.me rect { fill: #24262B; stroke: #5D6068; }
+  .card rect { fill: #17191D; stroke: #4A4D55; }
+  .row { stroke: #3A3D44; stroke-width: 6; stroke-linecap: round; }
+  .px { fill: #C9CBCF; }
+  .fz { fill: none; stroke: #C9CBCF; stroke-width: 2; }
+  .chip { fill: none; stroke: var(--inv-signal); }
+  .ln { stroke: #8A8E96; stroke-width: 1.2; fill: none; }
+  .sig { stroke: var(--inv-signal); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .dot { fill: #8A8E96; }
+  .dot.hi, .pin { fill: var(--inv-signal); }
+  .grid { stroke: #2C2F35; stroke-width: 10; fill: none; }
+  .ping { fill: none; stroke: var(--inv-signal); stroke-width: 1.2; opacity: .5; transform-box: fill-box; transform-origin: center; }
+  .resp { fill: var(--inv-text); }
+  .phone { fill: #141619; stroke: #4A4D55; }
+  .screen { fill: #1A1C20; }
+  .bone { stroke: #8A8E96; stroke-width: 1.4; }
+  .lm { fill: var(--inv-text); }
+  .lm:nth-of-type(1) { fill: var(--inv-signal); }
+  .tile, .opt, .bar { fill: #1F2125; stroke: #4A4D55; }
+  .tile.hi, .opt.hi { stroke: var(--inv-signal); }
+  .bar.hi { fill: var(--inv-signal); stroke: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: art-draw .9s var(--ease-emph) .25s forwards; }
+    .draw2 { stroke-dasharray: 1; stroke-dashoffset: 1; animation: art-draw 1.1s var(--ease-emph) .6s forwards; }
+    .ping { animation: art-ping 2.8s var(--ease) infinite; }
+    .p2 { animation-delay: .9s; }
+    .lm { opacity: 0; animation: art-in .3s var(--ease) forwards; animation-delay: calc(var(--i) * 35ms + .2s); }
+  }
+  @keyframes art-draw { to { stroke-dashoffset: 0; } }
+  @keyframes art-ping { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.3); opacity: 0; } }
+  @keyframes art-in { to { opacity: 1; } }
+</style>
