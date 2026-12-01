@@ -9,6 +9,7 @@ export const person = {
   location: 'Taguig City, Philippines',
   email: 'briankylesalor02@gmail.com',
   linkedin: 'https://www.linkedin.com/in/briankylesalor',
+  onlinejobs: 'https://www.onlinejobs.ph/jobseekers/info/5529724',
   github: 'https://github.com/Brian-K05',
   repo: 'https://github.com/Brian-K05/Portfolio',
   cv: 'Brian-Kyle-Salor-Software-Developer-Resume.pdf',
