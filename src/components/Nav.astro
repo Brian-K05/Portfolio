@@ -3,6 +3,7 @@ import { u } from '../lib/url';
 import { person } from '../data/work';
 interface Props { current?: string }
 const { current = '' } = Astro.props;
+const isHome = Astro.url.pathname.replace(/\/$/, '') === u('/').replace(/\/$/, '');
 const links = [
   { href: '/work/', label: 'Work', key: 'work' },
   { href: '/about/', label: 'About', key: 'about' },
@@ -15,6 +16,7 @@ const links = [
     <a class="nav__mark" href={u('/')}>Brian Kyle Salor<span class="sr-only">, home</span></a>
     <nav class="nav__links" id="site-nav" aria-label="Main">
       <ul>
+        <li class="nav__home"><a href={u('/')} aria-current={isHome ? 'page' : undefined}>Home</a></li>
         {links.map((l) => <li><a href={u(l.href)} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
     </nav>
@@ -32,6 +34,8 @@ const links = [
   .nav__links ul { display: flex; gap: 30px; list-style: none; }
   .nav__links a { display: inline-block; font-size: 15px; color: var(--grey); text-decoration: none; padding: 12px 0; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
   .nav__links a[aria-current='page'] { color: var(--ink); text-decoration-line: underline; }
+  /* Home appears only in the phone menu (founder, 2 Dec 2026); the desktop bar and no-JS links rely on the name link. */
+  .nav__home { display: none; }
   @media (hover: hover) and (pointer: fine) { .nav__links a:hover { color: var(--ink); } }
   .nav__actions { display: flex; gap: 8px; }
   .nav__menu { display: none; }
@@ -50,6 +54,7 @@ const links = [
     :global(html.js) .nav__links.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
     @media (prefers-reduced-motion: reduce) { :global(html.js) .nav__links { transform: none; } }
     :global(html.js) .nav__links ul { flex-direction: column; gap: 0; }
+    :global(html.js) .nav__home { display: list-item; }
     :global(html.js) .nav__links a { display: block; font: 700 var(--t-h2)/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); padding: 14px 0; border-bottom: 1.5px dashed var(--rule); }
   }
   @media (max-width: 420px) { .nav__actions .btn { padding: 0 14px; } }
