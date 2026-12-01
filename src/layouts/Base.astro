@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import '../styles/ticket.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { u } from '../lib/url';
@@ -11,9 +11,9 @@ interface Props {
   current?: string;
   image?: string;
   jsonLd?: Record<string, unknown>;
-  footerAsk?: boolean;
+  ask?: boolean;
 }
-const { title, description, current, image = '/og/home.png', jsonLd, footerAsk = true } = Astro.props;
+const { title, description, current, image = '/og/home.png', jsonLd, ask = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(u(image), Astro.site).href;
 ---
@@ -25,10 +25,11 @@ const ogImage = new URL(u(image), Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#EFEEE9" />
+    <meta name="theme-color" content="#E8E8E1" />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={u('/sitemap.xml')} />
-    <link rel="preload" href={u('/fonts/schibsted-normal-400-800.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/familjen-grotesk-400-700.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/spline-sans-mono-400-500.woff2')} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -38,14 +39,29 @@ const ogImage = new URL(u(image), Astro.site).href;
     <meta name="author" content={person.name} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Nav current={current} />
-    <main id="main">
-      <slot />
-    </main>
-    <Footer ask={footerAsk} />
+    <main id="main"><slot /></main>
+    {ask && (
+      <section class="ask on-ink" aria-labelledby="ask-title">
+        <div class="wrap ask__bar">
+          <p id="ask-title" class="t-h2 ask__q">Hiring, or have a project?</p>
+          <div class="ask__ctas">
+            <a class="btn btn--paper" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a>
+            <a class="btn btn--line-light" href={u('/contact/')}>Write a note</a>
+          </div>
+        </div>
+      </section>
+    )}
+    <Footer />
   </body>
 </html>
+
+<style>
+  .ask { padding-block: clamp(56px, 6vw, 88px); }
+  .ask__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
+  .ask__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ask :focus-visible { outline-color: var(--carbon-wash); }
+</style>

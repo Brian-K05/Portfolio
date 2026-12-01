@@ -5,104 +5,105 @@ import { person } from '../data/work';
 const next = new URL(u('/contact/?sent=1'), Astro.site).href;
 ---
 <Base
-  title="Contact — Brian Kyle Salor, Software Developer"
+  title="Contact Brian Kyle Salor, Software Developer"
   description="Hiring, or have a project? Contact Brian Kyle Salor by email or the form. CV available to download."
   current="contact"
   image="/og/contact.png"
-  footerAsk={false}
+  ask={false}
 >
   <section class="wrap grid contact">
     <div class="contact__left">
-      <p class="label">Contact</p>
-      <h1 class="t-h1 contact__title">Hiring, or have a project?</h1>
-      <p class="t-lede contact__p">Send a note with the form, or write to me directly.</p>
+      <h1 class="t-h1">Leave a note at the counter.</h1>
+      <p class="t-lede contact__p">Hiring for a role, or have a project in mind? Use the order pad, or write to me directly.</p>
       <ul class="direct">
-        <li><span class="label">Email</span><a href={`mailto:${person.email}`}>{person.email}</a></li>
-        <li><span class="label">LinkedIn</span><a href={person.linkedin} rel="me">linkedin.com/in/briankylesalor</a></li>
-        <li><span class="label">GitHub</span><a href={person.github} rel="me">github.com/Brian-K05</a></li>
-        <li><span class="label">CV</span><a href={u('/' + person.cv)} download>Download PDF</a></li>
+        <li><span>Email</span><a href={`mailto:${person.email}`}>{person.email}</a></li>
+        <li><span>LinkedIn</span><a href={person.linkedin} rel="me">linkedin.com/in/briankylesalor</a></li>
+        <li><span>GitHub</span><a href={person.github} rel="me">github.com/Brian-K05</a></li>
+        <li><span>CV</span><a href={u('/' + person.cv)} download>Download the PDF</a></li>
       </ul>
     </div>
 
     <div class="contact__right">
-      <p class="sent" role="status" hidden data-sent>Thanks — your message was sent. I'll reply to the email you gave.</p>
-      <form class="form" action="https://formsubmit.co/f8449c711869699f8781e5337dc66716" method="POST" novalidate data-form>
+      <p class="sent" role="status" hidden data-sent>Thanks, your note was sent.</p>
+      <form class="pad" action="https://formsubmit.co/f8449c711869699f8781e5337dc66716" method="POST" novalidate data-form>
         <input type="hidden" name="_subject" value="Portfolio enquiry" data-subject />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value={next} />
         <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="pad__top" aria-hidden="true">Order pad</p>
 
         <fieldset class="intent">
-          <legend class="label label--ink">I'm writing about</legend>
+          <legend>I'm writing about</legend>
           <label><input type="radio" name="intent" value="Hiring" checked /><span>A role I'm hiring for</span></label>
           <label><input type="radio" name="intent" value="Project" /><span>A project</span></label>
         </fieldset>
 
         <div class="field">
-          <label for="f-name" class="label label--ink">Name</label>
+          <label for="f-name">Name</label>
           <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" />
           <p class="err" id="e-name" hidden>Please enter your name.</p>
         </div>
         <div class="field">
-          <label for="f-email" class="label label--ink">Email</label>
+          <label for="f-email">Email</label>
           <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" />
           <p class="err" id="e-email" hidden>Enter a full email address, like name@company.com.</p>
         </div>
         <div class="field when-hiring">
-          <label for="f-company" class="label label--ink">Company and role <span class="opt">(optional)</span></label>
+          <label for="f-company">Company and role <span class="opt">(optional)</span></label>
           <input id="f-company" name="company_role" autocomplete="organization" />
         </div>
         <div class="field when-project">
-          <label for="f-scope" class="label label--ink">Budget and timeline <span class="opt">(optional)</span></label>
+          <label for="f-scope">Budget and timeline <span class="opt">(optional)</span></label>
           <input id="f-scope" name="budget_timeline" />
         </div>
         <div class="field">
-          <label for="f-msg" class="label label--ink">Message</label>
-          <textarea id="f-msg" name="message" rows="6" required aria-describedby="e-msg"></textarea>
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea>
           <p class="err" id="e-msg" hidden>Please add a short message.</p>
         </div>
-        <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>
-        <p class="t-small form__note">Sent through Formsubmit to {person.email}.</p>
+        <div class="pad__send">
+          <button class="btn" type="submit">Send note</button>
+          <p class="t-small">Sent through Formsubmit to {person.email}.</p>
+        </div>
       </form>
     </div>
   </section>
 </Base>
 
 <style>
-  .contact { padding-block: clamp(48px, 7vw, 104px) var(--section); row-gap: var(--s-8); }
+  .contact { padding-block: clamp(32px, 5vw, 72px) clamp(72px, 8vw, 128px); row-gap: 48px; align-items: start; }
   .contact__left { grid-column: 1 / span 5; }
-  .contact__title { margin-top: var(--s-5); max-width: 12ch; }
-  .contact__p { margin-top: var(--s-5); color: var(--graphite); }
-  .direct { list-style: none; margin-top: var(--s-7); border-top: 1.5px solid var(--ink); }
-  .direct li { display: grid; grid-template-columns: 96px 1fr; gap: var(--s-4); align-items: baseline; padding: var(--s-4) 0; border-bottom: var(--hairline); }
-  .direct a { text-decoration: none; border-bottom: 1px solid var(--rule-strong); overflow-wrap: anywhere; }
-  @media (max-width: 479px) { .direct li { grid-template-columns: 1fr; gap: 4px; } }
-  .direct a:hover { color: var(--signal-ink); border-color: var(--signal-ink); }
+  .contact__p { margin-top: 18px; color: #33363C; max-width: 34em; }
+  .direct { list-style: none; margin-top: 36px; border-top: 1.5px solid var(--ink); }
+  .direct li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--rule); }
+  .direct span { font-size: var(--t-small); color: var(--grey); }
+  .direct a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; display: inline-block; padding-block: 4px; }
+  @media (max-width: 479px) { .direct li { grid-template-columns: 1fr; gap: 0; } }
   .contact__right { grid-column: 7 / -1; }
   @media (max-width: 1023px) { .contact__left, .contact__right { grid-column: 1 / -1; } }
 
-  .form { display: grid; gap: var(--s-5); }
-  .intent { border: 0; display: flex; flex-wrap: wrap; gap: 0; }
-  .intent legend { width: 100%; margin-bottom: var(--s-3); }
-  .intent label { position: relative; cursor: pointer; }
+  .sent { padding: 14px 18px; background: #fff; border-left: 3px solid var(--carbon); margin-bottom: 20px; font-weight: 600; border-radius: var(--r-paper); }
+  .pad { display: grid; gap: 4px; background: var(--slip); border-radius: var(--r-paper); padding: clamp(22px, 3vw, 36px); filter: var(--paper-shadow); }
+  .pad__top { font-size: var(--t-small); color: var(--grey); padding-bottom: 12px; border-bottom: 2px dashed #B6B8BF; margin-bottom: 14px; }
+  .intent { border: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .intent legend { font-size: 17px; margin-bottom: 10px; float: left; width: 100%; }
+  .intent label { position: relative; }
   .intent input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .intent span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid var(--ink); font-weight: 600; font-size: 15px; transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease); }
-  .intent label + label span { border-left: 0; }
-  .intent input:checked + span { background: var(--ink); color: var(--paper); }
-  .intent input:focus-visible + span { box-shadow: var(--focus); }
-  .field { display: grid; gap: var(--s-2); }
-  .field input, .field textarea { font: 400 16px/1.45 var(--font-sans); background: var(--paper-3); border: 1px solid var(--rule-strong); border-radius: 0; padding: 13px 14px; color: var(--ink); width: 100%; }
-  .field textarea { resize: vertical; min-height: 140px; }
-  .field input:focus, .field textarea:focus { outline: 0; border-color: var(--ink); box-shadow: var(--focus); }
-  .field [aria-invalid='true'] { border-color: var(--signal-ink); }
-  .err { font-size: var(--t-small); color: var(--signal-ink); }
-  .opt { text-transform: none; letter-spacing: 0; color: var(--graphite); font-family: var(--font-sans); }
-  .form:has(input[value='Hiring']:checked) .when-project { display: none; }
-  .form:has(input[value='Project']:checked) .when-hiring { display: none; }
-  .form .btn { justify-self: start; }
-  .form__note { margin-top: calc(var(--s-2) * -1); }
-  .sent { border-left: 2px solid var(--signal); padding: var(--s-4); background: var(--paper-2); margin-bottom: var(--s-6); font-weight: 600; }
+  .intent span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--carbon); color: var(--carbon); background: #fff; font-weight: 500; }
+  .intent input:checked + span { background: var(--carbon); color: #fff; }
+  .intent input:focus-visible + span { outline: 2px solid var(--carbon); outline-offset: 2px; }
+  .field { display: grid; gap: 2px; padding-top: 12px; }
+  .field label { font-size: var(--t-small); color: var(--grey); }
+  .field input, .field textarea { font: 400 17px/1.45 var(--sans); background: transparent; border: 0; border-bottom: 1.5px solid #A9ACB3; border-radius: 0; padding: 8px 0 10px; color: var(--ink); width: 100%; }
+  .field textarea { resize: vertical; min-height: 120px; background-image: repeating-linear-gradient(transparent 0 33px, #D5D7DC 33px 34px); line-height: 34px; padding-top: 0; }
+  .field input:focus, .field textarea:focus { outline: 0; border-bottom-color: var(--carbon); box-shadow: 0 2px 0 var(--carbon); }
+  .field [aria-invalid='true'] { border-bottom-color: var(--stamp); }
+  .err { font-size: var(--t-small); color: var(--stamp); margin-top: 4px; }
+  .opt { color: var(--grey); }
+  .pad:has(input[value='Hiring']:checked) .when-project { display: none; }
+  .pad:has(input[value='Project']:checked) .when-hiring { display: none; }
+  .pad__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
 </style>
 
 <script>

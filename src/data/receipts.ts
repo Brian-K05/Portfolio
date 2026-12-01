@@ -1,6 +1,6 @@
 /**
  * Receipt scripts for the home hero. Each line is a real step of the live AC Shop of Flowers
- * system as described in src/data/cases.ts (Messenger webhook with signature verification,
+ * system as described in src/data/cases.ts (Messenger webhook that checks Meta's HMAC signature,
  * Claude agent catalog search, payment QR, payment-proof review, receipts in Messenger).
  * Messages are samples written for the illustration, not customer data.
  */

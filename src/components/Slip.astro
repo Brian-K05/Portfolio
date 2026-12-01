@@ -1,0 +1,42 @@
+---
+/** A printed slip: the receipt vernacular for flows, steps and the 404. Mono only inside the slip. */
+interface Props {
+  title: string;
+  sub?: string;
+  lines: [string, string][];
+  stamp?: string;
+  foot?: string;
+  numbered?: boolean;
+  tilt?: string;
+  label?: string;
+}
+const { title, sub, lines, stamp, foot, numbered = true, tilt = '0deg', label } = Astro.props;
+---
+<figure class="slip" style={`--tilt:${tilt}`} aria-label={label}>
+  <div class="slip__head">
+    <div>
+      <p class="slip__title">{title}</p>
+      {sub && <p class="slip__sub">{sub}</p>}
+    </div>
+    {stamp && <span class="stamp slip__stamp">{stamp}</span>}
+  </div>
+  <ol class:list={['slip__lines', !numbered && 'is-plain']}>
+    {lines.map(([a, b]) => <li><span>{a}</span><b>{b}</b></li>)}
+  </ol>
+  {foot && <figcaption class="slip__foot">{foot}</figcaption>}
+  <slot />
+</figure>
+
+<style>
+  .slip { position: relative; background: var(--slip); border-radius: var(--r-paper); padding: 26px clamp(18px, 2.2vw, 26px) 20px; filter: var(--paper-shadow); transform: rotate(var(--tilt)); font: 400 13.5px/2 var(--mono); color: var(--ink); }
+  .slip__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 10px; border-bottom: 1.5px dashed #C3C5CB; }
+  .slip__title { font: 700 18px/1.25 var(--sans); }
+  .slip__sub { font-size: 12.5px; line-height: 1.5; color: var(--grey); }
+  .slip__stamp { flex: none; font-size: 16px; }
+  .slip__lines { list-style: none; counter-reset: ln; margin-top: 8px; }
+  .slip__lines li { counter-increment: ln; display: flex; justify-content: space-between; gap: 16px; }
+  .slip__lines:not(.is-plain) li span::before { content: counter(ln) "  "; white-space: pre; }
+  .slip__lines b { font-weight: 400; color: var(--carbon); text-align: right; }
+  .slip__foot { margin: 12px calc(clamp(18px, 2.2vw, 26px) * -1) 0; padding: 12px clamp(18px, 2.2vw, 26px) 0; border-top: 2px dashed #B6B8BF; font-size: 12.5px; line-height: 1.6; color: var(--grey); }
+  @media (max-width: 479px) { .slip__lines li { flex-direction: column; gap: 0; line-height: 1.6; padding: 4px 0; } .slip__lines b { text-align: left; padding-left: 3ch; } .slip__lines.is-plain b { padding-left: 0; } }
+</style>

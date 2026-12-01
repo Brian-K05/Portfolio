@@ -1,82 +1,73 @@
 ---
 import Base from '../../layouts/Base.astro';
-import WorkRows from '../../components/WorkRows.astro';
-import CoverArt from '../../components/CoverArt.astro';
+import TicketCard from '../../components/TicketCard.astro';
 import { u } from '../../lib/url';
 import { work } from '../../data/work';
+const featured = work.filter((w) => w.featured);
+const more = work.filter((w) => !w.featured);
+const tilt = ['-1deg', '.7deg', '-.4deg'];
 ---
 <Base
-  title="Work — Brian Kyle Salor, Software Developer"
-  description="Client, internship, contract and independent projects by Brian Kyle Salor: a live flower-shop POS with Messenger automation, workflow automation, and web and mobile apps."
+  title="Work: Brian Kyle Salor, Software Developer"
+  description="Client, internship, contract and independent projects by Brian Kyle Salor: a live flower-shop point of sale with a Messenger agent, workflow automation, and web and mobile apps."
   current="work"
   image="/og/work.png"
 >
-  <section class="wrap head">
-    <div class="grid">
-      <div class="head__copy">
-        <p class="label">Work · {work.length} entries</p>
-        <h1 class="t-h1 head__title">The work, strongest evidence first.</h1>
-      </div>
-      <p class="t-lede head__note">Live client work first, then the internship and contract that shaped it. Private work is shown with original illustrations; public builds link to their source.</p>
+  <section class="wrap page-head">
+    <h1 class="t-h1">Every project is a ticket.</h1>
+    <p class="t-lede page-head__lede">Live client work first, then the internship and contract that shaped it, then independent work. Private work is shown as flows, never screenshots; public builds link to their source. <a class="txt-link" href="#list">Skip to the list</a></p>
+  </section>
+
+  <section class="wrap rail-sec" aria-label="Main projects">
+    <div class="rail">
+      <ul class="rail__tickets">
+        {featured.map((w, i) => <li><TicketCard w={w} size={i === 0 ? 'lg' : 'md'} tilt={tilt[i]} heading="h2" /></li>)}
+      </ul>
+    </div>
+    <div class="more">
+      <h2 class="t-small">Also on the rail</h2>
+      <ul class="more__list">
+        {more.map((w) => <li><TicketCard w={w} size="sm" hook={false} /></li>)}
+      </ul>
     </div>
   </section>
-  <section class="wrap grid list" aria-label="Projects">
-    <div class="list__rows" data-rows>
-      <WorkRows items={work} wide />
-      <p class="t-small list__key">Ordered by evidence: what is live and used, then what I led, then team and independent work.</p>
+
+  <section class="wrap section list-sec" id="list" aria-labelledby="list-title">
+    <h2 id="list-title" class="t-h2">The same work, as a list.</h2>
+    <div class="tbl">
+      <table class="worklist">
+        <thead><tr><th scope="col">Project</th><th scope="col">Kind</th><th scope="col">When</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          {work.map((w) => (
+            <tr>
+              <th scope="row"><a href={u(`/work/${w.slug}/`)}>{w.title}</a><span class="worklist__sum">{w.summary}</span></th>
+              <td>{w.kindLabel}</td>
+              <td class="worklist__when">{w.period.replace('present', 'now')}</td>
+              <td>{w.status.join(', ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
-    <aside class="pv on-ink" aria-hidden="true" data-preview>
-      {work.map((w, i) => (
-        <div class:list={['pv__item', i === 0 && 'is-on']} data-k={w.slug}>
-          <p class="label">{w.kindLabel} · {w.period}</p>
-          <p class="pv__title">{w.title}</p>
-          <div class="pv__art">
-            {w.slug === 'public-builds'
-              ? <img src={u('/work/deskflow.webp')} alt="" width="1440" height="900" loading="lazy" />
-              : <CoverArt name={w.slug} caption={false} />}
-          </div>
-          <p class="pv__tags">{w.status.map((s) => <span class="tag">{s}</span>)}</p>
-        </div>
-      ))}
-    </aside>
   </section>
 </Base>
 
 <style>
-  .head { padding-top: clamp(48px, 7vw, 104px); }
-  .head__copy { grid-column: 1 / span 7; }
-  .head__title { margin-top: var(--s-5); }
-  .head__note { grid-column: 9 / -1; align-self: end; color: var(--graphite); }
-  .list { padding-block: var(--s-8) var(--section); align-items: start; }
-  .list__rows { grid-column: 1 / -1; }
-  .list__key { margin-top: var(--s-5); }
-  .pv { display: none; }
-  @media (min-width: 1280px) {
-    .list__rows { grid-column: 1 / span 8; }
-    .list__rows :global(.row__stack) { display: none; }
-    .list__rows :global(.row) { grid-template-columns: 56px minmax(0, 1fr) auto 24px; }
-    .pv { display: grid; grid-column: 9 / -1; position: sticky; top: 104px; aspect-ratio: 4 / 5; }
-    .pv__item { grid-area: 1 / 1; padding: var(--s-6); display: flex; flex-direction: column; opacity: 0; transform: translateY(6px); transition: opacity var(--d-2) var(--ease), transform var(--d-2) var(--ease); }
-    .pv__item.is-on { opacity: 1; transform: none; }
-    .pv__title { font-size: var(--t-h3); font-weight: 700; letter-spacing: -.02em; margin-top: var(--s-3); }
-    .pv__art { margin-top: auto; padding-top: var(--s-5); }
-    .pv__art img { width: 100%; height: auto; border: 1px solid var(--inv-rule); }
-    .pv__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-5); }
+  .rail-sec { padding-top: 24px; }
+  .list-sec { padding-top: clamp(72px, 7vw, 112px); }
+  .tbl { margin-top: 28px; overflow-x: auto; }
+  .worklist { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .worklist thead th { text-align: left; font-size: var(--t-small); font-weight: 500; color: var(--grey); padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--ink); }
+  .worklist tbody th, .worklist td { text-align: left; vertical-align: top; padding: 16px 16px 16px 0; border-bottom: 1px dashed var(--rule); font-weight: 400; }
+  .worklist tbody th a { font-weight: 700; font-size: 17px; color: var(--ink); text-underline-offset: 3px; display: inline-block; padding-block: 2px; }
+  .worklist__sum { display: block; margin-top: 4px; font-size: var(--t-small); color: var(--grey); max-width: 52ch; }
+  .worklist__when { white-space: nowrap; }
+  @media (max-width: 719px) {
+    .worklist thead { display: none; }
+    .worklist tr { display: block; padding: 14px 0; border-bottom: 1px dashed var(--rule); }
+    .worklist tbody th, .worklist td { display: block; padding: 0; border: 0; }
+    .worklist td { font-size: var(--t-small); color: var(--grey); display: inline; }
+    .worklist td + td::before { content: ", "; }
+    .worklist__sum { margin-bottom: 6px; }
   }
-  @media (max-width: 1023px) { .head__copy, .head__note { grid-column: 1 / -1; } .head__note { margin-top: var(--s-5); } }
 </style>
-
-<script>
-  const rows = document.querySelector('[data-rows]');
-  const pv = document.querySelector('[data-preview]');
-  if (rows && pv) {
-    const show = (slug: string | undefined) => {
-      if (!slug) return;
-      pv.querySelectorAll<HTMLElement>('.pv__item').forEach((el) => el.classList.toggle('is-on', el.dataset.k === slug));
-    };
-    rows.querySelectorAll<HTMLElement>('.row').forEach((row) => {
-      row.addEventListener('mouseenter', () => show(row.dataset.slug));
-      row.addEventListener('focus', () => show(row.dataset.slug));
-    });
-  }
-</script>

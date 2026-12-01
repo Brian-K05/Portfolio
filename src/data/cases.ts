@@ -3,13 +3,9 @@
  * CLAUDE.md, the Apexed code scan and candidate-confirmed earlier copy). No metrics are invented.
  * "Not claimed" lists what a reader might assume but should not.
  */
-export type DiagramName = 'ac-shop' | 'apexed' | 'machica' | 'towards-safety' | 'sign2text' | 'csjs' | 'public-builds';
-
 export interface Shot { src: string; alt: string; caption: string }
 export interface Case {
   slug: string;
-  diagram: DiagramName;
-  diagramLabel: string;
   role: string;
   team: string;
   stack: string[];
@@ -27,8 +23,6 @@ export interface Case {
 export const cases: Case[] = [
   {
     slug: 'ac-shop',
-    diagram: 'ac-shop',
-    diagramLabel: 'Fig. 2 — From a Messenger order to the staff desk. Original diagram; no customer data.',
     role: 'Sole developer, client project',
     team: 'Built and maintained on my own',
     stack: ['React', 'Vite', 'TypeScript', 'Supabase', 'Edge Functions', 'Claude (Anthropic API)', 'Meta Messenger', 'Vercel', 'Playwright'],
@@ -39,7 +33,8 @@ export const cases: Case[] = [
       "Inventory for the shop's bouquet catalog, plus calendar, prep and pre-order views with supplier reminders.",
       "Payment review: staff approve or reject customer payment proofs, and the shop's payment accounts and QR codes are managed in the desk.",
       'A Messenger agent on Claude (Anthropic API), running in a Supabase Edge Function, that searches the catalog, collects order details and sends the right payment QR.',
-      'An inbox for Messenger drafts, handoffs to staff and cash-pickup confirmation, and a dashboard with sales views and downloads.'
+      'An inbox for Messenger drafts, handoffs to staff and cash-pickup confirmation, and a dashboard with sales views and downloads.',
+      'Order receipts sent to the customer in Messenger as an image, including the card message the agent saved on the order.'
     ],
     pieces: [
       'Vite, React and TypeScript for the desk, hosted on Vercel.',
@@ -48,15 +43,14 @@ export const cases: Case[] = [
     ],
     reliability: [
       'Playwright end-to-end tests cover staff sign-in, orders, payments, payment-QR routing and the Messenger agent flows.',
+      "The Messenger webhook checks Meta's request signature (HMAC SHA-256) and rejects any message that is unsigned or does not match.",
       'Messaging credentials stay outside the repository; a written handover moved the system to fresh production projects.'
     ],
     outcome: ['Live since handover and used daily by the shop owner and staff (October 2026 – present).'],
-    notClaimed: ['Order volumes, revenue or time saved.', 'Screenshots: the live desk holds real customer data, so it is shown as a diagram only.']
+    notClaimed: ['Order volumes, revenue or time saved.', 'Screenshots: the live desk holds real customer data, so it is shown as a flow only.']
   },
   {
     slug: 'apexed',
-    diagram: 'apexed',
-    diagramLabel: 'Fig. 2 — How a customer message reaches the point of sale. Original diagram; no private UI.',
     role: 'Software Developer, part-time contract',
     team: 'One developer on a multi-developer startup team; part-time, alongside my internship and final semester',
     stack: ['Laravel', 'Next.js', 'TypeScript', 'Node.js/Express', 'Supabase', 'PostgreSQL', 'Qdrant', 'OpenAI', 'DeepSeek', 'Meta Graph API', 'Render'],
@@ -85,9 +79,7 @@ export const cases: Case[] = [
   },
   {
     slug: 'machica',
-    diagram: 'machica',
-    diagramLabel: 'Fig. 2 — Record flow: staff input, records, notifications and reports. Original diagram.',
-    role: 'IT Intern — software development and technical support',
+    role: 'IT Intern, software development and technical support',
     team: 'Led feature design and development with one co-intern',
     stack: ['Node.js', 'REST APIs', 'Supabase', 'Edge Functions', 'Gmail SMTP', 'Semaphore SMS', 'Excel reporting'],
     statusLine: 'Used by staff at the end of the internship. No public URL; the company owns the system.',
@@ -105,8 +97,6 @@ export const cases: Case[] = [
   },
   {
     slug: 'towards-safety',
-    diagram: 'towards-safety',
-    diagramLabel: 'Fig. 2 — Report to response: citizen app, Supabase, responder view. Original diagram.',
     role: 'Independent developer, client project',
     team: 'Built on my own',
     stack: ['React', 'Expo', 'React Native', 'Supabase'],
@@ -120,12 +110,10 @@ export const cases: Case[] = [
     pieces: ['One Supabase backend shared by the web and mobile apps.', 'Roles decide what each user can see and do.'],
     reliability: ['Real-time updates keep every screen on the same incident status.'],
     outcome: ['Delivered as a client project.'],
-    notClaimed: ['Adoption, response times or the names of the organisations using it.', 'Screenshots: client work, shown as a diagram only.']
+    notClaimed: ['Adoption, response times or the names of the organisations using it.', 'Screenshots: client work, shown as a flow only.']
   },
   {
     slug: 'sign2text',
-    diagram: 'sign2text',
-    diagramLabel: 'Fig. 2 — Camera to text on the device: hand landmarks, classifier, letters. Original diagram.',
     role: 'Independent developer',
     team: 'Built on my own',
     stack: ['Kotlin', 'Android', 'MediaPipe', 'TensorFlow Lite'],
@@ -142,8 +130,6 @@ export const cases: Case[] = [
   },
   {
     slug: 'csjs',
-    diagram: 'csjs',
-    diagramLabel: 'Fig. 2 — Lessons, quizzes and rankings for students; administration for teachers. Original diagram.',
     role: 'Independent developer, client project',
     team: 'Built on my own',
     stack: ['React', 'Vite', 'Supabase'],
@@ -156,7 +142,7 @@ export const cases: Case[] = [
     pieces: ['React and Vite on the front end, Supabase for authentication and data.'],
     reliability: ['Separate student and teacher access through authentication.'],
     outcome: ['Delivered as a client project.'],
-    notClaimed: ['Student numbers or learning outcomes.', 'Screenshots: client work, shown as a diagram only.']
+    notClaimed: ['Student numbers or learning outcomes.', 'Screenshots: client work, shown as a flow only.']
   }
 ];
 

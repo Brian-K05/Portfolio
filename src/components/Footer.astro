@@ -1,54 +1,24 @@
 ---
 import { u } from '../lib/url';
 import { person } from '../data/work';
-interface Props { ask?: boolean }
-const { ask = true } = Astro.props;
 ---
-<footer class:list={['foot on-ink', !ask && 'foot--compact']} id="contact">
-  <div class="wrap">
-    <div class="grid foot__top">
-      {ask && <div class="foot__ask">
-        <p class="label">Next step</p>
-        <p class="t-h1 foot__q">Hiring, or have a project?</p>
-        <div class="foot__ctas">
-          <a class="btn btn--light" href={u('/' + person.cv)} download>Download CV <span aria-hidden="true">↓</span></a>
-          <a class="lnk" href={u('/contact/')}>Start a project <span aria-hidden="true">→</span></a>
-        </div>
-      </div>}
-      <div class="foot__direct">
-        <p class="label">Direct</p>
-        <ul>
-          <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
-          <li><a href={person.linkedin} rel="me">LinkedIn</a></li>
-          <li><a href={person.github} rel="me">GitHub</a></li>
-        </ul>
-        <p class="t-small foot__general">Applying outside IT? <a href={u('/' + person.cvGeneral)} download>General CV</a></p>
-      </div>
-    </div>
-    <div class="foot__base">
-      <p class="label">© 2026 {person.name} · {person.location}</p>
-      <p class="label"><a href={person.repo}>Source on GitHub</a></p>
-    </div>
+<footer class="foot">
+  <div class="wrap foot__bar">
+    <ul class="foot__links">
+      <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+      <li><a href={person.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={person.github} rel="me">GitHub</a></li>
+      <li><a href={u('/' + person.cvGeneral)} download>General CV, for roles outside IT</a></li>
+    </ul>
+    <p class="foot__base">© 2026 {person.name}, {person.location}. <a href={person.repo}>Source on GitHub</a></p>
   </div>
 </footer>
 
 <style>
-  .foot { padding-top: var(--s-10); padding-bottom: var(--s-6); }
-  .foot__top { row-gap: var(--s-8); }
-  .foot__ask { grid-column: 1 / span 8; }
-  .foot__q { margin-top: var(--s-5); max-width: 14ch; }
-  .foot__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-6); margin-top: var(--s-7); }
-  .foot__direct { grid-column: 10 / -1; }
-  .foot--compact { padding-top: var(--s-8); }
-  .foot--compact .foot__direct { grid-column: 1 / -1; }
-  .foot--compact .foot__direct ul { display: flex; flex-wrap: wrap; gap: var(--s-6); }
-  .foot__direct ul { list-style: none; margin-top: var(--s-4); }
-  .foot__direct li a { display: inline-block; padding: 6px 0; text-decoration: none; border-bottom: 1px solid var(--inv-rule); }
-  .foot__direct li a:hover { border-color: var(--inv-text); }
-  .foot__general { margin-top: var(--s-6); color: var(--inv-mute); }
-  .foot__general a { color: var(--inv-text); }
-  .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-10); padding-top: var(--s-5); border-top: 1px solid var(--inv-rule); }
-  .foot__base a { text-decoration: none; }
-  .foot__base a:hover { color: var(--inv-text); }
-  @media (max-width: 1023px) { .foot__ask, .foot__direct { grid-column: 1 / -1; } }
+  .foot { padding-block: 40px 32px; }
+  .foot__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: baseline; }
+  .foot__links { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
+  .foot a { display: inline-block; padding-block: 8px; color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .foot__base { font-size: var(--t-small); color: var(--grey); }
+  .foot__base a { color: var(--grey); }
 </style>

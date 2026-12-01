@@ -1,0 +1,39 @@
+---
+/** Experience as a punched time card (semantic table). Data: src/data/work.ts path. */
+import { person, path } from '../data/work';
+interface Props { detail?: boolean }
+const { detail = false } = Astro.props;
+const rows = path.map((p) => ({ when: p.when.replace('present', 'now'), title: p.title, note: p.note.replace(/ · /g, '. '), now: !!(p as { now?: boolean }).now }));
+---
+<table class="timecard">
+  <caption><span class="timecard__tag">Time card</span>{person.name}</caption>
+  <tbody>
+    {rows.map((r) => (
+      <tr class:list={[r.now && 'is-now']}>
+        <th scope="row">{r.when}</th>
+        <td>{r.title}{detail && <span class="timecard__note">{r.note}</span>}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .timecard { width: 100%; border-collapse: collapse; background: #fff; font: 400 14px/1.4 var(--mono); }
+  .timecard caption { caption-side: top; text-align: left; padding: 14px 22px 10px; font: 700 15px var(--sans); background: #fff; border: 1.5px solid var(--ink); border-bottom: 0; }
+  .timecard__tag { float: right; font-weight: 500; color: var(--grey); }
+  .timecard tbody { border: 1.5px solid var(--ink); }
+  .timecard th, .timecard td { padding: 9px 22px; text-align: left; vertical-align: top; }
+  .timecard th { font-weight: 400; white-space: nowrap; width: 1%; color: var(--grey); }
+  .timecard td { text-align: right; }
+  .timecard__note { display: block; font: 400 13.5px/1.45 var(--sans); color: var(--grey); margin-top: 2px; }
+  .timecard tr + tr { border-top: 1px dashed var(--rule); }
+  .timecard tbody tr:first-child > * { padding-top: 14px; }
+  .timecard tbody tr:last-child > * { padding-bottom: 16px; }
+  .timecard .is-now th, .timecard .is-now td { color: var(--stamp); font-weight: 500; }
+  @media (max-width: 519px) {
+    .timecard th, .timecard td { display: block; width: auto; text-align: left; padding: 0 16px; }
+    .timecard tr { display: block; padding: 10px 0; }
+    .timecard tbody tr:first-child > *, .timecard tbody tr:last-child > * { padding-top: 0; padding-bottom: 0; }
+    .timecard caption { padding-inline: 16px; }
+  }
+</style>

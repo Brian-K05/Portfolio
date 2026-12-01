@@ -1,19 +1,19 @@
 ---
-import Layout from '../layouts/Ticket.astro';
-import Receipt from '../components/ticket/Receipt.astro';
+import Layout from '../layouts/Base.astro';
+import Receipt from '../components/Receipt.astro';
+import TicketCard from '../components/TicketCard.astro';
+import TimeCard from '../components/TimeCard.astro';
 import { u } from '../lib/url';
-import { person, work, path } from '../data/work';
+import { person, work } from '../data/work';
 
 const featured = work.filter((w) => w.featured);
 const more = work.filter((w) => !w.featured);
-const outcome = new Set(['Live', 'Used by staff']);
 const tilt = ['-1.2deg', '.8deg', '-.5deg'];
 const builds = [
   { title: 'Order and record desks', body: 'Orders, stock, payments and records in one place, with roles for each member of staff.', proof: 'AC Shop of Flowers, Machica Firm' },
   { title: 'Messenger agents', body: "Agents that answer customers from the business's own catalog and hand the conversation to staff when needed.", proof: 'AC Shop of Flowers, Apexed' },
   { title: 'Follow-ups that send themselves', body: 'Email, SMS and reports triggered by the records, so nobody has to remember to send them.', proof: 'Machica Firm' }
 ];
-const card = path.map((p) => ({ when: p.when.replace('present', 'now'), title: p.title, now: !!p.now }));
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.role,
   url: 'https://brian-k05.github.io/Portfolio/', email: `mailto:${person.email}`,
@@ -27,6 +27,7 @@ const jsonLd = {
   title="Brian Kyle Salor, Software Developer: backend, integrations and AI agents"
   description="Software developer in Taguig, Philippines. I build the systems behind the counter: a live point-of-sale and Messenger agent for a flower shop, backend, integrations and AI automation. Open to full-time, hybrid, onsite, remote and project work."
   jsonLd={jsonLd}
+  ask={false}
 >
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="grid hero__grid">
@@ -69,26 +70,13 @@ const jsonLd = {
     </div>
     <div class="rail">
       <ul class="rail__tickets">
-        {featured.map((w, i) => (
-          <li style={`--tilt:${tilt[i] ?? '0deg'}`}>
-            <a class="ticket" href={u(`/work/${w.slug}/`)}>
-              <span class="ticket__hook" aria-hidden="true"></span>
-              <span class="ticket__meta">{w.kindLabel}, {w.period.replace('present', 'now')}</span>
-              <h3 class="ticket__title" style={`view-transition-name: case-${w.slug}`}>{w.title}</h3>
-              <span class="ticket__sum">{w.summary}</span>
-              {w.status.filter((s) => outcome.has(s)).slice(0, 1).map((s) => <span class="stamp ticket__stamp">{s}</span>)}
-              {!w.status.some((s) => outcome.has(s)) && <span class="ticket__note">{w.status.join(', ')}</span>}
-            </a>
-          </li>
-        ))}
+        {featured.map((w, i) => <li><TicketCard w={w} size={i === 0 ? 'lg' : 'md'} tilt={tilt[i]} /></li>)}
       </ul>
     </div>
     <div class="more">
       <p class="t-small">Also on the rail</p>
       <ul class="more__list">
-        {more.map((w) => (
-          <li><a class="more__item" href={u(`/work/${w.slug}/`)}><span class="more__t" style={`view-transition-name: case-${w.slug}`}>{w.title}</span><span class="t-small">{w.kindLabel}, {w.period.replace('present', 'now')}</span></a></li>
-        ))}
+        {more.map((w) => <li><TicketCard w={w} size="sm" hook={false} /></li>)}
       </ul>
       <a class="txt-link" href={u('/work/')}>See all work as a list</a>
     </div>
@@ -102,12 +90,7 @@ const jsonLd = {
         <a class="txt-link" href={u('/about/')}>More about me</a>
       </div>
       <div class="card__wrap">
-        <table class="timecard">
-          <caption><span class="timecard__tag">Time card</span>{person.name}</caption>
-          <tbody>
-            {card.map((c) => <tr class:list={[c.now && 'is-now']}><th scope="row">{c.when}</th><td>{c.title}</td></tr>)}
-          </tbody>
-        </table>
+        <TimeCard />
       </div>
     </div>
   </section>
@@ -162,35 +145,6 @@ const jsonLd = {
   .rail__title { grid-column: 1 / span 7; }
   .rail__hint { grid-column: 9 / -1; align-self: end; }
   @media (max-width: 1023px) { .rail__title, .rail__hint { grid-column: 1 / -1; } .rail__hint { margin-top: 10px; } }
-  .rail { position: relative; margin-top: 72px; }
-  .rail::before { content: ""; position: absolute; left: calc(var(--margin) * -1); right: calc(var(--margin) * -1); top: -20px; height: 4px; border-radius: 2px; background: #C4C5BD; }
-  .rail__tickets { list-style: none; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: clamp(20px, 3vw, 44px); align-items: start; }
-  .rail__tickets li:nth-child(2) { margin-top: 12px; }
-  .ticket { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(22px, 2.4vw, 32px); background: var(--slip); border-radius: var(--r-paper); filter: var(--paper-shadow); text-decoration: none; color: var(--ink); transform: rotate(var(--tilt)); transform-origin: 50% -20px; transition: transform var(--d-ui) var(--ease-out); }
-  .ticket:active { transform: rotate(0deg) translateY(1px) scale(.99); }
-  @media (hover: hover) and (pointer: fine) { .ticket:hover { transform: rotate(0deg) translateY(-3px); } }
-  .ticket__hook { position: absolute; top: -27px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #9EA0A6; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .15); }
-  .ticket__meta { font-size: var(--t-small); color: var(--grey); }
-  .ticket__title { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.025em; }
-  li:not(:first-child) .ticket__title { font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); }
-  .ticket__sum { font-size: 16px; line-height: 1.5; color: #33363C; max-width: 40ch; }
-  .ticket__stamp { margin-top: 10px; font-size: 15px; }
-  .ticket__note { margin-top: 6px; font-size: var(--t-small); color: var(--grey); }
-  @media (max-width: 1023px) {
-    .rail::before { display: none; }
-    .rail { margin-top: 40px; }
-    .rail__tickets { grid-template-columns: 1fr; gap: 28px; }
-    .rail__tickets li:nth-child(2) { margin-top: 0; }
-    .ticket { transform: none; }
-    .ticket__hook { display: none; }
-  }
-  .more { margin-top: 64px; }
-  .more__list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0 20px; }
-  .more__item { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--slip); border-radius: var(--r-paper); text-decoration: none; color: var(--ink); border-top: 2px dashed #B6B8BF; transition: transform var(--d-ui) var(--ease-out); }
-  .more__t { font-weight: 700; font-size: 17px; }
-  @media (hover: hover) and (pointer: fine) { .more__item:hover { transform: translateY(-2px); } }
-  @media (max-width: 1023px) { .more__list { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 519px) { .more__list { grid-template-columns: 1fr; } }
 
   /* Time card */
   .card { align-items: start; row-gap: 40px; }
@@ -198,28 +152,12 @@ const jsonLd = {
   .card__p { margin: 18px 0 14px; color: #33363C; max-width: 40ch; }
   .card__wrap { grid-column: 7 / -1; }
   @media (max-width: 1023px) { .card__head, .card__wrap { grid-column: 1 / -1; } }
-  .timecard { width: 100%; border-collapse: collapse; background: #fff; border: 1.5px solid var(--ink); font: 400 14px/1.4 var(--mono); }
-  .timecard caption { caption-side: top; text-align: left; padding: 14px 22px 10px; font: 700 15px var(--sans); background: #fff; border: 1.5px solid var(--ink); border-bottom: 0; }
-  .timecard__tag { float: right; font-weight: 500; color: var(--grey); }
-  .timecard tbody { border-top: 1.5px solid var(--ink); }
-  .timecard th, .timecard td { padding: 9px 22px; text-align: left; vertical-align: top; }
-  .timecard th { font-weight: 400; white-space: nowrap; width: 1%; color: var(--grey); }
-  .timecard td { text-align: right; }
-  .timecard tr + tr { border-top: 1px dashed var(--rule); }
-  .timecard tbody tr:first-child th, .timecard tbody tr:first-child td { padding-top: 14px; }
-  .timecard tbody tr:last-child th, .timecard tbody tr:last-child td { padding-bottom: 16px; }
-  .timecard .is-now th, .timecard .is-now td { color: var(--stamp); font-weight: 500; }
-  @media (max-width: 519px) {
-    .timecard th, .timecard td { display: block; width: auto; text-align: left; padding: 0 16px; }
-    .timecard tr { display: block; padding: 10px 0; }
-    .timecard caption { padding-inline: 16px; }
-  }
 
   /* Note (contact) */
   .note { align-items: center; row-gap: 48px; }
   .note__head { grid-column: 1 / span 5; }
   .note__p { margin-top: 16px; color: var(--on-ink-mute); max-width: 38ch; }
-  .note__p a { color: var(--on-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .note__p a { color: var(--on-ink); text-underline-offset: 3px; overflow-wrap: anywhere; display: inline-block; padding-block: 2px; }
   .note__ctas { margin-top: 28px; }
   .note :focus-visible { outline-color: var(--carbon-wash); }
   .pad { grid-column: 7 / -1; background: var(--slip); color: var(--ink); border-radius: var(--r-paper); padding: clamp(22px, 2.6vw, 34px); transform: rotate(.8deg); filter: var(--paper-shadow); }

@@ -6,8 +6,8 @@ Software developer: backend, integrations and AI automation. Laravel, Node.js, T
 
 ## Stack
 
-- [Astro](https://astro.build) (static output) and GSAP for the scroll-linked Message Path.
-- Design tokens in `src/styles/tokens.css`; self-hosted OFL fonts in `public/fonts/`.
+- [Astro](https://astro.build) (static output). The home receipt animation uses the Web Animations API, no animation library.
+- Design system in `DESIGN.md`, tokens in `src/styles/ticket.css`; self-hosted OFL fonts (Familjen Grotesk, Spline Sans Mono) in `public/fonts/`.
 - Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Run locally
