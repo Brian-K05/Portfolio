@@ -11,7 +11,7 @@ const rows = path.map((p) => ({ when: p.when.replace('present', 'now'), title: p
     {rows.map((r) => (
       <tr class:list={[r.now && 'is-now']}>
         <th scope="row">{r.when}</th>
-        <td>{r.title}{detail && <span class="timecard__note">{r.note}</span>}</td>
+        <td>{r.now ? <span class="stamp timecard__stamp">{r.title}</span> : r.title}{detail && <span class="timecard__note">{r.note}</span>}</td>
       </tr>
     ))}
   </tbody>
@@ -30,6 +30,9 @@ const rows = path.map((p) => ({ when: p.when.replace('present', 'now'), title: p
   .timecard tbody tr:first-child > * { padding-top: 14px; }
   .timecard tbody tr:last-child > * { padding-bottom: 16px; }
   .timecard .is-now th, .timecard .is-now td { color: var(--stamp); font-weight: 500; }
+  .timecard__stamp { font: 700 13px/1 var(--sans); padding: 4px 9px 3px; }
+  @media (prefers-reduced-motion: no-preference) { .timecard__stamp.is-landed { animation: tc-stamp 260ms var(--ease-out); } }
+  @keyframes tc-stamp { from { opacity: 0; transform: rotate(-13deg) scale(1.28); } 70% { opacity: 1; transform: rotate(-5deg) scale(.96); } to { opacity: 1; transform: rotate(-7deg) scale(1); } }
   @media (max-width: 519px) {
     .timecard th, .timecard td { display: block; width: auto; text-align: left; padding: 0 16px; }
     .timecard tr { display: block; padding: 10px 0; }

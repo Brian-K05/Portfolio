@@ -37,7 +37,7 @@ const ogImage = new URL(u(image), Astro.site).href;
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="author" content={person.name} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>(function(){var r=document.documentElement;r.classList.add('js');/* Carbon Copy overlay mode, set before first paint (no layout shift) */if(window.CSS&&CSS.supports('animation-timeline: view()')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('cc-sd');})();</script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>

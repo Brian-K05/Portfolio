@@ -19,7 +19,7 @@ const links = [
       </ul>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--line btn--sm" href={u('/' + person.cv)} download><span class="nav__long">Download </span>CV<span class="sr-only"> (PDF)</span></a>
+      <a class="btn btn--line btn--sm nav__cv" href={u('/' + person.cv)} download><span class="nav__long">Download </span>CV<span class="sr-only"> (PDF)</span></a>
       <button class="btn btn--line btn--sm nav__menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
@@ -35,6 +35,9 @@ const links = [
   @media (hover: hover) and (pointer: fine) { .nav__links a:hover { color: var(--ink); } }
   .nav__actions { display: flex; gap: 8px; }
   .nav__menu { display: none; }
+  /* One word space between "Download" and "CV": no flex gap; the literal space stays in the DOM for the accessible name. */
+  .nav__cv { gap: 0; }
+  .nav__cv .nav__long { margin-inline-end: .28em; }
 
   @media (max-width: 799px) {
     .nav__bar { height: 64px; }
@@ -43,8 +46,9 @@ const links = [
     :global(html:not(.js)) .nav__menu { display: none; }
     :global(html:not(.js)) .nav__links { order: 3; width: 100%; }
     :global(html:not(.js)) .nav__links ul { flex-wrap: wrap; gap: 4px 20px; }
-    :global(html.js) .nav__links { position: fixed; inset: 64px 0 0; z-index: 49; overflow-y: auto; background: var(--desk); padding: 24px var(--margin); visibility: hidden; opacity: 0; transition: opacity 180ms var(--ease-out), visibility 0s linear 180ms; }
-    :global(html.js) .nav__links.is-open { visibility: visible; opacity: 1; transition: opacity 220ms var(--ease-out); }
+    :global(html.js) .nav__links { position: fixed; inset: 64px 0 0; z-index: 49; overflow-y: auto; background: var(--desk); padding: 24px var(--margin); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), visibility 0s linear 150ms; }
+    :global(html.js) .nav__links.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
+    @media (prefers-reduced-motion: reduce) { :global(html.js) .nav__links { transform: none; } }
     :global(html.js) .nav__links ul { flex-direction: column; gap: 0; }
     :global(html.js) .nav__links a { display: block; font: 700 var(--t-h2)/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); padding: 14px 0; border-bottom: 1.5px dashed var(--rule); }
   }

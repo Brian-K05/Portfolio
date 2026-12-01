@@ -8,7 +8,6 @@ export const person = {
   role: 'Software Developer',
   location: 'Taguig City, Philippines',
   email: 'briankylesalor02@gmail.com',
-  phone: '+63 970 540 6985',
   linkedin: 'https://www.linkedin.com/in/briankylesalor',
   github: 'https://github.com/Brian-K05',
   repo: 'https://github.com/Brian-K05/Portfolio',

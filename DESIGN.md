@@ -46,6 +46,7 @@ One light theme. No gradients except the paper shadow.
 - **Order pad**: contact form styled as a duplicate pad; the copy line shows in carbon blue.
 - **Menu board**: Work with me offers (no prices, ever).
 - **Buttons**: pill; primary carbon, secondary ink outline. `:active` scale .97.
+- **Carbon Copy** (homepage, PORTFOLIO-006): a duplicate pad. Top sheet = what a customer or staff member sees (sample data, labelled "Illustration with sample data, not a screenshot"); carbon copy = what the system did, in carbon-blue mono, facts from `src/data/pads.ts` (restates `cases.ts`). Three tabs: Messenger agent (AC Shop), Follow-ups (Machica), Request desk (DeskFlow). Proof and case link sit in the carbon sheet's footer. Component: `src/components/CarbonCopy.astro`.
 
 ## 6. Motion
 Tokens: `--ease-out: cubic-bezier(.23,1,.32,1)` (enters, presses) · `--ease-in-out: cubic-bezier(.77,0,.175,1)` (on-screen moves) · `--ease-drawer: cubic-bezier(.32,.72,0,1)` (pull/tear) · durations 160 (press) · 220 (line print, chips) · 320 (page/shared element) · 600 (slip feed, once).
@@ -74,6 +75,19 @@ Interruption: a new chip cancels in-flight animations (WAAPI `cancel()`); the ol
 **Pull a ticket → case page** — cross-document View Transition. The ticket title and card carry `view-transition-name: case-<slug>` on both pages; shared element morphs 320ms ease-in-out; the rest crossfades 200ms. Hover (pointer: fine only): ticket rotation settles to 0 and lifts 3px, 220ms ease-out.
 
 **Tear off the CV** — the download starts on click immediately (never delayed). The stub separates along the perforation: translateY(12px) rotate(3deg) opacity→0, 260ms ease-out; a replacement stub reading "CV downloading" fades in at the same position from 120ms (no empty frame). Optional drag-to-tear on pointer devices (velocity > 0.11 tears); click and Enter always work.
+
+**Carbon Copy lift** (PORTFOLIO-006 Gate D). Overlay only in `html.cc-sd`, set in `<head>` before first paint (CSS scroll-driven animation supported, motion allowed); otherwise both sheets stack and stay readable (Firefox today, reduced motion, no JS).
+| Element | Role | Trigger | Motion | Relationship |
+|---|---|---|---|---|
+| Top sheet | Lead | Scroll, view timeline `cover 34%` to `62%` of the pad | `rotateX` 0 to 95deg from the top edge, toward the viewer, then leaning past vertical; linear timing (measured: a strong ease-in-out puts 62.5deg into one wheel notch) | — |
+| Sheet shade | Support | Same | Opacity 0 to .16 | Together with the sheet |
+| Carbon lines | Static | — | Revealed by the moving sheet (carry) | — |
+| Stamp | Decoration | Scroll `cover 56%` to `64%` | Settles with slight overshoot | Lands with the sheet |
+Manual control: the button (label always names its action: "Lift the top sheet" / "Lower the top sheet", no `aria-pressed`) or a drag (1:1, rubber-band, commit on > 0.11 px/ms or 40%) switches the pad to manual; lift 400ms, lower 350ms, drawer curve. Tabs: instant swap (keyboard-driven, so no animation; /review-animations). Build note: keep `animation-timeline` in its own rule (`@supports`); minifiers merge it into the `animation` shorthand, which browsers reject.
+
+**One-time arrivals** (homepage, desktop): rail tickets hang onto the rail (320ms, spring via `linear()`; tickets use a static `box-shadow`, never a `filter`, because they move), the time card's "Open to work" stamp lands (260ms). Triggered just before they scroll into view; never a hidden start state; none under reduced motion.
+
+**Navigation**: mobile menu opens in 250ms and closes in 150ms (opacity plus an 8px drop from the bar; opacity only under reduced motion).
 
 **What doesn't move**: headline/lede/CTAs (recruiters reach the CV at first paint) · nav (high frequency) · ticket rail itself (only the picked ticket moves) · body text in case pages · footer.
 

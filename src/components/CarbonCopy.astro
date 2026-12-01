@@ -1,0 +1,269 @@
+---
+/**
+ * Carbon Copy (PORTFOLIO-006): a duplicate pad. The top sheet is what a customer or staff member sees (sample data);
+ * the carbon copy underneath is what the system did (facts from src/data/cases.ts via pads.ts).
+ * - Overlay and lift only in `html.cc-sd` (scroll-driven animation supported, motion allowed); set in Base.astro's <head>
+ *   before first paint so the layout never shifts. Everywhere else both sheets are stacked and readable.
+ * - Without JS all three panels render stacked and the tab row is hidden.
+ */
+import { u } from '../lib/url';
+import { pads } from '../data/pads';
+---
+<section class="cc wrap" aria-labelledby="cc-title" data-cc>
+  <div class="cc__intro">
+    <h2 id="cc-title" class="cc__title">Every reply has a carbon copy.</h2>
+    <p class="t-lede cc__lede">What a customer sees is the top sheet. Underneath is the part I build: the checks, records and messages behind each reply.</p>
+  </div>
+  <div class="cc__body">
+    <div class="cc__side">
+      <div class="cc__tabs" role="tablist" aria-label="Systems I build">
+        {pads.map((p, i) => (
+          <button class="cc__tab" role="tab" type="button" id={`cc-tab-${i}`} aria-controls={`cc-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}>
+            <span class="cc__tab-t">{p.tab}</span><span class="cc__tab-d">{p.blurb}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="cc__padcol">
+      {pads.map((p, i) => (
+        <div class="cc__panel" id={`cc-panel-${i}`} data-cc-panel>
+          <h3 class="cc__panel-h">{p.tab}</h3>
+          <div class="cc-pad" data-cc-pad>
+            <div class="cc-bind" aria-hidden="true"></div>
+            <div class="cc-layers">
+              <div class="cc-sheet cc-top" data-cc-top>
+                <div class="cc-face">
+                  {p.chat ? (
+                    <>
+                      <div class="cc-msg"><i aria-hidden="true">AC</i><div><b>AC Shop of Flowers</b><span>Messenger, sample conversation</span></div></div>
+                      <div class="cc-chat">
+                        {p.chat.map((m) => (
+                          <p class:list={['cc-bub', m.from]}>
+                            <span class="sr-only">{m.from === 'c' ? 'Customer: ' : 'Shop: '}</span>{m.t}
+                            {m.chips && <span class="cc-chips" aria-hidden="true">{m.chips.map((c, k) => <span class:list={[k === 0 && 'red']}>{c}</span>)}</span>}
+                            {m.qr && <i class="cc-qr" aria-hidden="true"></i>}
+                          </p>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p class="cc-label">{p.topLabel}, sample data</p>
+                      <dl class="cc-form">{p.form!.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+                      <p class="cc-act"><span class="cc-save">{p.save}</span> <span class="cc-saved">{p.saved}</span></p>
+                    </>
+                  )}
+                </div>
+              </div>
+              <div class="cc-sheet cc-carbon" data-cc-carbon>
+                <p class="cc-label">What the system does</p>
+                <ol class="cc-lines">{p.carbon.map(([a, b]) => <li><span>{a}</span><b>{b}</b></li>)}</ol>
+                <div class="cc-foot">
+                  <p>{p.proof} <a class="txt-link" href={u(p.link[1])}>{p.link[0]}</a></p>
+                  {p.stamp && <span class="stamp cc-stamp">{p.stamp}</span>}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+      <div class="cc__under">
+        <button class="btn btn--line btn--sm cc__lift" type="button" data-cc-lift hidden>Lift the top sheet</button>
+        <p class="cc__note">Illustration with sample data, not a screenshot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cc { --lean: clamp(28px, 4vw, 44px); padding-block: clamp(88px, 8vw, 140px) clamp(64px, 6vw, 104px); }
+  .cc__intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 48px; align-items: end; }
+  .cc__title { font-size: var(--t-display); font-weight: 700; line-height: .98; letter-spacing: -.035em; text-wrap: balance; max-width: 12ch; }
+  .cc__lede { color: #33363C; }
+  .cc__body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr) minmax(0, 7fr); margin-top: clamp(40px, 5vw, 72px); align-items: start; }
+  .cc__side { grid-column: 1; position: sticky; top: 96px; }
+  :global(html.cc-sd) .cc__side { margin-top: var(--lean); }
+  .cc__padcol { grid-column: 3; }
+  .cc__tabs { display: grid; gap: 4px; }
+  :global(html:not(.js)) .cc__side { display: none; }
+  /* Without JS each panel is a plain region with a visible heading; with JS the tab labels it instead. */
+  .cc__panel-h { font-size: var(--t-h3); font-weight: 700; letter-spacing: -.015em; margin-bottom: 14px; }
+  :global(html.js) .cc__panel-h { display: none; }
+  :global(html:not(.js)) .cc__panel + .cc__panel { margin-top: 32px; }
+  .cc__tab { display: grid; gap: 4px; text-align: start; background: none; border: 0; cursor: pointer; padding: 16px 0 16px 18px; border-left: 3px solid transparent; transition: border-color 150ms ease; }
+  .cc__tab-t { font-size: clamp(1.375rem, 1.2rem + .7vw, 1.75rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: #676A71; transition: color 150ms ease; }
+  .cc__tab-d { font-size: 15px; line-height: 1.45; color: var(--grey); max-width: 30ch; }
+  .cc__tab[aria-selected='true'] { border-left-color: var(--carbon); }
+  .cc__tab[aria-selected='true'] .cc__tab-t { color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .cc__tab[aria-selected='false']:hover .cc__tab-t { color: #4C4F55; } }
+  @media (forced-colors: active) { .cc__tab[aria-selected='true'] { border-left-color: Highlight; } }
+  .cc__lift[hidden] { display: none; }
+  .cc__under { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; max-width: 620px; }
+  .cc__note { font-size: 13.5px; color: var(--grey); }
+  .cc__panel[hidden] { display: none; }
+  /* With JS, only the first panel is laid out at first paint (html.js is set in <head>); the script then manages [hidden]. */
+  :global(html.js) .cc__panel:not(:first-of-type):not(.is-active) { display: none; }
+
+  /* The pad */
+  .cc-pad { position: relative; max-width: 620px; }
+  .cc-bind { position: relative; z-index: 3; height: 22px; border-radius: 6px 6px 2px 2px; background: var(--ink); }
+  .cc-layers { display: grid; gap: 14px; }
+  .cc-sheet { background: var(--slip); border-radius: 0 0 var(--r-paper) var(--r-paper); padding: 22px 26px 26px; box-shadow: 0 1px 0 rgb(0 0 0 / .05), 0 18px 30px -14px rgb(30 35 60 / .32); }
+  .cc-label { font-size: 13px; color: var(--grey); margin-bottom: 10px; }
+  .cc-carbon { display: flex; flex-direction: column; }
+  .cc-lines { list-style: none; counter-reset: c; font: 400 14px/1.95 var(--mono); color: var(--carbon); margin-bottom: 12px; }
+  .cc-lines li { counter-increment: c; display: flex; justify-content: space-between; gap: 16px; text-shadow: 0 0 .6px rgb(35 64 166 / .55); }
+  .cc-lines li span::before { content: counter(c) "  "; white-space: pre; }
+  .cc-lines b { font-weight: 400; text-align: right; }
+  .cc-foot { margin-top: auto; padding-top: 16px; border-top: 1.5px dashed #C3C5CB; display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+  .cc-foot p { font-size: 14.5px; line-height: 1.4; color: #33363C; max-width: 34ch; }
+  .cc-stamp { flex: none; font-size: 15px; }
+  /* Top sheet illustration (sample data) */
+  .cc-msg { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #DCDDD6; }
+  .cc-msg i { width: 26px; height: 26px; border-radius: 50%; background: var(--carbon); color: #fff; display: grid; place-items: center; font: 700 11px var(--sans); font-style: normal; }
+  .cc-msg b { font-size: 15px; display: block; line-height: 1.2; }
+  .cc-msg span { font-size: 12.5px; color: var(--grey); }
+  .cc-chat { display: grid; gap: 6px; }
+  .cc-bub { max-width: 84%; padding: 6px 11px; border-radius: 14px; font-size: 14.5px; line-height: 1.4; }
+  .cc-bub.c { justify-self: start; background: #E2E3DC; border-bottom-left-radius: 4px; }
+  .cc-bub.s { justify-self: end; background: var(--carbon); color: #fff; border-bottom-right-radius: 4px; }
+  .cc-chips { display: flex; gap: 6px; margin-top: 8px; }
+  .cc-chips span { background: #fff; color: var(--ink); border-radius: 8px; padding: 5px 8px; font-size: 12.5px; display: grid; gap: 4px; }
+  .cc-chips span::before { content: ""; width: 54px; height: 28px; border-radius: 5px; background: repeating-linear-gradient(45deg, #E9D7D7 0 6px, #F2E6E6 6px 12px); }
+  .cc-chips span.red::before { background: repeating-linear-gradient(45deg, #D9A9A9 0 6px, #E8C3C3 6px 12px); }
+  .cc-qr { display: block; width: 38px; height: 38px; margin-top: 4px; background-color: #fff; background-image: repeating-conic-gradient(var(--ink) 0 25%, #fff 0 50%); background-size: 10px 10px; border: 4px solid #fff; border-radius: 3px; }
+  .cc-form { display: grid; gap: 10px; }
+  .cc-form > div { display: grid; gap: 2px; border-bottom: 1.5px solid #B9BBC1; padding-bottom: 6px; }
+  .cc-form dt { font-size: 13px; color: var(--grey); }
+  .cc-form dd { font-size: 16px; }
+  .cc-act { margin-top: 12px; }
+  .cc-save { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--carbon); color: #fff; font-size: 14px; font-weight: 600; }
+  .cc-saved { font-size: 13.5px; color: var(--carbon); margin-left: 8px; }
+
+  /* Overlay and lift (only where scroll-driven animation is supported and motion is allowed) */
+  :global(html.cc-sd) .cc-pad { margin-top: var(--lean); view-timeline: --cc-pad block; }
+  :global(html.cc-sd) .cc-layers { gap: 0; perspective: 2800px; perspective-origin: 50% 0; }
+  :global(html.cc-sd) .cc-layers > .cc-sheet { grid-area: 1 / 1; }
+  :global(html.cc-sd) .cc-top { position: relative; z-index: 2; background: none; padding: 0; box-shadow: none; transform-style: preserve-3d; transform-origin: 50% 0; cursor: grab; touch-action: pan-y; }
+  :global(html.cc-sd) .cc-face { position: relative; height: 100%; padding: 22px 26px 26px; background: var(--slip); backface-visibility: hidden; box-shadow: 0 1px 0 rgb(0 0 0 / .06), 0 12px 20px -12px rgb(30 35 60 / .38); }
+  :global(html.cc-sd) .cc-face::before { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+  :global(html.cc-sd) .cc-top::after { content: ""; position: absolute; inset: 0; background: var(--carbon-wash); transform: rotateX(180deg); backface-visibility: hidden; }
+  :global(html.cc-sd) .cc-carbon { z-index: 1; }
+  :global(html.cc-sd) .cc-pad:not([data-mode='manual']) .cc-top { animation: cc-lift linear both; animation-range: cover 34% cover 62%; }
+  :global(html.cc-sd) .cc-pad:not([data-mode='manual']) .cc-face::before { animation: cc-shade linear both; animation-range: cover 34% cover 62%; }
+  :global(html.cc-sd) .cc-pad:not([data-mode='manual']) .cc-stamp { animation: cc-stamp linear both; animation-range: cover 56% cover 64%; }
+  /* The timeline lives in its own rule: minifiers merge animation + animation-timeline into one shorthand,
+     which browsers reject (the shorthand cannot carry a timeline), silently dropping the whole animation. */
+  @supports (animation-timeline: view()) {
+    :global(html.cc-sd) .cc-pad:not([data-mode='manual']) .cc-top,
+    :global(html.cc-sd) .cc-pad:not([data-mode='manual']) .cc-face::before,
+    :global(html.cc-sd) .cc-pad:not([data-mode='manual']) .cc-stamp { animation-timeline: --cc-pad; }
+  }
+  @keyframes cc-lift { to { transform: rotateX(95deg); } }
+  @keyframes cc-shade { 55% { opacity: .07; } to { opacity: .16; } }
+  @keyframes cc-stamp { from { opacity: 0; transform: rotate(-13deg) scale(1.28); } 70% { opacity: 1; transform: rotate(-5deg) scale(.96); } to { opacity: 1; transform: rotate(-7deg) scale(1); } }
+  /* Manual: lowering (a close) 350ms, lifting (an open) 400ms, drawer curve; transitions retarget from the live value. */
+  :global(html.cc-sd) .cc-pad[data-mode='manual'] .cc-top { transition: transform 350ms var(--ease-drawer); }
+  :global(html.cc-sd) .cc-pad[data-mode='manual'] .cc-face::before { transition: opacity 350ms var(--ease-drawer); }
+  :global(html.cc-sd) .cc-pad.is-lifted .cc-top { transform: rotateX(95deg); transition-duration: 400ms; }
+  :global(html.cc-sd) .cc-pad.is-lifted .cc-face::before { opacity: .16; transition-duration: 400ms; }
+  :global(html.cc-sd) .cc-pad.is-dragging .cc-top, :global(html.cc-sd) .cc-pad.is-dragging .cc-face::before { transition: none; }
+  :global(html.cc-sd) .cc-pad.is-dragging .cc-top { cursor: grabbing; }
+
+  @media (max-width: 899px) {
+    .cc__intro { grid-template-columns: 1fr; }
+    .cc__body { grid-template-columns: 1fr; gap: 20px; }
+    .cc__side, .cc__padcol { grid-column: 1; position: static; }
+    :global(html.cc-sd) .cc__side { margin-top: 0; }
+    .cc__tabs { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .cc__tab { border-left: 0; border-bottom: 3px solid transparent; padding: 8px 2px; flex: none; }
+    .cc__tab[aria-selected='true'] { border-bottom-color: var(--carbon); }
+    .cc__tab-t { font-size: 19px; }
+    .cc__tab-d { display: none; }
+  }
+  @media (max-width: 479px) {
+    .cc-lines li { flex-direction: column; gap: 0; line-height: 1.5; padding: 3px 0; }
+    .cc-lines b { text-align: left; padding-left: 3ch; }
+    .cc-sheet, :global(html.cc-sd) .cc-face { padding: 18px 18px 22px; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cc]');
+  if (root) {
+    const html = document.documentElement;
+    const overlay = html.classList.contains('cc-sd');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-cc-panel]')];
+    const btn = root.querySelector<HTMLButtonElement>('[data-cc-lift]')!;
+    let active = 0;
+    panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', `cc-tab-${i}`); p.hidden = i !== 0; p.classList.toggle('is-active', i === 0); });
+    const pad = () => panels[active].querySelector<HTMLElement>('[data-cc-pad]')!;
+    const sheet = () => pad().querySelector<HTMLElement>('[data-cc-top]')!;
+
+    /* Tabs: roving tabindex; arrows, Home and End move and select. */
+    const select = (i: number, focus: boolean) => {
+      active = i;
+      tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('is-active', k === i); });
+      if (focus) tabs[i].focus();
+      sync();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i, false));
+      t.addEventListener('keydown', (e) => {
+        let n = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') n = 0;
+        if (e.key === 'End') n = tabs.length - 1;
+        if (n > -1) { e.preventDefault(); select(n, true); }
+      });
+    });
+
+    /* Lift control: only where the overlay exists. The visible label always names the action it will take. */
+    const visualLifted = () => {
+      const p = pad();
+      if (p.dataset.mode === 'manual') return p.classList.contains('is-lifted');
+      const a = sheet().getAnimations()[0];
+      return ((a && a.effect ? a.effect.getComputedTiming().progress : 0) || 0) > 0.5;
+    };
+    const label = () => { btn.textContent = visualLifted() ? 'Lower the top sheet' : 'Lift the top sheet'; };
+    let ticking = false;
+    const sync = () => { ticking = false; if (overlay) label(); };
+    const setLifted = (on: boolean) => { const p = pad(); p.dataset.mode = 'manual'; p.classList.toggle('is-lifted', on); label(); };
+
+    if (overlay) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => setLifted(!visualLifted()));
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+      /* Drag: 1:1 with the grab offset, rubber-banding at both ends; a flick (> 0.11 px/ms) or 40% travel commits. */
+      panels.forEach((panel) => {
+        const p = panel.querySelector<HTMLElement>('[data-cc-pad]')!;
+        const s = p.querySelector<HTMLElement>('[data-cc-top]')!;
+        let st: { y: number; t: number; h: number; base: number; id: number; last: number } | null = null;
+        s.addEventListener('pointerdown', (e) => {
+          if (st || e.button > 0) return;
+          const base = visualLifted() ? 1 : 0;
+          st = { y: e.clientY, t: performance.now(), h: s.getBoundingClientRect().height, base, id: e.pointerId, last: base };
+          s.setPointerCapture(e.pointerId); p.dataset.mode = 'manual'; p.classList.toggle('is-lifted', base === 1); p.classList.add('is-dragging');
+        });
+        s.addEventListener('pointermove', (e) => {
+          if (!st || e.pointerId !== st.id) return;
+          let k = st.base + (st.y - e.clientY) / (st.h * 0.9);
+          if (k < 0) k *= 0.25; if (k > 1) k = 1 + (k - 1) * 0.25;
+          st.last = k; s.style.transform = `rotateX(${95 * k}deg)`;
+        });
+        const end = (e: PointerEvent) => {
+          if (!st || e.pointerId !== st.id) return;
+          const v = (st.y - e.clientY) / Math.max(performance.now() - st.t, 1);
+          const on = Math.abs(v) > 0.11 ? v > 0 : st.last > 0.4;
+          p.classList.remove('is-dragging'); s.style.transform = ''; st = null; setLifted(on);
+        };
+        s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
+      });
+      /* No sync on load: the pad starts below the fold, so the markup label is already right. Reading animations here
+         would force an early style calculation during load (measured: higher script evaluation). */
+    }
+  }
+</script>
