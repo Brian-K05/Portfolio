@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TimeCard from '../components/TimeCard.astro';
+import Doors from '../components/Doors.astro';
 import { u } from '../lib/url';
 import { person } from '../data/work';
 
@@ -22,98 +23,68 @@ const webinars = [
 ---
 <Base
   title="About Brian Kyle Salor, Software Developer in Taguig"
-  description="Brian Kyle Salor: software developer, BSIT Leyte Normal University (2026). Sole developer of a live flower-shop system, internship at Machica Firm, contract work at Apexed."
+  description="Software developer, BSIT Leyte Normal University (2026). Sole developer of a live flower-shop system; internship at Machica Firm; contract at Apexed."
   current="about"
   image="/og/about.png"
 >
-  <section class="wrap page-head">
-    <div class="grid head">
-      <div class="head__copy">
-        <h1 class="t-h1">Software developer, based in Taguig.</h1>
-        <p class="t-lede page-head__lede">I build the backend and integrations that let a business run on software: APIs, data models, Messenger and email or SMS automation, and AI agents that answer from the business's own information. Since October 2026 I have run a live point-of-sale and Messenger system for a flower shop in Tacloban, as its sole developer.</p>
-        <div class="head__ctas">
-          <a class="btn" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a>
-          <a class="btn btn--line" href={u('/work/')}>See the work</a>
-        </div>
-      </div>
-      <aside class="now" aria-labelledby="now-title">
-        <p class="now__title" id="now-title">Now</p>
-        <ul>
-          <li>Supporting the live AC Shop of Flowers system.</li>
-          <li>Open to full-time, hybrid, onsite and remote roles.</li>
-          <li>Taking small integration and automation projects.</li>
-        </ul>
-      </aside>
+  <section class="wrap ab-head">
+    <h1 class="t-display">Software developer, based in Taguig.</h1>
+    <p class="t-lede">I build the backend and integrations a small business runs on: data models, APIs, Messenger and email or SMS automation, and AI agents that answer from the business's own information. Since October 2026 I have run a live point-of-sale and Messenger system for a flower shop in Tacloban, as its sole developer.</p>
+    <p class="ab-acts"><a class="btn" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a><a class="btn btn--line" href={u('/work/')}>See the work</a></p>
+    <p class="t-small ab-now">Now: supporting the live AC Shop of Flowers system, open to full-time, hybrid, onsite and remote roles, and taking small integration and automation projects.</p>
+  </section>
+
+  <section class="on-slip card-sec" aria-labelledby="path-title">
+    <div class="wrap">
+      <h2 id="path-title" class="t-h2">The path so far.</h2>
+      <p class="t-lede card-sec__p">Most of it happened in 2026, alongside my final semester.</p>
+      <TimeCard detail />
     </div>
   </section>
 
-  <section class="section on-slip" aria-labelledby="path-title">
-    <div class="wrap grid two">
-      <div class="two__a">
-        <h2 id="path-title" class="t-h2">The path so far.</h2>
-        <p class="t-lede two__p">Most of my experience happened in 2026, alongside my final semester.</p>
-      </div>
-      <div class="two__b"><TimeCard detail /></div>
-    </div>
+  <section class="wrap rules" aria-labelledby="rules-title">
+    <div><h2 id="rules-title" class="t-h2">House rules.</h2><p class="t-lede rules__p">How I work, each with the project it comes from.</p></div>
+    <dl>{rules.map((r) => <div><dt>{r.t}</dt><dd>{r.p}</dd></div>)}</dl>
   </section>
 
-  <section class="section wrap" aria-labelledby="rules-title">
-    <div class="grid">
-      <h2 id="rules-title" class="t-h2 rules__title">House rules.</h2>
-      <p class="t-lede rules__intro">How I work, each with the project it comes from.</p>
-    </div>
-    <ul class="grid rules">
-      {rules.map((r) => <li><h3 class="t-h3">{r.t}</h3><p>{r.p}</p></li>)}
-    </ul>
-  </section>
-
-  <section class="section on-slip" aria-labelledby="edu-title">
+  <section class="on-slip creds-sec" aria-labelledby="edu-title">
     <div class="wrap">
       <h2 id="edu-title" class="t-h2">Education and certificates.</h2>
       <ul class="creds">
-        <li><span class="creds__t">BSIT, Leyte Normal University</span><span class="creds__d">Competence in Practicum Award</span><span class="creds__w">2022 to June 2026</span></li>
-        <li><span class="creds__t">TESDA Computer Systems Servicing NC II</span><span class="creds__d">National certificate</span><span class="creds__w">Certificate</span></li>
-        <li><span class="creds__t">Machica Firm internship</span><span class="creds__d">Completion certificate, 486 hours</span><span class="creds__w">2026</span></li>
+        <li><span class="creds__t">BSIT, Leyte Normal University</span><span class="creds__d">2022 to June 2026. Competence in Practicum Award.</span></li>
+        <li><span class="creds__t">TESDA Computer Systems Servicing NC II</span><span class="creds__d">National certificate</span></li>
+        <li><span class="creds__t">Machica Firm internship</span><span class="creds__d">Completion certificate, 486 hours</span></li>
       </ul>
-      <details class="more-w">
-        <summary>Webinars and orientations ({webinars.length})</summary>
-        <ul>{webinars.map((w) => <li>{w}</li>)}</ul>
-      </details>
+      <details class="more-w"><summary>Webinars and orientations ({webinars.length})</summary><ul>{webinars.map((w) => <li>{w}</li>)}</ul></details>
     </div>
   </section>
+
+  <Doors heading="Want to talk?" doors={[
+    { k: "You're hiring", t: 'The CV has the dates and the stack on one page', a: 'Download CV (PDF)', href: u('/' + person.cv), download: true },
+    { k: 'Anything else', t: 'Use the form or write to me directly', a: 'Write to me', href: u('/contact/') }
+  ]} />
 </Base>
 
 <style>
-  .head { align-items: start; row-gap: 40px; }
-  .head__copy { grid-column: 1 / span 7; }
-  .head__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .now { grid-column: 9 / -1; position: relative; background: #fff; border-radius: var(--r-paper); padding: 24px 24px 18px; filter: var(--paper-shadow); transform: rotate(1.2deg); margin-top: 12px; }
-  .now::before { content: ""; position: absolute; top: -10px; left: 50%; width: 64px; height: 20px; margin-left: -32px; background: rgb(201 210 238 / .85); transform: rotate(-2deg); }
-  .now__title { font-weight: 700; font-size: 18px; }
-  .now ul { list-style: none; margin-top: 6px; }
-  .now li { padding: 9px 0; border-top: 1px dashed var(--rule); font-size: 16px; line-height: 1.45; }
-  @media (max-width: 1023px) { .head__copy, .now { grid-column: 1 / -1; } .now { transform: none; max-width: 480px; } }
-
-  .two { align-items: start; row-gap: 32px; }
-  .two__a { grid-column: 1 / span 4; }
-  .two__p { margin-top: 14px; color: #33363C; }
-  .two__b { grid-column: 6 / -1; }
-  @media (max-width: 1023px) { .two__a, .two__b { grid-column: 1 / -1; } }
-
-  .rules__title { grid-column: 1 / span 6; }
-  .rules__intro { grid-column: 8 / -1; align-self: end; color: #33363C; }
-  .rules { list-style: none; margin-top: 48px; row-gap: 36px; }
-  .rules li { grid-column: span 4; }
-  .rules li p { margin-top: 10px; color: #33363C; max-width: 38ch; }
-  @media (max-width: 1023px) { .rules__title, .rules__intro { grid-column: 1 / -1; } .rules__intro { margin-top: 12px; } .rules li { grid-column: 1 / -1; } }
-
-  .creds { list-style: none; margin-top: 32px; border-top: 1.5px solid var(--ink); }
-  .creds li { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 8px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px dashed var(--rule); }
-  .creds__t { font-weight: 700; font-size: 17px; }
-  .creds__d, .creds__w { font-size: var(--t-small); color: var(--grey); }
-  @media (max-width: 719px) { .creds li { grid-template-columns: 1fr; gap: 2px; } }
+  .ab-head { padding-block: clamp(56px, 8vw, 128px) clamp(48px, 6vw, 88px); text-align: center; }
+  .ab-head h1 { max-width: 16ch; margin-inline: auto; }
+  .ab-head .t-lede { max-width: 40em; margin: 24px auto 0; color: #33363C; }
+  .ab-acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .ab-now { max-width: 44em; margin: 18px auto 0; }
+  .card-sec { padding-block: clamp(56px, 6vw, 96px); }
+  .card-sec__p { margin: 12px 0 28px; color: #33363C; }
+  .rules { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; padding-block: clamp(56px, 6vw, 96px); }
+  .rules__p { margin-top: 14px; color: #33363C; }
+  .rules dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+  .rules dt { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+  .rules dd { margin-top: 6px; font-size: 16px; color: #33363C; max-width: 42ch; }
+  .creds-sec { padding-block: clamp(48px, 5vw, 80px); }
+  .creds { list-style: none; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .creds__t { display: block; font-weight: 700; font-size: 17px; }
+  .creds__d { font-size: var(--t-small); color: var(--grey); }
   .more-w { margin-top: 24px; }
   .more-w summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--carbon); width: fit-content; }
   .more-w ul { list-style: none; margin-top: 6px; }
   .more-w li { font-size: var(--t-small); color: var(--grey); padding: 6px 0; }
+  @media (max-width: 899px) { .rules, .rules dl, .creds { grid-template-columns: 1fr; } }
 </style>

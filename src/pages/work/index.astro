@@ -1,73 +1,92 @@
 ---
 import Base from '../../layouts/Base.astro';
-import TicketCard from '../../components/TicketCard.astro';
+import Exhibit from '../../components/Exhibit.astro';
+import Doors from '../../components/Doors.astro';
 import { u } from '../../lib/url';
-import { work } from '../../data/work';
-const featured = work.filter((w) => w.featured);
-const more = work.filter((w) => !w.featured);
-const tilt = ['-1deg', '.7deg', '-.4deg'];
+import { work, person } from '../../data/work';
+const place: Record<string, string> = { 'ac-shop': 'p-ac', machica: 'p-side', apexed: 'p-side', 'towards-safety': 'p-third', sign2text: 'p-third', csjs: 'p-third', 'public-builds': 'p-wide' };
+const size = (slug: string) => (slug === 'ac-shop' ? 'lg' : 'md');
 ---
 <Base
   title="Work: Brian Kyle Salor, Software Developer"
-  description="Client, internship, contract and independent projects by Brian Kyle Salor: a live flower-shop point of sale with a Messenger agent, workflow automation, and web and mobile apps."
+  description="Projects by Brian Kyle Salor: a live flower-shop point of sale with a Messenger agent, internship workflow automation, contract work, and web and mobile apps."
   current="work"
   image="/og/work.png"
 >
-  <section class="wrap page-head">
-    <h1 class="t-h1">Every project is a ticket.</h1>
-    <p class="t-lede page-head__lede">Live client work first, then the internship and contract that shaped it, then independent work. Private work is shown as flows, never screenshots; public builds link to their source. <a class="txt-link" href="#list">Skip to the list</a></p>
+  <section class="wrap wk-head">
+    <h1 class="t-h1">The work.</h1>
+    <p class="t-lede">Live client work first, then the internship and the contract that shaped it, then independent builds. Private systems are shown as illustrations; public builds show real screenshots. <a class="txt-link" href="#list">Skip to the list</a></p>
   </section>
 
-  <section class="wrap rail-sec" aria-label="Main projects">
-    <div class="rail">
-      <ul class="rail__tickets">
-        {featured.map((w, i) => <li><TicketCard w={w} size={i === 0 ? 'lg' : 'md'} tilt={tilt[i]} heading="h2" /></li>)}
-      </ul>
-    </div>
-    <div class="more">
-      <h2 class="t-small">Also on the rail</h2>
-      <ul class="more__list">
-        {more.map((w) => <li><TicketCard w={w} size="sm" hook={false} /></li>)}
-      </ul>
+  <section class="wrap wall" aria-label="Projects">
+    {work.map((w) => (
+      <a class:list={['piece', place[w.slug]]} href={u(`/work/${w.slug}/`)}>
+        <Exhibit slug={w.slug} size={size(w.slug)} />
+        <span class="lbl">
+          <span class="lbl__k">{w.kindLabel}, {w.period.replace('present', 'now')}{w.slug === 'ac-shop' ? '. Sole developer.' : ''}</span>
+          <h2 class="lbl__t" style={`view-transition-name: case-${w.slug}`}>{w.title}</h2>
+          <span class="lbl__s">{w.summary}</span>
+        </span>
+      </a>
+    ))}
+  </section>
+
+  <section class="on-slip list-sec" id="list" aria-labelledby="list-title">
+    <div class="wrap">
+      <h2 id="list-title" class="t-h2">Every project, as a list.</h2>
+      <div class="tbl">
+        <table class="worklist">
+          <thead><tr><th scope="col">Project</th><th scope="col">Kind</th><th scope="col">When</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            {work.map((w) => (
+              <tr>
+                <th scope="row"><a href={u(`/work/${w.slug}/`)}>{w.title}</a></th>
+                <td>{w.kindLabel}</td>
+                <td class="worklist__when">{w.period.replace('present', 'now')}</td>
+                <td>{w.status.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section class="wrap section list-sec" id="list" aria-labelledby="list-title">
-    <h2 id="list-title" class="t-h2">The same work, as a list.</h2>
-    <div class="tbl">
-      <table class="worklist">
-        <thead><tr><th scope="col">Project</th><th scope="col">Kind</th><th scope="col">When</th><th scope="col">Status</th></tr></thead>
-        <tbody>
-          {work.map((w) => (
-            <tr>
-              <th scope="row"><a href={u(`/work/${w.slug}/`)}>{w.title}</a><span class="worklist__sum">{w.summary}</span></th>
-              <td>{w.kindLabel}</td>
-              <td class="worklist__when">{w.period.replace('present', 'now')}</td>
-              <td>{w.status.join(', ')}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <Doors heading="Next step" doors={[
+    { k: 'Hiring for a backend or integration role', t: 'Take the CV with you', a: 'Download CV (PDF)', href: u('/' + person.cv), download: true },
+    { k: 'Running a business on chats and spreadsheets', t: 'See what I can build for you', a: 'How I work with small businesses', href: u('/work-with-me/') }
+  ]} />
 </Base>
 
 <style>
-  .rail-sec { padding-top: 24px; }
-  .list-sec { padding-top: clamp(72px, 7vw, 112px); }
-  .tbl { margin-top: 28px; overflow-x: auto; }
-  .worklist { width: 100%; border-collapse: collapse; font-size: 16px; }
-  .worklist thead th { text-align: left; font-size: var(--t-small); font-weight: 500; color: var(--grey); padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--ink); }
-  .worklist tbody th, .worklist td { text-align: left; vertical-align: top; padding: 16px 16px 16px 0; border-bottom: 1px dashed var(--rule); font-weight: 400; }
-  .worklist tbody th a { font-weight: 700; font-size: 17px; color: var(--ink); text-underline-offset: 3px; display: inline-block; padding-block: 2px; }
-  .worklist__sum { display: block; margin-top: 4px; font-size: var(--t-small); color: var(--grey); max-width: 52ch; }
+  .wk-head { padding-block: clamp(32px, 5vw, 72px) clamp(28px, 3vw, 44px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 48px; }
+  .wk-head p { max-width: 38em; color: #33363C; }
+  .wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px var(--gutter); padding-bottom: clamp(72px, 7vw, 112px); }
+  .piece { display: grid; gap: 14px; align-content: start; text-decoration: none; color: var(--ink); }
+  .piece :global(.art) { transition: transform var(--d-ui) var(--ease-out); }
+  .piece:active :global(.art) { transform: scale(.99); }
+  @media (hover: hover) and (pointer: fine) { .piece:hover :global(.art) { transform: translateY(-3px); } .piece:hover .lbl__t { text-decoration: underline; text-underline-offset: 4px; } }
+  .lbl { display: grid; gap: 2px; }
+  .lbl__k { font-size: 14px; color: var(--grey); }
+  .lbl__t { font-size: clamp(1.375rem, 1.2rem + .7vw, 1.875rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+  .lbl__s { font-size: 15.5px; color: #33363C; max-width: 46ch; }
+  .p-ac { grid-column: 1 / span 7; grid-row: span 2; }
+  .p-side { grid-column: 8 / -1; }
+  .p-third { grid-column: span 4; }
+  .p-wide { grid-column: 1 / -1; }
+  @media (max-width: 1023px) { .p-ac, .p-side, .p-third, .p-wide { grid-column: 1 / -1; grid-row: auto; } .wall { gap: 44px var(--gutter); } }
+  .list-sec { padding-block: clamp(56px, 6vw, 96px); }
+  .tbl { margin-top: 24px; overflow-x: auto; }
+  .worklist { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .worklist thead th { text-align: start; font-size: var(--t-small); font-weight: 500; color: var(--grey); padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--ink); }
+  .worklist tbody th, .worklist td { text-align: start; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px dashed var(--rule); font-weight: 400; }
+  .worklist tbody th a { font-weight: 700; color: var(--ink); text-underline-offset: 3px; display: inline-block; padding-block: 2px; }
   .worklist__when { white-space: nowrap; }
   @media (max-width: 719px) {
     .worklist thead { display: none; }
-    .worklist tr { display: block; padding: 14px 0; border-bottom: 1px dashed var(--rule); }
+    .worklist tr { display: block; padding: 12px 0; border-bottom: 1px dashed var(--rule); }
     .worklist tbody th, .worklist td { display: block; padding: 0; border: 0; }
     .worklist td { font-size: var(--t-small); color: var(--grey); display: inline; }
     .worklist td + td::before { content: ", "; }
-    .worklist__sum { margin-bottom: 6px; }
   }
 </style>

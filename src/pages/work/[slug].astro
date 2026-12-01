@@ -1,8 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Slip from '../../components/Slip.astro';
+import Exhibit from '../../components/Exhibit.astro';
+import LinkedSteps from '../../components/LinkedSteps.astro';
+import Doors from '../../components/Doors.astro';
 import { u } from '../../lib/url';
-import { work } from '../../data/work';
+import { work, person } from '../../data/work';
 import { cases } from '../../data/cases';
 import { flows } from '../../data/flows';
 
@@ -25,30 +28,43 @@ const sections = [
   { key: 'reliability', title: 'Reliability', body: c.reliability, list: true },
   { key: 'outcome', title: 'Status and outcome', body: c.outcome, list: true }
 ].filter((s) => s.body.length);
+const cv = { k: "You're hiring", t: 'Take the CV with you', a: 'Download CV (PDF)', href: u('/' + person.cv), download: true };
+const doors = w.kind === 'client'
+  ? { heading: c.slug === 'ac-shop' ? 'Want a desk like this, or a developer who builds them?' : 'Need something like this?', doors: [{ k: 'You run a business', t: 'Tell me how the work reaches you today', a: 'Start a project', href: u('/contact/?intent=project') }, cv] }
+  : { heading: 'Next step', doors: [cv, { k: 'Want to see live client work', t: 'AC Shop of Flowers, used every day', a: 'Read the case', href: u('/work/ac-shop/') }] };
+// Summary plus role; the status line repeats the summary on most cases. Kept under 160 characters for search snippets.
+const withRole = `${w.summary} ${c.role.split(",")[0]}, ${w.period.replace('present', 'now')}.`;
+const description = withRole.length <= 160 ? withRole : w.summary;
+const jsonLd = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: w.title, description: w.summary, abstract: c.problem,
+  author: { '@type': 'Person', name: person.name, url: 'https://brian-k05.github.io/Portfolio/' }, keywords: c.stack.join(', '),
+  url: new URL(Astro.url.pathname, Astro.site).href, creativeWorkStatus: c.statusLine };
 ---
 <Base
   title={`${w.title}: case study by Brian Kyle Salor`}
-  description={`${w.summary} ${c.statusLine}`}
+  description={description}
   current="work"
   image={`/og/${slug}.png`}
+  jsonLd={jsonLd}
 >
   <header class="wrap case-head">
     <p class="page-head__crumb"><a href={u('/work/')}>Work</a> / {w.title}</p>
-    <div class="grid case-head__grid">
-      <div class="case-ticket">
-        <p class="case-ticket__meta">{w.kindLabel}, {w.period.replace('present', 'now')}</p>
-        <h1 class="case-ticket__title" style={`view-transition-name: case-${w.slug}`}>{w.title}</h1>
-        <p class="case-ticket__sum">{w.summary}</p>
-        {stamp ? <span class="stamp case-ticket__stamp">{stamp}</span> : <p class="case-ticket__note">{w.status.join(', ')}</p>}
-        <p class="case-ticket__stack"><span class="sr-only">Stack: </span>{c.stack.join(', ')}</p>
-      </div>
-      <dl class="facts">
-        <div><dt>Role</dt><dd>{c.role}</dd></div>
-        <div><dt>Team</dt><dd>{c.team}</dd></div>
-        <div><dt>Status</dt><dd>{c.statusLine}</dd></div>
-      </dl>
-    </div>
+    <h1 class="cs-title" style={`view-transition-name: case-${w.slug}`}>{w.title}</h1>
+    <div class="cs-meta"><p class="t-lede">{w.summary}</p>{stamp ? <span class="stamp">{stamp}</span> : <p class="t-small">{w.status.join(', ')}</p>}</div>
+    <dl class="facts">
+      <div><dt>Role and period</dt><dd>{c.role}. {w.period.replace('present', 'now')}.</dd></div>
+      <div><dt>Team and status</dt><dd>{c.team}. {c.statusLine}</dd></div>
+      <div><dt>Built with</dt><dd class="mono">{c.stack.join(', ')}</dd></div>
+    </dl>
   </header>
+
+  {c.slug === 'ac-shop' ? <LinkedSteps /> : (
+    <section class="on-slip cs-exhibit" aria-label={`${w.title}: how it works`}>
+      <div class="wrap grid cs-exhibit__grid">
+        <div class="cs-exhibit__art"><Exhibit slug={c.slug} size="lg" /></div>
+        {flow && <div class="cs-exhibit__flow"><Slip title={flow.title} sub={w.title} lines={flow.lines} foot={flow.foot} tilt="-.6deg" label={`${flow.title}: how the parts connect`} /></div>}
+      </div>
+    </section>
+  )}
 
   <div class="wrap grid body">
     <article class="read">
@@ -56,9 +72,6 @@ const sections = [
         <section class="read__sec" aria-labelledby={`s-${s.key}`}>
           <h2 id={`s-${s.key}`} class="t-h3">{s.title}</h2>
           {s.list ? <ul>{s.body.map((t) => <li>{t}</li>)}</ul> : <p>{s.body[0]}</p>}
-          {s.key === 'pieces' && flow && (
-            <div class="read__fig"><Slip title={flow.title} sub={w.title} lines={flow.lines} foot={flow.foot} tilt="-.6deg" label={`${flow.title}: how the parts connect`} /></div>
-          )}
         </section>
       ))}
     </article>
@@ -68,9 +81,11 @@ const sections = [
     </aside>
   </div>
 
+  <Doors heading={doors.heading} doors={doors.doors} />
+
   <nav class="wrap nextcase" aria-label="Next project">
     <a href={u(`/work/${next.slug}/`)} class="nextcase__link">
-      <span class="nextcase__k">Next ticket</span>
+      <span class="nextcase__k">Next project</span>
       <span class="nextcase__title">{next.title}</span>
       <span class="nextcase__meta">{next.kindLabel}, {next.period.replace('present', 'now')}</span>
     </a>
@@ -79,22 +94,21 @@ const sections = [
 </Base>
 
 <style>
-  .case-head { padding-block: clamp(24px, 3.5vw, 48px) clamp(48px, 6vw, 88px); }
-  .case-head__grid { align-items: end; row-gap: 40px; }
-  .case-ticket { grid-column: 1 / span 6; position: relative; background: var(--slip); border-radius: var(--r-paper); padding: clamp(24px, 3vw, 40px) clamp(22px, 3vw, 40px) 0; filter: var(--paper-shadow); transform: rotate(-.6deg); }
-  .case-ticket__meta { font-size: var(--t-small); color: var(--grey); }
-  .case-ticket__title { margin-top: 10px; font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
-  .case-ticket__sum { margin-top: 16px; font-size: var(--t-lede); line-height: 1.45; color: #33363C; max-width: 34em; }
-  .case-ticket__stamp { margin-top: 18px; font-size: 17px; }
-  .case-ticket__note { margin-top: 14px; font-size: var(--t-small); color: var(--grey); }
-  .case-ticket__stack { margin: 22px calc(clamp(22px, 3vw, 40px) * -1) 0; padding: 14px clamp(22px, 3vw, 40px) 18px; border-top: 2px dashed #B6B8BF; font: 400 13px/1.7 var(--mono); color: #3A3D44; }
-  .facts { grid-column: 8 / -1; }
-  .facts div { padding: 14px 0; border-top: 1.5px dashed var(--rule); }
+  .case-head { padding-block: clamp(28px, 4vw, 56px) clamp(48px, 5vw, 80px); }
+  .cs-title { font-size: clamp(3rem, 1.9rem + 4.9vw, 6.25rem); font-weight: 700; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
+  .cs-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+  .cs-meta .t-lede { max-width: 44em; color: #33363C; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; padding-top: 20px; border-top: 1.5px solid var(--ink); }
   .facts dt { font-size: var(--t-small); color: var(--grey); }
-  .facts dd { margin-top: 2px; font-size: 16.5px; line-height: 1.5; }
-  @media (max-width: 1023px) { .case-ticket, .facts { grid-column: 1 / -1; } .case-ticket { transform: none; } }
-
-  .body { padding-bottom: clamp(64px, 7vw, 112px); row-gap: 48px; align-items: start; }
+  .facts dd { margin-top: 4px; font-size: 16px; line-height: 1.5; }
+  .facts dd.mono { font: 400 13.5px/1.75 var(--mono); color: #33363C; }
+  @media (max-width: 1023px) { .facts { grid-template-columns: 1fr; gap: 14px; } }
+  .cs-exhibit { padding-block: clamp(56px, 6vw, 96px); }
+  .cs-exhibit__grid { align-items: center; row-gap: 32px; }
+  .cs-exhibit__art { grid-column: 1 / span 7; }
+  .cs-exhibit__flow { grid-column: 9 / -1; }
+  @media (max-width: 1023px) { .cs-exhibit__art, .cs-exhibit__flow { grid-column: 1 / -1; } .cs-exhibit__flow { max-width: 520px; } }
+  .body { padding-block: clamp(56px, 6vw, 96px) clamp(64px, 7vw, 112px); row-gap: 48px; align-items: start; }
   .read { grid-column: 1 / span 7; font-size: 18px; line-height: 1.6; }
   .read__sec + .read__sec { margin-top: 48px; }
   .read h2 { margin-bottom: 12px; }
@@ -103,8 +117,7 @@ const sections = [
   .read li { position: relative; padding-left: 22px; }
   .read li + li { margin-top: 12px; }
   .read li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--carbon); }
-  .read__fig { margin-top: 32px; max-width: 520px; }
-  .nc { grid-column: 9 / -1; position: sticky; top: 104px; background: #FFF; border-radius: var(--r-paper); padding: 22px 22px 18px; filter: var(--paper-shadow); transform: rotate(1deg); }
+  .nc { grid-column: 9 / -1; position: sticky; top: 104px; background: #FFF; border-radius: var(--r-paper); padding: 22px 22px 18px; box-shadow: var(--paper-box-shadow); transform: rotate(1deg); }
   .nc::before { content: ""; position: absolute; top: -10px; left: 50%; width: 64px; height: 20px; margin-left: -32px; background: rgb(201 210 238 / .85); transform: rotate(-2deg); }
   .nc__title { font-weight: 700; font-size: 17px; }
   .nc ul { list-style: none; margin-top: 8px; }

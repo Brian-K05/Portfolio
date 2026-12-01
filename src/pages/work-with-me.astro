@@ -1,81 +1,73 @@
 ---
 import Base from '../layouts/Base.astro';
-import Slip from '../components/Slip.astro';
 import { u } from '../lib/url';
+import { person } from '../data/work';
 
 const offers = [
   { t: 'Customer chats that answer themselves', p: 'Messenger replies that use your own product information, with orders landing in your system for staff to check.', proof: [['AC Shop of Flowers', '/work/ac-shop/'], ['Apexed', '/work/apexed/']] },
-  { t: 'Follow-ups that send themselves', p: 'Email, SMS and spreadsheet updates triggered by changes in your records, instead of someone remembering to send them.', proof: [['Machica Firm', '/work/machica/']] },
+  { t: 'Follow-ups that send themselves', p: 'Email, SMS and spreadsheet updates that go out when a record changes, so nobody has to remember to send them.', proof: [['Machica Firm', '/work/machica/']] },
   { t: 'One desk for the work you track by hand', p: 'Bookings, requests or records in one web app, with roles and a clear status for every item.', proof: [['DeskFlow and SlotBook', '/work/public-builds/']] }
 ];
 const steps: [string, string][] = [
-  ['Call', 'the workflow, what slows it'],
-  ['Written scope', 'what will and will not be built'],
-  ['Weekly build steps', 'you see and try each one'],
-  ['Handover', 'working system and notes']
+  ['Call', 'We go through the workflow and what slows it down.'],
+  ['Written scope', 'A short document: what will be built, and what will not.'],
+  ['Weekly build steps', 'Each week you see and try what changed.'],
+  ['Handover', 'The working system, plus notes on how to run it.']
 ];
 ---
 <Base
-  title="Work with me: Messenger agents, follow-ups and small business systems by Brian Kyle Salor"
-  description="Messenger chat automation, email and SMS follow-ups, and simple business systems for small businesses, built by Brian Kyle Salor. Every offer links to work he has done."
+  title="Work with me: Messenger agents and follow-ups for small businesses"
+  description="Messenger chat automation, email and SMS follow-ups, and simple business systems for small businesses. Every offer links to a system Brian has built."
   current="wwm"
   image="/og/work-with-me.png"
 >
-  <section class="wrap page-head">
-    <div class="grid wwm">
-      <div class="wwm__copy">
-        <h1 class="t-h1">Less copy-paste. More of the shop running itself.</h1>
-        <p class="t-lede page-head__lede">I take on small projects that connect the tools you already use, and I'm also open to full-time roles. Every item on the board links to work I've actually done.</p>
-        <p class="wwm__cta"><a class="btn" href={u('/contact/?intent=project')}>Start a project</a></p>
-      </div>
-      <section class="board" aria-labelledby="board-title">
-        <h2 id="board-title" class="board__title">What I can build</h2>
-        <ul class="board__list">
-          {offers.map((o) => (
-            <li>
-              <h3 class="board__t">{o.t}</h3>
-              <p class="board__p">{o.p}</p>
-              <p class="board__proof">As built for {o.proof.map(([n, h], k) => <>{k > 0 && ' and '}<a href={u(h)}>{n}</a></>)}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="board__foot">No package prices: every project is scoped in writing first.</p>
-      </section>
-    </div>
+  <section class="wrap ww-head">
+    <h1 class="t-display">Less copy-paste. More of the shop running itself.</h1>
+    <p class="t-lede">Small projects that connect the tools you already use. Each item on the board links to a system I have built.</p>
   </section>
-
-  <section class="section on-slip" aria-labelledby="how-title">
-    <div class="wrap grid how">
-      <div class="how__copy">
-        <h2 id="how-title" class="t-h2">How a project runs.</h2>
-        <p class="t-lede how__p">Four steps, each one something you can see before the next starts.</p>
-        <p class="how__cta"><a class="btn" href={u('/contact/?intent=project')}>Start a project</a></p>
-      </div>
-      <div class="how__slip"><Slip title="Project steps" sub="Small business projects" lines={steps} tilt=".6deg" label="Project steps" /></div>
-    </div>
+  <div class="wrap">
+    <section class="board" aria-labelledby="board-title">
+      <h2 class="board__t" id="board-title">What I can build</h2>
+      <ul>
+        {offers.map((o) => (
+          <li><h3>{o.t}</h3><p>{o.p}</p><p class="proof">As built for {o.proof.map(([n, h], k) => <>{k > 0 && ' and '}<a href={u(h)}>{n}</a></>)}</p></li>
+        ))}
+      </ul>
+      <p class="board__foot">No package prices. Every project is scoped in writing first.</p>
+    </section>
+  </div>
+  <section class="wrap steps" aria-labelledby="how-title">
+    <h2 id="how-title" class="t-h2">How a project runs.</h2>
+    <ol class="coupons">{steps.map(([t, d]) => <li class="coupon"><b>{t}</b><span>{d}</span></li>)}</ol>
+  </section>
+  <section class="wrap ww-cta" aria-label="Next step">
+    <a class="btn" href={u('/contact/?intent=project')}>Start a project</a>
+    <p class="t-small">Hiring instead? <a class="txt-link" href={u('/' + person.cv)} download>Download the CV</a></p>
   </section>
 </Base>
 
 <style>
-  .wwm { align-items: start; row-gap: 48px; }
-  .wwm__copy { grid-column: 1 / span 5; }
-  .wwm__cta { margin-top: 28px; }
-  .board { grid-column: 7 / -1; background: #24272D; color: var(--on-ink); border-radius: var(--r-device); padding: clamp(24px, 3vw, 40px); box-shadow: 0 24px 40px -18px rgb(30 35 60 / .45); }
-  .board__title { font-size: var(--t-h3); font-weight: 700; letter-spacing: -.015em; }
-  .board__list { list-style: none; margin-top: 10px; }
-  .board__list li { padding: 20px 0; border-top: 1.5px dashed #555961; }
-  .board__t { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
-  .board__p { margin-top: 6px; color: var(--on-ink-mute); font-size: 16px; line-height: 1.5; }
-  .board__proof { margin-top: 10px; font-size: var(--t-small); color: var(--on-ink-mute); }
-  .board__proof a { color: var(--on-ink); text-underline-offset: 3px; display: inline-block; padding-block: 3px; }
+  .ww-head { padding-block: clamp(40px, 6vw, 88px) 36px; text-align: center; }
+  .ww-head h1 { max-width: 18ch; margin-inline: auto; }
+  .ww-head .t-lede { max-width: 38em; margin: 18px auto 0; color: #33363C; }
+  .board { background: #24272D; color: var(--on-ink); border-radius: var(--r-device); padding: clamp(28px, 4vw, 56px); box-shadow: 0 30px 50px -28px rgb(30 35 60 / .55); }
+  .board__t { font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem); font-weight: 700; letter-spacing: -.02em; }
+  .board ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 20px; }
+  .board li { padding-top: 22px; border-top: 1.5px dashed #555961; display: grid; gap: 8px; align-content: start; }
+  .board h3 { font-size: 21px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .board p { font-size: 16px; color: var(--on-ink-mute); line-height: 1.5; }
+  .board .proof { font-size: var(--t-small); }
+  .board a { color: var(--on-ink); text-underline-offset: 3px; display: inline-block; padding-block: 3px; }
   .board :focus-visible { outline-color: var(--carbon-wash); }
-  .board__foot { padding-top: 16px; border-top: 1.5px dashed #555961; font-size: var(--t-small); color: #A9ADB5; }
-  @media (max-width: 1023px) { .wwm__copy, .board { grid-column: 1 / -1; } }
-
-  .how { align-items: center; row-gap: 40px; }
-  .how__copy { grid-column: 1 / span 5; }
-  .how__p { margin-top: 14px; color: #33363C; }
-  .how__cta { margin-top: 26px; }
-  .how__slip { grid-column: 7 / span 5; }
-  @media (max-width: 1023px) { .how__copy, .how__slip { grid-column: 1 / -1; } .how__slip { max-width: 520px; } }
+  .board__foot { margin-top: 28px; padding-top: 16px; border-top: 1.5px dashed #555961; font-size: var(--t-small); color: #A9ADB5; }
+  .steps { padding-block: clamp(64px, 6vw, 104px) 40px; }
+  .coupons { list-style: none; counter-reset: c; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; }
+  .coupon { counter-increment: c; background: var(--slip); padding: 24px 22px 26px; border-inline-start: 2px dashed #B6B8BF; }
+  .coupon:first-child { border-inline-start: 0; }
+  .coupon::before { content: counter(c); display: block; font: 700 32px/1 var(--sans); color: var(--carbon); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .coupon b { display: block; font-size: 18px; }
+  .coupon span { display: block; margin-top: 6px; font-size: 15px; color: #33363C; }
+  .ww-cta { padding-bottom: clamp(64px, 6vw, 104px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  @media (max-width: 899px) { .board ul { grid-template-columns: 1fr; gap: 20px; } .coupons { grid-template-columns: 1fr 1fr; } .coupon:nth-child(3) { border-inline-start: 0; } .coupon:nth-child(n + 3) { border-top: 2px dashed #B6B8BF; } }
+  @media (max-width: 479px) { .coupons { grid-template-columns: 1fr; } .coupon { border-inline-start: 0; } .coupon + .coupon { border-top: 2px dashed #B6B8BF; } }
 </style>

@@ -1,0 +1,29 @@
+---
+/** Contextual call to action: two doors, one per audience (recruiter, client). Replaces the old site-wide band. */
+interface Door { k: string; t: string; a: string; href: string; download?: boolean; external?: boolean }
+interface Props { heading: string; doors: Door[] }
+const { heading, doors } = Astro.props;
+---
+<section class="wrap doors-sec" aria-labelledby="doors-title">
+  <h2 id="doors-title" class="t-h2">{heading}</h2>
+  <div class="doors">
+    {doors.map((d) => (
+      <a class="door" href={d.href} download={d.download} rel={d.external ? 'noopener' : undefined}>
+        <span class="door__k">{d.k}</span><span class="door__t">{d.t}</span><span class="door__a">{d.a}</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .doors-sec { padding-block: clamp(56px, 6vw, 96px); }
+  .doors-sec h2 { margin-bottom: 24px; }
+  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .door { display: grid; gap: 8px; align-content: start; padding: 26px 28px; border-radius: var(--r-paper); text-decoration: none; color: var(--ink); background: var(--slip); border-top: 2px dashed #B6B8BF; transition: transform var(--d-ui) var(--ease-out); }
+  .door__k { font-size: var(--t-small); color: var(--grey); }
+  .door__t { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
+  .door__a { margin-top: 6px; font-weight: 600; color: var(--carbon); }
+  .door:active { transform: scale(.99); }
+  @media (hover: hover) and (pointer: fine) { .door:hover { transform: translateY(-2px); } .door:hover .door__a { text-decoration: underline; text-underline-offset: 3px; } }
+  @media (max-width: 719px) { .doors { grid-template-columns: 1fr; } }
+</style>

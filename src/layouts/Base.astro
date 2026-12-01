@@ -11,9 +11,8 @@ interface Props {
   current?: string;
   image?: string;
   jsonLd?: Record<string, unknown>;
-  ask?: boolean;
 }
-const { title, description, current, image = '/og/home.png', jsonLd, ask = true } = Astro.props;
+const { title, description, current, image = '/og/home.png', jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(u(image), Astro.site).href;
 ---
@@ -44,24 +43,7 @@ const ogImage = new URL(u(image), Astro.site).href;
     <a class="skip" href="#main">Skip to content</a>
     <Nav current={current} />
     <main id="main"><slot /></main>
-    {ask && (
-      <section class="ask on-ink" aria-labelledby="ask-title">
-        <div class="wrap ask__bar">
-          <p id="ask-title" class="t-h2 ask__q">Hiring, or have a project?</p>
-          <div class="ask__ctas">
-            <a class="btn btn--paper" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a>
-            <a class="btn btn--line-light" href={u('/contact/')}>Write a note</a>
-          </div>
-        </div>
-      </section>
-    )}
     <Footer />
   </body>
 </html>
 
-<style>
-  .ask { padding-block: clamp(56px, 6vw, 88px); }
-  .ask__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
-  .ask__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-  .ask :focus-visible { outline-color: var(--carbon-wash); }
-</style>

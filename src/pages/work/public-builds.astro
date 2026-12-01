@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { u } from '../../lib/url';
+import Doors from '../../components/Doors.astro';
 import { builds } from '../../data/cases';
+import { person } from '../../data/work';
 ---
 <Base
   title="Public builds: SlotBook, DeskFlow, PaperOut by Brian Kyle Salor"
@@ -47,6 +49,11 @@ import { builds } from '../../data/cases';
       </div>
     </section>
   ))}
+
+  <Doors heading="Next step" doors={[
+    { k: "You're hiring", t: 'The CV has the dates and the stack on one page', a: 'Download CV (PDF)', href: u('/' + person.cv), download: true },
+    { k: 'Want to read more code', t: 'Every public repository is on GitHub', a: 'GitHub profile', href: person.github, external: true }
+  ]} />
 </Base>
 
 <style>
