@@ -93,6 +93,7 @@ const next = new URL(u('/contact/?sent=1'), Astro.site).href;
   .intent span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--carbon); color: var(--carbon); background: #fff; font-weight: 500; }
   .intent input:checked + span { background: var(--carbon); color: #fff; }
   .intent input:focus-visible + span { outline: 2px solid var(--carbon); outline-offset: 2px; }
+  @media (forced-colors: active) { .intent input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } }
   .field { display: grid; gap: 2px; padding-top: 12px; }
   .field label { font-size: var(--t-small); color: var(--grey); }
   .field input, .field textarea { font: 400 17px/1.45 var(--sans); background: transparent; border: 0; border-bottom: 1.5px solid #A9ACB3; border-radius: 0; padding: 8px 0 10px; color: var(--ink); width: 100%; }

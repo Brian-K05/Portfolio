@@ -3,7 +3,7 @@
 import { person, path } from '../data/work';
 interface Props { detail?: boolean }
 const { detail = false } = Astro.props;
-const rows = path.map((p) => ({ when: p.when.replace('present', 'now'), title: p.title, note: p.note.replace(/ · /g, '. '), now: !!(p as { now?: boolean }).now }));
+const rows = path.map((p) => ({ when: p.when.replace('present', 'now'), title: p.title, note: p.note, now: !!(p as { now?: boolean }).now }));
 ---
 <table class="timecard">
   <caption><span class="timecard__tag">Time card</span>{person.name}</caption>

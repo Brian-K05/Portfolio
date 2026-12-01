@@ -53,6 +53,7 @@ const first = receipts[0];
   .chip:active { transform: scale(.97); }
   .chip[aria-pressed='true'] { background: var(--carbon); color: #fff; }
   @media (hover: hover) and (pointer: fine) { .chip[aria-pressed='false']:hover { background: var(--carbon-wash); } }
+  @media (forced-colors: active) { .chip[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } }
 
   .rcpt { margin-top: 26px; position: relative; }
   .rcpt__printer { position: relative; z-index: 2; height: 28px; margin-inline: -14px; background: var(--printer); border-radius: var(--r-device) var(--r-device) 4px 4px; }
@@ -69,6 +70,7 @@ const first = receipts[0];
   .rcpt__lines li { counter-increment: ln; display: flex; justify-content: space-between; gap: 16px; }
   .rcpt__lines li span::before { content: counter(ln) "  "; white-space: pre; }
   .rcpt__lines b { font-weight: 400; color: var(--carbon); text-align: right; }
+  @media (max-width: 379px) { .rcpt__lines li { flex-direction: column; gap: 0; line-height: 1.55; padding: 3px 0; } .rcpt__lines b { text-align: left; padding-left: 3ch; } }
   .rcpt__stub { position: relative; margin: 14px calc(clamp(18px, 2.2vw, 28px) * -1) 0; border-top: 2px dashed #B6B8BF; text-align: center; }
   .rcpt__tear { display: block; padding: 16px 12px 18px; font: 700 15.5px/1.2 var(--sans); color: var(--carbon); text-decoration: none; }
   .rcpt__tear:focus-visible { outline-offset: -4px; }

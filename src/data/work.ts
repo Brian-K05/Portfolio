@@ -50,7 +50,7 @@ export const work: Work[] = [
     period: 'Feb – May 2026',
     status: ['Used by staff', 'No public URL'],
     summary: 'An insurance workflow system I led with one co-intern. Three staff were using it when the internship ended.',
-    stack: ['Node.js', 'Supabase', 'Email · SMS'],
+    stack: ['Node.js', 'Supabase', 'Email', 'SMS'],
     featured: true
   },
   {
@@ -110,9 +110,9 @@ export const stack = ['Laravel', 'Node.js', 'TypeScript', 'React', 'Next.js', 'S
 
 export const path = [
   { when: '2022 – June 2026', title: 'BSIT, Leyte Normal University', note: 'Competence in Practicum Award' },
-  { when: 'Feb – May 2026', title: 'IT Intern, Machica Firm', note: 'Led an insurance workflow system with one co-intern · 486 hours' },
-  { when: 'Feb – Aug 2026', title: 'Software Developer, Apexed', note: 'Part-time contract, alongside the internship and final semester · Messenger and RAG' },
+  { when: 'Feb – May 2026', title: 'IT Intern, Machica Firm', note: 'Led an insurance workflow system with one co-intern, 486 hours' },
+  { when: 'Feb – Aug 2026', title: 'Software Developer, Apexed', note: 'Part-time contract alongside the internship and final semester. Messenger and RAG.' },
   { when: 'Feb 2026 – present', title: 'Independent projects', note: 'Sign2Text, Towards Safety, CSJS' },
-  { when: 'Oct 2026 – present', title: 'AC Shop of Flowers', note: 'Sole developer · live POS and Messenger automation' },
+  { when: 'Oct 2026 – present', title: 'AC Shop of Flowers', note: 'Sole developer of a live point of sale and Messenger automation' },
   { when: 'Now', title: 'Open to work', note: 'Full-time, hybrid, remote and project work', now: true }
 ];
