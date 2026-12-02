@@ -1,0 +1,12 @@
+---
+/**
+ * Real product icon from simple-icons (CC0), as a reference into the page's sprite (IconSprite.astro), so each
+ * path ships once however often the icon appears. Full brand colour; a brand colour under 3:1 against the Charcoal
+ * panel (#1E2229) renders in Ivory instead (WCAG 1.4.11). Decorative: the tool name is always given as text nearby.
+ */
+import { iconFill, iconData } from './icons';
+interface Props { name: string; size?: number }
+const { name, size = 22 } = Astro.props;
+const ok = !!iconData(name);
+---
+{ok && <svg class="ico" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href={`#${name}`} fill={iconFill(name)} /></svg>}

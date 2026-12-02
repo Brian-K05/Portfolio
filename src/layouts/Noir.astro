@@ -1,0 +1,38 @@
+---
+/**
+ * PORTFOLIO-007 Cinematic Noir layout (Gate C prototype). Separate from Base.astro / ticket.css so the live
+ * Ticket site is untouched. Modes, set before first paint:
+ *   no class      no JS: every scene is a static, readable section
+ *   .js           JS on: tabs, exhibition, flow details
+ *   .js.cine      JS on, ≥1200×600, motion allowed: the scroll-scrubbed camera push (below 1200px: the compact "Lit app", noir-compact.css)
+ */
+import '../styles/noir.css';
+import '../styles/noir-compact.css';
+import { u } from '../lib/url';
+import { person } from '../data/work';
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0D1320" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="author" content={person.name} />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={u('/fonts/archivo-expanded-800.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/schibsted-grotesk-400-700.woff2')} as="font" type="font/woff2" crossorigin />
+    <script is:inline>(function(){var r=document.documentElement;r.classList.add('js');if(matchMedia('(min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)').matches)r.classList.add('cine');})();</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot name="nav" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+  </body>
+</html>

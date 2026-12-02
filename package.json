@@ -8,6 +8,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.85.0",
+    "simple-icons": "^16.39.0"
   }
 }

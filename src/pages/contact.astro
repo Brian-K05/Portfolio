@@ -123,7 +123,13 @@ const next = new URL(u('/contact/?sent=1'), Astro.site).href;
       el.setAttribute('aria-invalid', String(!valid)); err.hidden = valid;
       return valid;
     };
-    checks.forEach(([id, ok]) => document.getElementById(id)!.addEventListener('blur', () => validate(id, ok)));
+    checks.forEach(([id, ok]) => {
+      const el = document.getElementById(id)!;
+      el.addEventListener('blur', () => validate(id, ok));
+      /* Clear a shown error as soon as the field becomes valid while typing. Clearing it only on blur moved the form up
+         under the pointer between mousedown and mouseup on "Send note", so that first click was lost. */
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') validate(id, ok); });
+    });
     const send = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     /* Coming back from the browser cache must not leave the button stuck on "Sending…". */
     addEventListener('pageshow', (ev) => { if (ev.persisted) { send.textContent = 'Send note'; send.disabled = false; } });

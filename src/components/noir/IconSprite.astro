@@ -1,0 +1,9 @@
+---
+/** One hidden sprite with every simple-icons path the page uses (each path ships once). */
+import { iconData } from './icons';
+interface Props { names: string[] }
+const names = [...new Set(Astro.props.names)].filter((n) => iconData(n));
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  {names.map((n) => <symbol id={n} viewBox="0 0 24 24"><path d={iconData(n)!.path} /></symbol>)}
+</svg>

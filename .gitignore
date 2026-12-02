@@ -16,3 +16,6 @@ Thumbs.db
 node_modules/
 dist/
 .astro/
+
+# PORTFOLIO-007 source assets (founder portrait and references): never commit; derived, optimised copies go to public/ when approved
+src/portfolio-007-assets/
