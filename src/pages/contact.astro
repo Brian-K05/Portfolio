@@ -1,144 +1,66 @@
 ---
-import Base from '../layouts/Base.astro';
+/**
+ * Contact (Cinematic Noir, PORTFOLIO-007 Gate E): one column under the lamp. The live Formsubmit form (intent sets the
+ * subject and the extra field; ?intent=project; ?sent=1; validation; "Sending…"), with the direct routes beside it.
+ * Labels, choices and the privacy line restate the PORTFOLIO-006 page word for word.
+ */
+import Noir from '../layouts/Noir.astro';
+import SiteNav from '../components/noir/SiteNav.astro';
+import SiteFooter from '../components/noir/SiteFooter.astro';
+import TabBar from '../components/noir/TabBar.astro';
 import { u } from '../lib/url';
 import { person } from '../data/work';
 const next = new URL(u('/contact/?sent=1'), Astro.site).href;
 ---
-<Base
+<Noir
   title="Contact Brian Kyle Salor, Software Developer"
   description="Hiring, or have a project? Contact Brian Kyle Salor by email or the form. CV available to download."
-  current="contact"
   image="/og/contact.png"
 >
-  <section class="wrap contact">
-    <div class="ct">
-      <h1 class="t-h1">Leave a note at the counter.</h1>
-      <p class="t-lede contact__p">Pick what you're writing about and the form asks only what it needs.</p>
+  <SiteNav slot="nav" current="contact" />
+  <section class="ct-page">
+    <div class="contact__lamp" aria-hidden="true"></div>
+    <div class="ct-page__side">
+      <h1>Write to me.</h1>
+      <p class="pg-lede">Pick what you're writing about and the form asks only what it needs.</p>
+      <div class="actions">
+        <a class="act" href={`mailto:${person.email}`}><span class="act__k">Email</span><span class="act__v">{person.email}</span></a>
+        <a class="act" href={u('/' + person.cv)} download><span class="act__k">CV</span><span class="act__v">Software Developer CV (PDF)</span></a>
+        <a class="act" href={person.linkedin} rel="me"><span class="act__k">LinkedIn</span><span class="act__v">linkedin.com/in/briankylesalor</span></a>
+        <a class="act" href={person.github} rel="me"><span class="act__k">GitHub</span><span class="act__v">github.com/Brian-K05</span></a>
+        <a class="act" href={person.onlinejobs} rel="me"><span class="act__k">OnlineJobs</span><span class="act__v">OnlineJobs profile</span></a>
+      </div>
+    </div>
+    <div class="ct-page__form">
       <p class="sent" role="status" hidden data-sent>Thanks, your note was sent.</p>
-      <form class="pad" action="https://formsubmit.co/f8449c711869699f8781e5337dc66716" method="POST" novalidate data-form>
+      <form class="note" action="https://formsubmit.co/f8449c711869699f8781e5337dc66716" method="POST" novalidate data-form>
         <input type="hidden" name="_subject" value="Portfolio enquiry" data-subject />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value={next} />
         <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <p class="pad__top" aria-hidden="true">Order pad</p>
-
         <fieldset class="paths">
           <legend>I'm writing about</legend>
-          <label class="path"><input type="radio" name="intent" value="Hiring" checked /><span><b>A role I'm hiring for</b><small>Company, role and a short note</small></span></label>
-          <label class="path"><input type="radio" name="intent" value="Project" /><span><b>A project for my business</b><small>What you want to change, and when</small></span></label>
+          <label class="path-opt"><input type="radio" name="intent" value="Hiring" checked /><span><b>A role I'm hiring for</b><small>Company, role and a short note</small></span></label>
+          <label class="path-opt"><input type="radio" name="intent" value="Project" /><span><b>A project for my business</b><small>What you want to change, and when</small></span></label>
         </fieldset>
-
-        <div class="field">
-          <label for="f-name">Name</label>
-          <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" />
-          <p class="err" id="e-name" hidden>Please enter your name.</p>
-        </div>
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" />
-          <p class="err" id="e-email" hidden>Enter a full email address, like name@company.com.</p>
-        </div>
-        <div class="field when-hiring">
-          <label for="f-company">Company and role <span class="opt">(optional)</span></label>
-          <input id="f-company" name="company_role" autocomplete="organization" />
-        </div>
-        <div class="field when-project">
-          <label for="f-scope">Budget and timeline <span class="opt">(optional)</span></label>
-          <input id="f-scope" name="budget_timeline" />
-        </div>
-        <div class="field">
-          <label for="f-msg">Message</label>
-          <textarea id="f-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea>
-          <p class="err" id="e-msg" hidden>Please add a short message.</p>
-        </div>
-        <div class="pad__send">
-          <button class="btn" type="submit">Send note</button>
-          <p class="t-small">Your note goes through Formsubmit, a third-party form service, to my Gmail inbox ({person.email}). This website has no database and does not store it.</p>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" /><p class="err" id="e-name" hidden>Please enter your name.</p></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" /><p class="err" id="e-email" hidden>Enter a full email address, like name@company.com.</p></div>
+        <div class="field when-hiring"><label for="f-company">Company and role <span class="opt">(optional)</span></label><input id="f-company" name="company_role" autocomplete="organization" /></div>
+        <div class="field when-project"><label for="f-scope">Budget and timeline <span class="opt">(optional)</span></label><input id="f-scope" name="budget_timeline" /></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg" hidden>Please add a short message.</p></div>
+        <div class="note__send">
+          <button class="btn btn--amber" type="submit">Send note</button>
+          <p data-privacy>Your note goes through Formsubmit, a third-party form service, to my Gmail inbox ({person.email}). This website has no database and does not store it.</p>
         </div>
       </form>
-      <p class="direct">Prefer email? Write to <a href={`mailto:${person.email}`}>{person.email}</a>.</p>
     </div>
   </section>
-</Base>
 
-<style>
-  /* One centred column: the two doors choose the path, the order pad follows. */
-  .contact { padding-block: clamp(40px, 6vw, 88px) clamp(72px, 8vw, 128px); }
-  .ct { max-width: 760px; margin-inline: auto; }
-  .ct > h1 { text-align: center; }
-  .contact__p { margin: 16px auto 32px; max-width: 34em; color: #33363C; text-align: center; }
-  .direct { margin-top: 28px; text-align: center; font-size: 16px; color: #33363C; }
-  .direct a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
-
-  .sent { padding: 14px 18px; background: #fff; border-left: 3px solid var(--carbon); margin-bottom: 20px; font-weight: 600; border-radius: var(--r-paper); }
-  .pad { display: grid; gap: 4px; background: var(--slip); border-radius: var(--r-paper); padding: clamp(22px, 3vw, 36px); box-shadow: var(--paper-box-shadow); }
-  .pad__top { font-size: var(--t-small); color: var(--grey); padding-bottom: 12px; border-bottom: 2px dashed #B6B8BF; margin-bottom: 14px; }
-  .paths { border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
-  .paths legend { grid-column: 1 / -1; font-size: 17px; margin-bottom: 0; float: left; width: 100%; }
-  .path { position: relative; display: block; }
-  .path input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .path span { display: grid; gap: 4px; min-height: 100%; padding: 16px 18px; border-radius: var(--r-paper); border: 1.5px solid #85888F; background: #fff; } /* 3.55:1 on the card, 3.27:1 on the pad (1.4.11) */
-  .path b { font-size: 18px; letter-spacing: -.01em; }
-  .path small { font-size: var(--t-small); color: var(--grey); }
-  .path input:checked + span { border-color: var(--carbon); box-shadow: inset 4px 0 0 var(--carbon); }
-  .path input:focus-visible + span { outline: 2px solid var(--carbon); outline-offset: 2px; }
-  @media (forced-colors: active) { .path input:checked + span { border: 3px solid Highlight; } }
-  @media (max-width: 599px) { .paths { grid-template-columns: 1fr; } }
-  .field { display: grid; gap: 2px; padding-top: 12px; }
-  .field label { font-size: var(--t-small); color: var(--grey); }
-  .field input, .field textarea { font: 400 17px/1.45 var(--sans); background: transparent; border: 0; border-bottom: 1.5px solid #A9ACB3; border-radius: 0; padding: 8px 0 10px; color: var(--ink); width: 100%; }
-  .field textarea { resize: vertical; min-height: 120px; background-image: repeating-linear-gradient(transparent 0 33px, #D5D7DC 33px 34px); line-height: 34px; padding-top: 0; }
-  .field input:focus, .field textarea:focus { outline: 0; border-bottom-color: var(--carbon); box-shadow: 0 2px 0 var(--carbon); }
-  .field [aria-invalid='true'] { border-bottom-color: var(--stamp); }
-  .err { font-size: var(--t-small); color: var(--stamp); margin-top: 4px; }
-  .opt { color: var(--grey); }
-  .pad:has(input[value='Hiring']:checked) .when-project { display: none; }
-  .pad:has(input[value='Project']:checked) .when-hiring { display: none; }
-  .pad__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
-  .pad__send .btn:disabled { cursor: progress; } /* while "Sending…" */
-</style>
+  <TabBar mode="site" current="contact" slot="footer" />
+  <SiteFooter slot="footer" />
+</Noir>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('[data-form]');
-  if (form) {
-    const params = new URLSearchParams(location.search);
-    if (params.get('intent') === 'project') (form.querySelector('input[value="Project"]') as HTMLInputElement).checked = true;
-    if (params.get('sent') === '1') document.querySelector<HTMLElement>('[data-sent]')!.hidden = false;
-    const subject = form.querySelector<HTMLInputElement>('[data-subject]')!;
-    const setSubject = () => {
-      const v = (form.querySelector('input[name="intent"]:checked') as HTMLInputElement).value;
-      subject.value = v === 'Project' ? 'Project enquiry (portfolio)' : 'Hiring enquiry (portfolio)';
-    };
-    form.addEventListener('change', setSubject); setSubject();
-    const checks: [string, (el: HTMLInputElement | HTMLTextAreaElement) => boolean][] = [
-      ['f-name', (el) => el.value.trim().length > 0],
-      ['f-email', (el) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())],
-      ['f-msg', (el) => el.value.trim().length > 0]
-    ];
-    const validate = (id: string, ok: (el: any) => boolean) => {
-      const el = document.getElementById(id) as HTMLInputElement;
-      const err = document.getElementById(id.replace('f-', 'e-'))!;
-      const valid = ok(el);
-      el.setAttribute('aria-invalid', String(!valid)); err.hidden = valid;
-      return valid;
-    };
-    checks.forEach(([id, ok]) => {
-      const el = document.getElementById(id)!;
-      el.addEventListener('blur', () => validate(id, ok));
-      /* Clear a shown error as soon as the field becomes valid while typing. Clearing it only on blur moved the form up
-         under the pointer between mousedown and mouseup on "Send note", so that first click was lost. */
-      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') validate(id, ok); });
-    });
-    const send = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-    /* Coming back from the browser cache must not leave the button stuck on "Sending…". */
-    addEventListener('pageshow', (ev) => { if (ev.persisted) { send.textContent = 'Send note'; send.disabled = false; } });
-    form.addEventListener('submit', (e) => {
-      const results = checks.map(([id, ok]) => validate(id, ok));
-      const first = results.indexOf(false);
-      if (first > -1) { e.preventDefault(); document.getElementById(checks[first][0])!.focus(); return; }
-      /* Formsubmit can take a while to answer: show progress and block a second (duplicate) send. */
-      send.textContent = 'Sending…'; send.disabled = true;
-    });
-  }
+  import '../scripts/noir-shell.ts';
 </script>

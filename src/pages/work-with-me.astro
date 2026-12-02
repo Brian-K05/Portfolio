@@ -1,8 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
+/**
+ * Work with me (Cinematic Noir, PORTFOLIO-007 Gate E): three offers on amber rules, each linked to a system already built;
+ * how a project runs as four lit stations; Start a project. No prices or packages. Copy restates the PORTFOLIO-006 page.
+ */
+import Noir from '../layouts/Noir.astro';
+import SiteNav from '../components/noir/SiteNav.astro';
+import SiteFooter from '../components/noir/SiteFooter.astro';
+import TabBar from '../components/noir/TabBar.astro';
 import { u } from '../lib/url';
 import { person } from '../data/work';
-
 const offers = [
   { t: 'Customer chats that answer themselves', p: 'Messenger replies that use your own product information, with orders landing in your system for staff to check.', proof: [['AC Shop of Flowers', '/work/ac-shop/'], ['Apexed', '/work/apexed/']] },
   { t: 'Follow-ups that send themselves', p: 'Email, SMS and spreadsheet updates that go out when a record changes, so nobody has to remember to send them.', proof: [['Machica Firm', '/work/machica/']] },
@@ -15,59 +21,45 @@ const steps: [string, string][] = [
   ['Handover', 'The working system, plus notes on how to run it.']
 ];
 ---
-<Base
+<Noir
   title="Work with me: Messenger agents and follow-ups for small businesses"
   description="Messenger chat automation, email and SMS follow-ups, and simple business systems for small businesses. Every offer links to a system Brian has built."
-  current="wwm"
   image="/og/work-with-me.png"
 >
-  <section class="wrap ww-head">
-    <h1 class="t-display">Less copy-paste. More of the shop running itself.</h1>
-    <p class="t-lede">Small projects that connect the tools you already use. Each item on the board links to a system I have built.</p>
+  <SiteNav slot="nav" current="wwm" />
+  <section class="pg-head ww-head">
+    <h1>Less copy-paste. More of the shop running itself.</h1>
+    <p class="pg-lede">Small projects that connect the tools you already use. Each offer links to a system I have built.</p>
   </section>
-  <div class="wrap">
-    <section class="board" aria-labelledby="board-title">
-      <h2 class="board__t" id="board-title">What I can build</h2>
-      <ul>
-        {offers.map((o) => (
-          <li><h3>{o.t}</h3><p>{o.p}</p><p class="proof">As built for {o.proof.map(([n, h], k) => <>{k > 0 && ' and '}<a href={u(h)}>{n}</a></>)}</p></li>
-        ))}
-      </ul>
-      <p class="board__foot">No package prices. Every project is scoped in writing first.</p>
-    </section>
-  </div>
-  <section class="wrap steps" aria-labelledby="how-title">
-    <h2 id="how-title" class="t-h2">How a project runs.</h2>
-    <ol class="coupons">{steps.map(([t, d]) => <li class="coupon"><b>{t}</b><span>{d}</span></li>)}</ol>
-  </section>
-  <section class="wrap ww-cta" aria-label="Next step">
-    <a class="btn" href={u('/contact/?intent=project')}>Start a project</a>
-    <p class="t-small">Hiring instead? <a class="txt-link" href={u('/' + person.cv)} download>Download the CV</a></p>
-  </section>
-</Base>
 
-<style>
-  .ww-head { padding-block: clamp(40px, 6vw, 88px) 36px; text-align: center; }
-  .ww-head h1 { max-width: 18ch; margin-inline: auto; }
-  .ww-head .t-lede { max-width: 38em; margin: 18px auto 0; color: #33363C; }
-  .board { background: #24272D; color: var(--on-ink); border-radius: var(--r-device); padding: clamp(28px, 4vw, 56px); box-shadow: 0 30px 50px -28px rgb(30 35 60 / .55); }
-  .board__t { font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem); font-weight: 700; letter-spacing: -.02em; }
-  .board ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 20px; }
-  .board li { padding-top: 22px; border-top: 1.5px dashed #555961; display: grid; gap: 8px; align-content: start; }
-  .board h3 { font-size: 21px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
-  .board p { font-size: 16px; color: var(--on-ink-mute); line-height: 1.5; }
-  .board .proof { font-size: var(--t-small); }
-  .board a { color: var(--on-ink); text-underline-offset: 3px; display: inline-block; padding-block: 3px; }
-  .board :focus-visible { outline-color: var(--carbon-wash); }
-  .board__foot { margin-top: 28px; padding-top: 16px; border-top: 1.5px dashed #555961; font-size: var(--t-small); color: #A9ADB5; }
-  .steps { padding-block: clamp(64px, 6vw, 104px) 40px; }
-  .coupons { list-style: none; counter-reset: c; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; }
-  .coupon { counter-increment: c; background: var(--slip); padding: 24px 22px 26px; border-inline-start: 2px dashed #B6B8BF; }
-  .coupon:first-child { border-inline-start: 0; }
-  .coupon::before { content: counter(c); display: block; font: 700 32px/1 var(--sans); color: var(--carbon); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
-  .coupon b { display: block; font-size: 18px; }
-  .coupon span { display: block; margin-top: 6px; font-size: 15px; color: #33363C; }
-  .ww-cta { padding-bottom: clamp(64px, 6vw, 104px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
-  @media (max-width: 899px) { .board ul { grid-template-columns: 1fr; gap: 20px; } .coupons { grid-template-columns: 1fr 1fr; } .coupon:nth-child(3) { border-inline-start: 0; } .coupon:nth-child(n + 3) { border-top: 2px dashed #B6B8BF; } }
-  @media (max-width: 479px) { .coupons { grid-template-columns: 1fr; } .coupon { border-inline-start: 0; } .coupon + .coupon { border-top: 2px dashed #B6B8BF; } }
-</style>
+  <section class="pg-sec ww-offers" aria-labelledby="offers-h">
+    <h2 id="offers-h">What I can build</h2>
+    <ul class="ww-offers__list" data-rv>
+      {offers.map((o) => (
+        <li data-offer>
+          <h3>{o.t}</h3>
+          <p data-offer-p>{o.p}</p>
+          <p class="ww-offers__proof">As built for {o.proof.map(([n, h], k) => <>{k > 0 && ' and '}<a href={u(h)}>{n}</a></>)}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="ww-offers__foot">No package prices. Every project is scoped in writing first.</p>
+  </section>
+
+  <section class="pg-sec ww-steps" aria-labelledby="how-h">
+    <h2 id="how-h">How a project runs.</h2>
+    <ol class="ww-steps__track" data-rv>{steps.map(([t, d]) => <li data-step><b>{t}</b><span data-step-p>{d}</span></li>)}</ol>
+  </section>
+
+  <section class="pg-sec ww-cta" aria-label="Next step">
+    <a class="btn btn--amber" href={u('/contact/?intent=project')}>Start a project</a>
+    <p>Hiring instead? <a href={u('/' + person.cv)} download>Download the CV</a></p>
+  </section>
+
+  <TabBar mode="site" slot="footer" />
+  <SiteFooter slot="footer" />
+</Noir>
+
+<script>
+  import '../scripts/noir-shell.ts';
+</script>

@@ -1,52 +1,54 @@
 ---
-import Base from '../../layouts/Base.astro';
+/**
+ * Public builds (Cinematic Noir, PORTFOLIO-007 Gate E): three real screenshots from local runs (demo data), each in a dark
+ * frame with numbered marks and a legend, beside what it does and its links. Copy restates cases.ts `builds`.
+ */
+import Noir from '../../layouts/Noir.astro';
+import SiteNav from '../../components/noir/SiteNav.astro';
+import SiteFooter from '../../components/noir/SiteFooter.astro';
+import TabBar from '../../components/noir/TabBar.astro';
+import Doors from '../../components/noir/Doors.astro';
 import { u } from '../../lib/url';
-import Doors from '../../components/Doors.astro';
 import { builds } from '../../data/cases';
 import { person } from '../../data/work';
 ---
-<Base
+<Noir
   title="Public builds: SlotBook, DeskFlow, PaperOut by Brian Kyle Salor"
   description="Three public builds with source on GitHub: DeskFlow (live), SlotBook and PaperOut. Real screenshots from local runs with demo data."
-  current="work"
   image="/og/public-builds.png"
 >
-  <section class="wrap page-head">
-    <p class="page-head__crumb"><a href={u('/work/')}>Work</a> / Public builds</p>
-    <h1 class="t-h1" style="view-transition-name: case-public-builds">Three small systems, built in the open.</h1>
-    <p class="t-lede page-head__lede">Each one solves a single workflow end to end, and the source is on GitHub. The screenshots are real, from local runs with demo data only.</p>
+  <SiteNav slot="nav" current="work" />
+  <section class="pg-head">
+    <p class="crumb"><a href={u('/work/')}>Work</a> / Public builds</p>
+    <h1>Three small systems, built in the open.</h1>
+    <p class="pg-lede">Each one solves a single workflow end to end, and the source is on GitHub. The screenshots are real, from local runs with demo data only.</p>
   </section>
 
   {builds.map((b, i) => (
-    <section class:list={['build', i % 2 === 0 && 'on-slip']} aria-labelledby={`b-${i}`}>
-      <div class="wrap grid build__grid">
-        <div class="build__copy">
-          <h2 id={`b-${i}`} class="t-h2">{b.name}</h2>
-          <p class="build__stack">{b.stack.join(', ')}</p>
-          <p class="t-lede build__what">{b.what}</p>
-          <ul class="build__pts">{b.points.map((p) => <li>{p}</li>)}</ul>
-          <p class="build__links">
-            {b.live && <a class="btn btn--sm" href={b.live} rel="noopener">Open the live demo<span class="sr-only"> (opens DeskFlow on Render)</span></a>}
-            <a class="btn btn--line btn--sm" href={b.source} rel="noopener">Source on GitHub</a>
-          </p>
-          {b.live && <p class="t-small build__warn">Free hosting: the first load after a quiet spell can take about a minute.</p>}
-        </div>
-        <figure class="build__shot">
-          {b.shot && (
-            <>
-              <div class="mat" style={`--tilt:${i % 2 ? '.7deg' : '-.7deg'}`}>
-                <svg class="clip" viewBox="0 0 28 64" fill="none" aria-hidden="true"><path d="M9 52V12a5 5 0 0 1 10 0v38a8 8 0 0 1-16 0V16" stroke="#8E9198" stroke-width="2.6" stroke-linecap="round" /></svg>
-                <div class="mat__img">
-                  <img src={u(b.shot.src)} alt={b.shot.alt} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-                  {b.notes?.map((n, k) => <span class="mark" style={`left:${n.x}%;top:${n.y}%`} aria-hidden="true">{k + 1}</span>)}
-                </div>
-              </div>
-              {b.notes && <ol class="legend">{b.notes.map((n) => <li>{n.label}</li>)}</ol>}
-              <figcaption class="t-small build__cap">Real screenshot from a local run with demo data.</figcaption>
-            </>
-          )}
-        </figure>
+    <section class:list={['build', i % 2 === 1 && 'build--flip']} data-build data-rv aria-labelledby={`b-${i}`}>
+      <div class="build__copy">
+        <h2 id={`b-${i}`}>{b.name}</h2>
+        <p class="build__stack">{b.stack.join(', ')}</p>
+        <p class="build__what" data-what>{b.what}</p>
+        <ul class="build__pts" data-points>{b.points.map((p) => <li>{p}</li>)}</ul>
+        <p class="build__links">
+          {b.live && <a class="btn btn--amber" href={b.live} rel="noopener">Open the live demo<span class="sr-only"> (opens DeskFlow on Render)</span></a>}
+          <a class="btn btn--glass" href={b.source} rel="noopener">Source on GitHub</a>
+        </p>
+        {b.live && <p class="build__warn">Free hosting: the first load after a quiet spell can take about a minute.</p>}
       </div>
+      <figure class="build__shot">
+        {b.shot && (
+          <>
+            <div class="shot">
+              <img src={u(b.shot.src)} alt={b.shot.alt} width="1440" height="900" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              {b.notes?.map((n, k) => <span class="shot__mark" style={`left:${n.x}%;top:${n.y}%`} aria-hidden="true">{k + 1}</span>)}
+              <span class="ex__label">Real screenshot, local run with demo data</span>
+            </div>
+            {b.notes && <ol class="legend" data-legend>{b.notes.map((n) => <li>{n.label}</li>)}</ol>}
+          </>
+        )}
+      </figure>
     </section>
   ))}
 
@@ -54,33 +56,11 @@ import { person } from '../../data/work';
     { k: "You're hiring", t: 'The CV has the dates and the stack on one page', a: 'Download CV (PDF)', href: u('/' + person.cv), download: true },
     { k: 'Want to read more code', t: 'Every public repository is on GitHub', a: 'GitHub profile', href: person.github, external: true }
   ]} />
-</Base>
 
-<style>
-  .build { padding-block: clamp(64px, 7vw, 112px); }
-  .build__grid { align-items: center; row-gap: 40px; }
-  .build__copy { grid-column: 1 / span 5; }
-  .build__stack { margin-top: 8px; font-size: var(--t-small); color: var(--grey); }
-  .build__what { margin-top: 16px; color: #33363C; }
-  .build__pts { list-style: none; margin-top: 18px; }
-  .build__pts li { position: relative; padding-left: 20px; }
-  .build__pts li + li { margin-top: 8px; }
-  .build__pts li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--carbon); }
-  .build__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .build__warn { margin-top: 12px; }
-  .build__shot { grid-column: 7 / -1; }
-  .build:nth-of-type(odd) .build__copy { order: 2; grid-column: 8 / -1; }
-  .build:nth-of-type(odd) .build__shot { order: 1; grid-column: 1 / span 6; }
-  @media (max-width: 1023px) { .build__copy, .build__shot, .build:nth-of-type(odd) .build__copy, .build:nth-of-type(odd) .build__shot { grid-column: 1 / -1; order: 0; } }
+  <TabBar mode="site" current="work" slot="footer" />
+  <SiteFooter slot="footer" />
+</Noir>
 
-  .mat { position: relative; background: #fff; padding: 12px; border-radius: var(--r-paper); filter: var(--paper-shadow); transform: rotate(var(--tilt)); }
-  .clip { position: absolute; top: -26px; left: 36px; width: 22px; height: 52px; z-index: 2; }
-  .mat__img { position: relative; }
-  .mat__img img { width: 100%; height: auto; border-radius: 1px; }
-  .mark { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; background: var(--carbon); color: #fff; font: 600 12px/24px var(--sans); text-align: center; box-shadow: 0 0 0 3px rgb(255 255 255 / .9); }
-  .legend { list-style: none; counter-reset: k; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px var(--gutter); margin-top: 22px; }
-  .legend li { counter-increment: k; display: flex; gap: 10px; align-items: baseline; font-size: var(--t-small); line-height: 1.45; }
-  .legend li::before { content: counter(k); flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--carbon); color: #fff; font: 600 11px/20px var(--sans); text-align: center; }
-  .build__cap { margin-top: 12px; }
-  @media (max-width: 639px) { .legend { grid-template-columns: 1fr; } .mark { width: 20px; height: 20px; font-size: 10.5px; line-height: 20px; } .mat { transform: none; padding: 8px; } }
-</style>
+<script>
+  import '../../scripts/noir-shell.ts';
+</script>

@@ -1,10 +1,19 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Slip from '../../components/Slip.astro';
-import Exhibit from '../../components/Exhibit.astro';
-import ExhibitStyles from '../../components/ExhibitStyles.astro';
-import LinkedSteps from '../../components/LinkedSteps.astro';
-import Doors from '../../components/Doors.astro';
+/**
+ * Case study (Cinematic Noir, PORTFOLIO-007 Gate E): a dossier on the desk. Title and status; "In short" beside the facts;
+ * the exhibit on a lit stage with its numbered route (AC Shop: the live order flow); what I built beside how it fits,
+ * reliability and what is not claimed; two doors; the next project. Every text restates cases.ts / work.ts / flows.ts
+ * exactly as the PORTFOLIO-006 page did (gateE/oracle.json).
+ */
+import Noir from '../../layouts/Noir.astro';
+import SiteNav from '../../components/noir/SiteNav.astro';
+import SiteFooter from '../../components/noir/SiteFooter.astro';
+import TabBar from '../../components/noir/TabBar.astro';
+import Doors from '../../components/noir/Doors.astro';
+import Art from '../../components/noir/Art.astro';
+import FlowScreen from '../../components/noir/FlowScreen.astro';
+import Icon from '../../components/noir/Icon.astro';
+import IconSprite from '../../components/noir/IconSprite.astro';
 import { u } from '../../lib/url';
 import { work, person } from '../../data/work';
 import { cases } from '../../data/cases';
@@ -20,9 +29,6 @@ const w = work.find((x) => x.slug === slug)!;
 const flow = flows[c.slug];
 const idx = work.findIndex((x) => x.slug === slug);
 const next = work[(idx + 1) % work.length];
-const outcome = ['Live', 'Used by staff'];
-const stamp = w.status.find((s) => outcome.includes(s));
-// DEC-16: the problem and the outcome open the page in the summary; the body keeps every built, pieces and reliability line.
 const side = [
   { key: 'pieces', title: 'How it fits together', body: c.pieces },
   { key: 'reliability', title: 'Reliability', body: c.reliability }
@@ -31,128 +37,99 @@ const cv = { k: "You're hiring", t: 'Take the CV with you', a: 'Download CV (PDF
 const doors = w.kind === 'client'
   ? { heading: c.slug === 'ac-shop' ? 'Want a desk like this, or a developer who builds them?' : 'Need something like this?', doors: [{ k: 'You run a business', t: 'Tell me how the work reaches you today', a: 'Start a project', href: u('/contact/?intent=project') }, cv] }
   : { heading: 'Next step', doors: [cv, { k: 'Want to see live client work', t: 'AC Shop of Flowers, used every day', a: 'Read the case', href: u('/work/ac-shop/') }] };
-// Summary plus role; the status line repeats the summary on most cases. Kept under 160 characters for search snippets.
-const withRole = `${w.summary} ${c.role.split(",")[0]}, ${w.period.replace('present', 'now')}.`;
+const withRole = `${w.summary} ${c.role.split(',')[0]}, ${w.period.replace('present', 'now')}.`;
 const description = withRole.length <= 160 ? withRole : w.summary;
 const jsonLd = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: w.title, description: w.summary, abstract: c.problem,
   author: { '@type': 'Person', name: person.name, url: 'https://brian-k05.github.io/Portfolio/' }, keywords: c.stack.join(', '),
   url: new URL(Astro.url.pathname, Astro.site).href, creativeWorkStatus: c.statusLine };
+/* real marks for the stack line (simple-icons); tools without a mark are named only */
+const MARK: Record<string, string> = {
+  React: 'siReact', Vite: 'siVite', TypeScript: 'siTypescript', Supabase: 'siSupabase', 'Edge Functions': 'siSupabase', 'Claude (Anthropic API)': 'siClaude',
+  'Meta Messenger': 'siMessenger', Vercel: 'siVercel', Laravel: 'siLaravel', 'Next.js': 'siNextdotjs', 'Node.js/Express': 'siNodedotjs', 'Node.js': 'siNodedotjs',
+  PostgreSQL: 'siPostgresql', Qdrant: 'siQdrant', DeepSeek: 'siDeepseek', 'Meta Graph API': 'siMeta', Render: 'siRender', 'Gmail SMTP': 'siGmail',
+  Expo: 'siExpo', 'React Native': 'siReact', Kotlin: 'siKotlin', Android: 'siAndroid', MediaPipe: 'siMediapipe', 'TensorFlow Lite': 'siTensorflow'
+};
+const marks = [...new Set(c.stack.map((s) => MARK[s]).filter(Boolean))];
 ---
-<Base
-  title={`${w.title}: case study by Brian Kyle Salor`}
-  description={description}
-  current="work"
-  image={`/og/${slug}.png`}
-  jsonLd={jsonLd}
->
-  <header class="wrap case-head">
-    <p class="page-head__crumb"><a href={u('/work/')}>Work</a> / {w.title}</p>
-    <h1 class="cs-title" style={`view-transition-name: case-${w.slug}`}>{w.title}</h1>
-    <div class="cs-meta"><p class="t-lede">{w.summary}</p>{stamp ? <span class="stamp">{stamp}</span> : <p class="t-small">{w.status.join(', ')}</p>}</div>
-    <div class="dossier">
-      <section class="brief" aria-labelledby="brief-title">
-        <h2 id="brief-title" class="brief__t">In short</h2>
-        <dl>
-          <div><dt>The problem</dt><dd>{c.problem}</dd></div>
-          <div><dt>What I did</dt><dd>{c.did}</dd></div>
-          <div><dt>Where it is now</dt><dd>{c.outcome.join(' ')}</dd></div>
-        </dl>
-      </section>
-      <dl class="facts">
-        <div><dt>Role and period</dt><dd>{c.role}. {w.period.replace('present', 'now')}.</dd></div>
-        <div><dt>Team and status</dt><dd>{c.team}. {c.statusLine}</dd></div>
-        <div><dt>Built with</dt><dd class="mono">{c.stack.join(', ')}</dd></div>
-      </dl>
-    </div>
+<Noir title={`${w.title}: case study by Brian Kyle Salor`} description={description} image={`/og/${slug}.png`} jsonLd={jsonLd}>
+  <SiteNav slot="nav" current="work" />
+  <IconSprite names={marks} />
+
+  <header class="case-hero">
+    <p class="crumb"><a href={u('/work/')}>Work</a> / {w.title}</p>
+    <h1>{w.title}</h1>
+    <p class="case-hero__sum" data-summary>{w.summary}</p>
+    <ul class="chips">{w.status.map((s) => <li>{s}</li>)}</ul>
   </header>
 
-  {c.slug === 'ac-shop' ? <LinkedSteps /> : (
-    <>
-    <ExhibitStyles />
-    <section class="on-slip cs-exhibit" aria-label={`${w.title}: how it works`}>
-      <div class="wrap grid cs-exhibit__grid">
-        <div class="cs-exhibit__art"><Exhibit slug={c.slug} size="lg" /></div>
-        {flow && <div class="cs-exhibit__flow"><Slip title={flow.title} sub={w.title} lines={flow.lines} foot={flow.foot} tilt="-.6deg" label={`${flow.title}: how the parts connect`} /></div>}
-      </div>
-    </section>
-    </>
-  )}
+  <section class="dossier" aria-labelledby="brief-h">
+    <div class="dossier__brief">
+      <h2 id="brief-h">In short</h2>
+      <dl data-dossier>
+        <div><dt>The problem</dt><dd>{c.problem}</dd></div>
+        <div><dt>What I did</dt><dd>{c.did}</dd></div>
+        <div><dt>Where it is now</dt><dd>{c.outcome.join(' ')}</dd></div>
+      </dl>
+    </div>
+    <dl class="dossier__facts" data-facts>
+      <div><dt>Role and period</dt><dd>{c.role}. {w.period.replace('present', 'now')}.</dd></div>
+      <div><dt>Team and status</dt><dd>{c.team}. {c.statusLine}</dd></div>
+      <div><dt>Built with</dt><dd>{marks.length > 0 && <span class="marks" aria-hidden="true">{marks.map((m) => <Icon name={m} size={20} />)}</span>}<span class="stackline">{c.stack.join(', ')}</span></dd></div>
+    </dl>
+  </section>
 
-  <div class="wrap grid body">
-    <section class="body__main read" aria-labelledby="s-built">
-      <h2 id="s-built" class="t-h3">What I built</h2>
-      <ul>{c.built.map((t) => <li>{t}</li>)}</ul>
+  <section class:list={['case-ex', `case-ex--${c.slug}`]} id="steps" data-exhibit data-rv aria-labelledby="ex-h">
+    <h2 id="ex-h">How it works</h2>
+    {c.slug === 'ac-shop' ? (
+      <div class="case-ex__screen"><FlowScreen headingLevel="h3" titleId="flow-h" steps_mode /></div>
+    ) : (
+      <div class="case-ex__stage">
+        <Art slug={c.slug} eager />
+        {flow && (
+          <div class="route">
+            <h3>{flow.title}</h3>
+            <ol data-route>{flow.lines.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol>
+            <p class="route__foot">{flow.foot}</p>
+          </div>
+        )}
+      </div>
+    )}
+  </section>
+
+  <div class="case-body">
+    <section class="case-body__main" aria-labelledby="s-built">
+      <h2 id="s-built">What I built</h2>
+      <ul data-built>{c.built.map((t) => <li>{t}</li>)}</ul>
     </section>
-    <div class="body__side">
+    <div class="case-body__side">
       {side.map((x) => (
-        <section class="side__sec" aria-labelledby={`s-${x.key}`}>
-          <h2 id={`s-${x.key}`} class="side__t">{x.title}</h2>
-          <ul>{x.body.map((t) => <li>{t}</li>)}</ul>
+        <section aria-labelledby={`s-${x.key}`}>
+          <h2 id={`s-${x.key}`}>{x.title}</h2>
+          <ul data-side>{x.body.map((t) => <li>{t}</li>)}</ul>
         </section>
       ))}
       <aside class="nc" aria-labelledby="nc-title">
         <p class="nc__title" id="nc-title">Not claimed</p>
-        <ul>{c.notClaimed.map((n) => <li>{n}</li>)}</ul>
+        <ul data-not-claimed>{c.notClaimed.map((n) => <li>{n}</li>)}</ul>
       </aside>
     </div>
   </div>
 
   <Doors heading={doors.heading} doors={doors.doors} />
 
-  <nav class="wrap nextcase" aria-label="Next project">
+  <nav class="nextcase" data-next aria-label="Next project">
     <a href={u(`/work/${next.slug}/`)} class="nextcase__link">
       <span class="nextcase__k">Next project</span>
-      <span class="nextcase__title">{next.title}</span>
-      <span class="nextcase__meta">{next.kindLabel}, {next.period.replace('present', 'now')}</span>
+      <span class="nextcase__t">{next.title}</span>
+      <span class="nextcase__m">{next.kindLabel}, {next.period.replace('present', 'now')}</span>
     </a>
-    <a class="txt-link" href={u('/work/')}>All work</a>
+    <a class="nextcase__all" href={u('/work/')}>All work</a>
   </nav>
-</Base>
 
-<style>
-  .case-head { padding-block: clamp(28px, 4vw, 56px) clamp(48px, 5vw, 80px); }
-  .cs-title { font-size: clamp(3rem, 1.9rem + 4.9vw, 6.25rem); font-weight: 700; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
-  .cs-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
-  .cs-meta .t-lede { max-width: 44em; color: #33363C; }
-  /* DEC-16 dossier: the summary leads (7 cols), the facts trail (5 cols); one column below 1024px, DOM order kept. */
-  .dossier { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 80px); margin-top: 36px; padding-top: 22px; border-top: 1.5px solid var(--ink); }
-  .brief__t { font-size: var(--t-small); font-weight: 500; color: var(--grey); }
-  .brief dl { display: grid; gap: 18px; margin-top: 10px; }
-  .brief dt { font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
-  .brief dd { margin-top: 2px; font-size: 17.5px; line-height: 1.55; color: #33363C; max-width: 60ch; }
-  .facts { display: grid; gap: 16px; align-content: start; padding: 20px 22px; background: var(--slip); border-radius: var(--r-paper); }
-  .facts dt { font-size: var(--t-small); color: var(--grey); }
-  .facts dd { margin-top: 2px; font-size: 15.5px; line-height: 1.5; }
-  .facts dd.mono { font: 400 13px/1.75 var(--mono); color: #33363C; }
-  @media (max-width: 1023px) { .dossier { grid-template-columns: 1fr; } }
-  .cs-exhibit { padding-block: clamp(56px, 6vw, 96px); }
-  .cs-exhibit__grid { align-items: center; row-gap: 32px; }
-  .cs-exhibit__art { grid-column: 1 / span 7; }
-  .cs-exhibit__flow { grid-column: 9 / -1; }
-  @media (max-width: 1023px) { .cs-exhibit__art, .cs-exhibit__flow { grid-column: 1 / -1; } .cs-exhibit__flow { max-width: 520px; } }
-  .body { padding-block: clamp(56px, 6vw, 96px) clamp(64px, 7vw, 112px); row-gap: 48px; align-items: start; }
-  .read { grid-column: 1 / span 7; font-size: 18px; line-height: 1.6; }
-  .read h2 { margin-bottom: 12px; }
-  .body__side { grid-column: 9 / -1; display: grid; gap: 32px; align-content: start; }
-  .side__t { font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 8px; }
-  .side__sec ul { list-style: none; }
-  .side__sec li { font-size: 15.5px; line-height: 1.55; color: #33363C; padding: 9px 0; border-top: 1px dashed var(--rule); }
-  .read p, .read ul { max-width: 64ch; }
-  .read ul { list-style: none; }
-  .read li { position: relative; padding-left: 22px; }
-  .read li + li { margin-top: 12px; }
-  .read li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--carbon); }
-  .nc { position: relative; margin-top: 8px; background: #FFF; border-radius: var(--r-paper); padding: 22px 22px 18px; box-shadow: var(--paper-box-shadow); transform: rotate(1deg); }
-  .nc::before { content: ""; position: absolute; top: -10px; left: 50%; width: 64px; height: 20px; margin-left: -32px; background: rgb(201 210 238 / .85); transform: rotate(-2deg); }
-  .nc__title { font-weight: 700; font-size: 17px; }
-  .nc ul { list-style: none; margin-top: 8px; }
-  .nc li { font-size: var(--t-small); line-height: 1.5; color: var(--grey); padding: 8px 0; border-top: 1px dashed var(--rule); }
-  @media (max-width: 1023px) { .read, .body__side { grid-column: 1 / -1; } .nc { transform: none; } }
+  <TabBar mode="site" current="work" slot="footer" />
+  <SiteFooter slot="footer" />
+</Noir>
 
-  .nextcase { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: clamp(72px, 7vw, 112px); }
-  .nextcase__link { display: grid; gap: 2px; flex: 1 1 420px; max-width: 640px; padding: 22px 26px; background: var(--slip); border-radius: var(--r-paper); border-top: 2px dashed #B6B8BF; text-decoration: none; color: var(--ink); transition: transform var(--d-ui) var(--ease-out); }
-  .nextcase__link:active { transform: scale(.99); transition-duration: 160ms; }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .nextcase__link:hover { transform: translateY(-2px); } }
-  .nextcase__k, .nextcase__meta { font-size: var(--t-small); color: var(--grey); }
-  .nextcase__title { font-size: var(--t-h2); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
-</style>
+<script>
+  import '../../scripts/noir-shell.ts';
+</script>

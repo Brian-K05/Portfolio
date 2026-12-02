@@ -344,7 +344,7 @@
   .tool__mono { display: none; }
   .js .tool__btn:not(:has(.ico)) .tool__name { font: 600 .875rem/1.25 var(--sans); }
   /* Contact: the footer doesn't repeat the actions above it (only the General CV is new there) */
-  .foot__links li:not(:last-child) { display: none; }
+  .is-home .foot__links li:not(:last-child) { display: none; }
 }
 @media (max-width: 699px) {
   .act:nth-child(5) { grid-column: 1 / -1; }

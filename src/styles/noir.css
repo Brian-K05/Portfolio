@@ -442,3 +442,4 @@ html:not(.js) .ex__light--0 { opacity: 1; }
 .foot__links a { display: inline-block; padding: 10px 0; color: var(--ivory); }
 .foot__note { margin-top: 10px; font-size: .875rem; color: var(--mist); max-width: 60em; }
 .ex__lede a, .about__creds a, .foot__note a { color: var(--ivory); text-decoration-color: rgb(227 154 76 / .7); white-space: nowrap; }
+.foot__note a { display: inline-block; padding-block: 3px; }

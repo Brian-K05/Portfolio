@@ -1,0 +1,22 @@
+---
+/**
+ * Floating tab bar (phones, and touch tablets): Home, Work, Skills, Contact (MOBILE-DEC-002).
+ * mode "home": in-page anchors, the current section tracked by noir.ts. mode "site": links to the pages, current page marked.
+ */
+import { House, BriefcaseBusiness, Layers, Mail } from 'lucide-static';
+import { u } from '../../lib/url';
+interface Props { mode: 'home' | 'site'; current?: 'home' | 'work' | 'skills' | 'contact' }
+const { mode, current } = Astro.props;
+const ico = (svg: string) => svg.replace('<svg', '<svg aria-hidden="true" focusable="false"');
+const tabs: [string, string, string, string, string][] = [
+  ['home', '#main', u('/'), 'Home', House], ['work', '#work', u('/work/'), 'Work', BriefcaseBusiness],
+  ['skills', '#caps', u('/#caps'), 'Skills', Layers], ['contact', '#contact', u('/contact/'), 'Contact', Mail]
+];
+const at = tabs.findIndex(([k]) => k === current);
+---
+<nav class="tabbar" data-tabbar aria-label="Sections">
+  <span class:list={['tabbar__ind', mode === 'site' && at >= 0 && 'is-on']} data-tab-ind aria-hidden="true" style={mode === 'site' && at >= 0 ? `transform: translateX(${at * 100}%)` : undefined}></span>
+  {tabs.map(([k, anchor, page, label, svg]) => (
+    <a href={mode === 'home' ? anchor : page} data-tab={k} aria-current={mode === 'site' && k === current ? 'page' : undefined}><span class="tabbar__i" set:html={ico(svg)} /><span>{label}</span></a>
+  ))}
+</nav>

@@ -1,10 +1,17 @@
 ---
-import Base from '../layouts/Base.astro';
-import TimeCard from '../components/TimeCard.astro';
-import Doors from '../components/Doors.astro';
+/**
+ * About (Cinematic Noir, PORTFOLIO-007 Gate E): an editorial page under the lamp. The approved portrait (the founder appears
+ * in Hero and About only), the lede and the CV; the path down a lit line; house rules; education, certificates and webinars.
+ * Copy restates the PORTFOLIO-006 page and work.ts word for word (gateE/oracle.json).
+ */
+import Noir from '../layouts/Noir.astro';
+import SiteNav from '../components/noir/SiteNav.astro';
+import SiteFooter from '../components/noir/SiteFooter.astro';
+import TabBar from '../components/noir/TabBar.astro';
+import Doors from '../components/noir/Doors.astro';
 import { u } from '../lib/url';
-import { person } from '../data/work';
-
+import { person, path } from '../data/work';
+const img = (f: string) => u('/p7/' + f);
 const rules = [
   { t: 'Start from how the business already works.', p: 'AC Shop of Flowers takes orders on Messenger, so the desk keeps Messenger as the channel and adds stock, schedule and payment review around it.' },
   { t: 'Automate the routine, keep a person in the loop.', p: 'At Machica, email, SMS and spreadsheet automation took over routine office updates. At AC Shop, the agent hands the conversation to staff when needed.' },
@@ -20,71 +27,68 @@ const webinars = [
   'Digital Defense and No-Code Dev, participation',
   'DIGITS General Assembly: Emerging Digital Technologies (2022)'
 ];
+const creds: [string, string][] = [
+  ['BSIT, Leyte Normal University', '2022 to June 2026. Competence in Practicum Award.'],
+  ['TESDA Computer Systems Servicing NC II', 'National certificate'],
+  ['Machica Firm internship', 'Completion certificate, 486 hours']
+];
 ---
-<Base
+<Noir
   title="About Brian Kyle Salor, Software Developer in Taguig"
   description="Software developer, BSIT Leyte Normal University (2026). Sole developer of a live flower-shop system; internship at Machica Firm; contract at Apexed."
-  current="about"
   image="/og/about.png"
 >
-  <section class="wrap ab-head">
-    <h1 class="t-display">Software developer, based in Taguig.</h1>
-    <p class="t-lede">I build the backend and integrations a small business runs on: data models, APIs, Messenger and email or SMS automation, and AI agents that answer from the business's own information. Since October 2026 I have run a live point-of-sale and Messenger system for a flower shop in Tacloban, as its sole developer.</p>
-    <p class="ab-acts"><a class="btn" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a><a class="btn btn--line" href={u('/work/')}>See the work</a></p>
-    <p class="t-small ab-now">Now: supporting the live AC Shop of Flowers system, open to full-time, hybrid, onsite and remote roles, and taking small integration and automation projects.</p>
-  </section>
-
-  <section class="on-slip card-sec" aria-labelledby="path-title">
-    <div class="wrap">
-      <h2 id="path-title" class="t-h2">The path so far.</h2>
-      <p class="t-lede card-sec__p">Most of it happened in 2026, alongside my final semester.</p>
-      <TimeCard detail />
+  <SiteNav slot="nav" current="about" />
+  <section class="ab-hero">
+    <figure class="ab-hero__portrait">
+      <picture>
+        <source type="image/avif" srcset={`${img('portrait-bust-420.avif')} 420w, ${img('portrait-bust-640.avif')} 640w`} sizes="(min-width: 900px) 38vw, 86vw" />
+        <img src={img('portrait-bust-640.webp')} srcset={`${img('portrait-bust-420.webp')} 420w, ${img('portrait-bust-640.webp')} 640w`} sizes="(min-width: 900px) 38vw, 86vw"
+          alt="Brian Kyle Salor, head and shoulders, in a cream barong" width="640" height="678" fetchpriority="high" />
+      </picture>
+    </figure>
+    <div class="ab-hero__text">
+      <h1>Software developer, based in Taguig.</h1>
+      <p class="pg-lede" data-lede>I build the backend and integrations a small business runs on: data models, APIs, Messenger and email or SMS automation, and AI agents that answer from the business's own information. Since October 2026 I have run a live point-of-sale and Messenger system for a flower shop in Tacloban, as its sole developer.</p>
+      <p class="ab-hero__acts"><a class="btn btn--amber" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a><a class="btn btn--glass" href={u('/work/')}>See the work</a></p>
+      <p class="ab-hero__now" data-now>Now: supporting the live AC Shop of Flowers system, open to full-time, hybrid, onsite and remote roles, and taking small integration and automation projects.</p>
     </div>
   </section>
 
-  <section class="wrap rules" aria-labelledby="rules-title">
-    <div><h2 id="rules-title" class="t-h2">House rules.</h2><p class="t-lede rules__p">How I work, each with the project it comes from.</p></div>
-    <dl>{rules.map((r) => <div><dt>{r.t}</dt><dd>{r.p}</dd></div>)}</dl>
+  <section class="pg-sec ab-path" aria-labelledby="path-h">
+    <h2 id="path-h">The path so far.</h2>
+    <p class="pg-sub">Most of it happened in 2026, alongside my final semester.</p>
+    <ol class="timeline" data-path data-rv>
+      {path.map((p) => (
+        <li class:list={['timeline__item', (p as { now?: boolean }).now && 'is-now']}>
+          <span class="timeline__when" data-when>{p.when.replace('present', 'now')}</span>
+          <span class="timeline__title" data-title>{p.title}</span>
+          <span class="timeline__note" data-note>{p.note}</span>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <section class="on-slip creds-sec" aria-labelledby="edu-title">
-    <div class="wrap">
-      <h2 id="edu-title" class="t-h2">Education and certificates.</h2>
-      <ul class="creds">
-        <li><span class="creds__t">BSIT, Leyte Normal University</span><span class="creds__d">2022 to June 2026. Competence in Practicum Award.</span></li>
-        <li><span class="creds__t">TESDA Computer Systems Servicing NC II</span><span class="creds__d">National certificate</span></li>
-        <li><span class="creds__t">Machica Firm internship</span><span class="creds__d">Completion certificate, 486 hours</span></li>
-      </ul>
-      <details class="more-w"><summary>Webinars and orientations ({webinars.length})</summary><ul>{webinars.map((w) => <li>{w}</li>)}</ul></details>
-    </div>
+  <section class="pg-sec ab-rules" aria-labelledby="rules-h">
+    <div class="ab-rules__head"><h2 id="rules-h">House rules.</h2><p class="pg-sub">How I work, each with the project it comes from.</p></div>
+    <dl data-rules>{rules.map((r) => <div><dt>{r.t}</dt><dd>{r.p}</dd></div>)}</dl>
+  </section>
+
+  <section class="pg-sec ab-creds" aria-labelledby="edu-h">
+    <h2 id="edu-h">Education and certificates.</h2>
+    <ul class="creds" data-creds>{creds.map(([t, d]) => <li><span class="creds__t">{t}</span><span class="creds__d">{d}</span></li>)}</ul>
+    <details class="webinars" data-webinars><summary>Webinars and orientations ({webinars.length})</summary><ul>{webinars.map((w) => <li>{w}</li>)}</ul></details>
   </section>
 
   <Doors heading="Want to talk?" doors={[
     { k: "You're hiring", t: 'The CV has the dates and the stack on one page', a: 'Download CV (PDF)', href: u('/' + person.cv), download: true },
     { k: 'Anything else', t: 'Use the form or write to me directly', a: 'Write to me', href: u('/contact/') }
   ]} />
-</Base>
 
-<style>
-  .ab-head { padding-block: clamp(56px, 8vw, 128px) clamp(48px, 6vw, 88px); text-align: center; }
-  .ab-head h1 { max-width: 16ch; margin-inline: auto; }
-  .ab-head .t-lede { max-width: 40em; margin: 24px auto 0; color: #33363C; }
-  .ab-acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .ab-now { max-width: 44em; margin: 18px auto 0; }
-  .card-sec { padding-block: clamp(56px, 6vw, 96px); }
-  .card-sec__p { margin: 12px 0 28px; color: #33363C; }
-  .rules { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; padding-block: clamp(56px, 6vw, 96px); }
-  .rules__p { margin-top: 14px; color: #33363C; }
-  .rules dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
-  .rules dt { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
-  .rules dd { margin-top: 6px; font-size: 16px; color: #33363C; max-width: 42ch; }
-  .creds-sec { padding-block: clamp(48px, 5vw, 80px); }
-  .creds { list-style: none; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .creds__t { display: block; font-weight: 700; font-size: 17px; }
-  .creds__d { font-size: var(--t-small); color: var(--grey); }
-  .more-w { margin-top: 24px; }
-  .more-w summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--carbon); width: fit-content; }
-  .more-w ul { list-style: none; margin-top: 6px; }
-  .more-w li { font-size: var(--t-small); color: var(--grey); padding: 6px 0; }
-  @media (max-width: 899px) { .rules, .rules dl, .creds { grid-template-columns: 1fr; } }
-</style>
+  <TabBar mode="site" slot="footer" />
+  <SiteFooter slot="footer" />
+</Noir>
+
+<script>
+  import '../scripts/noir-shell.ts';
+</script>

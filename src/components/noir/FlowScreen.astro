@@ -1,0 +1,48 @@
+---
+/**
+ * The AC Shop of Flowers order flow as live HTML (labelled illustration, sample data; steps.ts restates cases.ts).
+ * Used on the homepage monitor (camera push) and, flat, on the AC Shop case page (steps mode: one stage and its messages).
+ */
+import { steps, chat } from '../../data/steps';
+interface Props { headingLevel?: 'h2' | 'h3'; steps_mode?: boolean; titleId?: string }
+const { headingLevel = 'h2', steps_mode = false, titleId = 'sys-h' } = Astro.props;
+const H = headingLevel;
+const D = headingLevel === 'h2' ? 'h3' : 'h4';
+const nodeShort = ['Message', 'Catalog', 'Order', 'Payment QR', 'Approval', 'Receipt'];
+---
+<div class:list={['screen', steps_mode && 'screen--steps']} data-screen>
+  <div class="screen__bar">
+    <H id={titleId} class="screen__title">One order through AC Shop of Flowers</H>
+    <span class="screen__label">Illustration, sample data</span>
+  </div>
+  <ol class="flow">
+    {steps.map((s, i) => (
+      <li><button class="node" type="button" data-node={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="node-detail">
+        <span class="node__n">{i + 1}</span><span class="node__k">{nodeShort[i]}</span><span class="node__t">{s.title}</span>
+      </button></li>
+    ))}
+  </ol>
+  <div class="rail" aria-hidden="true"><i class="rail__fill" data-rail></i><i class="rail__packet" data-packet></i></div>
+  <div class="screen__body">
+    <div class="chat">
+      <p class="chat__top">Messenger, sample conversation</p>
+      {chat.map((m) => (
+        <p class={`bub bub--${m.from}`} data-bubble={m.s}>
+          <span>{m.t}</span>{m.qr && <i class="bub__qr" aria-hidden="true"></i>}{m.rc && <i class="bub__rc" aria-hidden="true"></i>}
+        </p>
+      ))}
+    </div>
+    <div class="detail" id="node-detail" data-node-detail>
+      {steps.map((s, i) => (
+        <div class:list={['detail__item', i === 0 && 'is-sel']} data-detail-item={i}>
+          <p class="detail__k">Step {i + 1} of {steps.length}</p>
+          <D>{s.title}</D>
+          <p class="detail__plain">{s.plain}</p>
+          <p class="detail__tech">{s.tech}</p>
+        </div>
+      ))}
+      <p class="detail__hint">Choose any step to read what happens there.</p>
+    </div>
+  </div>
+  <div class="screen__glass" aria-hidden="true"></div>
+</div>

@@ -1,0 +1,22 @@
+---
+/** Noir site header for the interior pages: the four pages (current one marked), the CV, and the phone menu (Home first). */
+import { u } from '../../lib/url';
+import { person } from '../../data/work';
+interface Props { current?: 'work' | 'about' | 'wwm' | 'contact' }
+const { current } = Astro.props;
+const links: [string, string, string][] = [['work', '/work/', 'Work'], ['about', '/about/', 'About'], ['wwm', '/work-with-me/', 'Work with me'], ['contact', '/contact/', 'Contact']];
+---
+<header class="nav site-nav">
+  <a class="nav__name" href={u('/')}>Brian Kyle Salor</a>
+  <nav class="nav__links" aria-label="Main">
+    {links.map(([k, h, t]) => <a href={u(h)} aria-current={current === k ? 'page' : undefined}>{t}</a>)}
+  </nav>
+  <a class="nav__cv" href={u('/' + person.cv)} download>Download CV</a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="phone-menu" data-menu-button>Menu</button>
+  <div class="menu" id="phone-menu" data-menu hidden>
+    <nav aria-label="Main, phone">
+      <a href={u('/')}>Home</a>
+      {links.map(([k, h, t]) => <a href={u(h)} aria-current={current === k ? 'page' : undefined}>{t}</a>)}
+    </nav>
+  </div>
+</header>

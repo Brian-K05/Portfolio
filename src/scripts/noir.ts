@@ -5,6 +5,8 @@
  * - System flow: six step buttons; a chosen step shows its plain and technical lines.
  * - Camera push (html.cine only): GSAP + ScrollTrigger, loaded after first paint, never on phones or with reduced motion.
  */
+import { setIntent } from './noir-shell';
+
 type How = 'pointer' | 'key' | 'init' | 'scroll';
 interface Cam { measure(): void; apply(t: number): void; reset(): void; last(): number }
 
@@ -183,55 +185,8 @@ if (motionOK && canObserve) {
   $$('[data-rv]').forEach((el) => rv.observe(el));
 }
 
-/* ---------- Phone menu (disclosure: button, Escape, outside click; links close it) ---------- */
-const menuBtn = $('[data-menu-button]');
-const menu = $('[data-menu]');
-const setMenu = (open: boolean, refocus = false) => {
-  menuBtn.setAttribute('aria-expanded', String(open));
-  menu.hidden = !open;
-  if (!open && refocus) menuBtn.focus();
-};
-menuBtn.addEventListener('click', () => setMenu(menu.hidden));
-menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false, true); });
-document.addEventListener('click', (e) => { if (!menu.hidden && !(e.target as HTMLElement).closest('[data-menu], [data-menu-button]')) setMenu(false); });
-
-/* ---------- Contact form: the live /contact/ logic (intent sets subject and field, validation on blur and send, "Sending…") ---------- */
+/* Phone menu, contact form, keyboard and focus handling: shared with the interior pages (noir-shell.ts). */
 const form = $<HTMLFormElement>('[data-form]');
-const subject = $<HTMLInputElement>('[data-subject]', form);
-const setSubject = () => {
-  const v = (form.querySelector('input[name="intent"]:checked') as HTMLInputElement).value;
-  subject.value = v === 'Project' ? 'Project enquiry (portfolio)' : 'Hiring enquiry (portfolio)';
-};
-form.addEventListener('change', setSubject);
-const setIntent = (v: string) => { (form.querySelector(`input[value="${v}"]`) as HTMLInputElement).checked = true; setSubject(); };
-if (new URLSearchParams(location.search).get('intent') === 'project') setIntent('Project'); else setSubject();
-const checks: [string, (el: HTMLInputElement) => boolean][] = [
-  ['f-name', (el) => el.value.trim().length > 0],
-  ['f-email', (el) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())],
-  ['f-msg', (el) => el.value.trim().length > 0]
-];
-const validate = (id: string, ok: (el: HTMLInputElement) => boolean) => {
-  const el = document.getElementById(id) as HTMLInputElement;
-  const valid = ok(el);
-  el.setAttribute('aria-invalid', String(!valid));
-  document.getElementById(id.replace('f-', 'e-'))!.hidden = valid;
-  return valid;
-};
-checks.forEach(([id, ok]) => {
-  const el = document.getElementById(id)!;
-  el.addEventListener('blur', () => validate(id, ok));
-  /* Clear a shown error as soon as the field becomes valid while typing. Clearing it only on blur moved the form up
-     under the pointer between mousedown and mouseup on "Send note", so that click was lost (bug also on /contact/). */
-  el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') validate(id, ok); });
-});
-const send = $<HTMLButtonElement>('button[type="submit"]', form);
-addEventListener('pageshow', (ev) => { if (ev.persisted) { send.textContent = 'Send note'; send.disabled = false; } });
-form.addEventListener('submit', (e) => {
-  const first = checks.map(([id, ok]) => validate(id, ok)).indexOf(false);
-  if (first > -1) { e.preventDefault(); document.getElementById(checks[first][0])!.focus(); return; }
-  send.textContent = 'Sending…'; send.disabled = true; // Formsubmit can be slow: show progress, block a duplicate send
-});
 
 /* =====================================================================================================
    Compact presentation ("Lit app": phones and tablets under 1200px). MOBILE-DEC-001..006.
@@ -381,22 +336,6 @@ tabLinks.forEach((a) => a.addEventListener('click', (e) => {
   if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
 }));
-/* 2.4.11: browsers don't always honour scroll-padding when focus lands on a control that is already partly visible,
-   so a focused control that would sit under the floating bar is lifted just above it (instant: keyboard moves are instant). */
-const tabbar = $('[data-tabbar]');
-document.addEventListener('focusin', (e) => {
-  const el = e.target as HTMLElement;
-  if (!el || tabbar.contains(el) || !tabbar.getClientRects().length || getComputedStyle(tabbar).visibility === 'hidden' || el.closest('dialog')) return;
-  requestAnimationFrame(() => { // after the browser's own focus scroll
-    const r = el.getBoundingClientRect(), t = tabbar.getBoundingClientRect();
-    if (r.bottom > t.top - 8 && r.top < t.bottom) scrollBy({ top: r.bottom - (t.top - 16), behavior: 'instant' as ScrollBehavior });
-  });
-});
-
-/* The virtual keyboard: the bar steps aside while a text field has focus, so it never covers what is being typed. */
-const typingField = (el: Element | null) => !!el && (el as HTMLElement).matches?.('input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]), textarea');
-document.addEventListener('focusin', (e) => { if (typingField(e.target as Element)) root.classList.add('typing'); });
-document.addEventListener('focusout', () => setTimeout(() => { if (!typingField(document.activeElement)) root.classList.remove('typing'); }, 60));
 
 /* Contact: quick actions first; "Write a note" opens the existing form in a sheet (modal <dialog>, #write in history). */
 const sheet = $<HTMLDialogElement>('[data-sheet]');

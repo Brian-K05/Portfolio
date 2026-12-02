@@ -8,9 +8,13 @@
  */
 import Noir from '../layouts/Noir.astro';
 import Icon from '../components/noir/Icon.astro';
+import FlowScreen from '../components/noir/FlowScreen.astro';
+import Art from '../components/noir/Art.astro';
+import TabBar from '../components/noir/TabBar.astro';
+import SiteFooter from '../components/noir/SiteFooter.astro';
 import IconSprite from '../components/noir/IconSprite.astro';
 import camera from '../scripts/noir-camera.js?raw';
-import { House, BriefcaseBusiness, Layers, Mail, X, PenLine, FileDown, UserRound, ExternalLink } from 'lucide-static';
+import { Mail, X, PenLine, FileDown, UserRound, ExternalLink } from 'lucide-static';
 import { iconFill } from '../components/noir/icons';
 import { siGithub } from 'simple-icons';
 import { u } from '../lib/url';
@@ -70,6 +74,7 @@ const iconsShown: Record<string, number> = { ai: 6, web: 6, data: 5, mobile: 4, 
   title="Brian Kyle Salor, Software Developer: backend, integrations and AI agents"
   description="Software developer in Taguig, Philippines: backend, integrations and AI automation, including a live point of sale and Messenger agent for a flower shop."
   jsonLd={jsonLd}
+  scene
 >
   <header class="nav" slot="nav">
     <a class="nav__name" href={u('/')}>Brian Kyle Salor</a>
@@ -127,42 +132,7 @@ const iconsShown: Record<string, number> = { ai: 6, web: 6, data: 5, mobile: 4, 
           </picture>
         </div>
         <div class="stage__glow" data-glow aria-hidden="true"></div>
-        <div class="screen" data-screen>
-          <div class="screen__bar">
-            <h2 id="sys-h" class="screen__title">One order through AC Shop of Flowers</h2>
-            <span class="screen__label">Illustration, sample data</span>
-          </div>
-          <ol class="flow">
-            {steps.map((s, i) => (
-              <li><button class="node" type="button" data-node={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="node-detail">
-                <span class="node__n">{i + 1}</span><span class="node__k">{nodeShort[i]}</span><span class="node__t">{s.title}</span>
-              </button></li>
-            ))}
-          </ol>
-          <div class="rail" aria-hidden="true"><i class="rail__fill" data-rail></i><i class="rail__packet" data-packet></i></div>
-          <div class="screen__body">
-            <div class="chat">
-              <p class="chat__top">Messenger, sample conversation</p>
-              {chat.map((m) => (
-                <p class={`bub bub--${m.from}`} data-bubble={m.s}>
-                  <span>{m.t}</span>{m.qr && <i class="bub__qr" aria-hidden="true"></i>}{m.rc && <i class="bub__rc" aria-hidden="true"></i>}
-                </p>
-              ))}
-            </div>
-            <div class="detail" id="node-detail" data-node-detail>
-              {steps.map((s, i) => (
-                <div class:list={['detail__item', i === 0 && 'is-sel']} data-detail-item={i}>
-                  <p class="detail__k">Step {i + 1} of {steps.length}</p>
-                  <h3>{s.title}</h3>
-                  <p class="detail__plain">{s.plain}</p>
-                  <p class="detail__tech">{s.tech}</p>
-                </div>
-              ))}
-              <p class="detail__hint">Choose any step to read what happens there.</p>
-            </div>
-          </div>
-          <div class="screen__glass" aria-hidden="true"></div>
-        </div>
+        <FlowScreen />
         <div class="stage__shade" data-shade aria-hidden="true"></div>
         <div class="stage__vignette" aria-hidden="true"></div>
       </div>
@@ -244,51 +214,7 @@ const iconsShown: Record<string, number> = { ai: 6, web: 6, data: 5, mobile: 4, 
       <div class="ex__panels" data-ex-rail>
         {projects.map((p, i) => (
           <div class:list={['ex__panel', i === 0 && 'is-active']} id={`ex-panel-${p.key}`} data-project-panel>
-            <figure class="ex__art">
-              {p.key === 'ac-shop' && (
-                <div class="art art-ac">
-                  <p class="sr-only">Illustration with sample data: on the staff desk, a payment proof waits for approval; in Messenger, the customer receives a receipt image with the card message on it.</p>
-                  <div class="art-ac__desk" aria-hidden="true">
-                    <p class="art__k">Staff desk: payment review</p>
-                    <p class="art-ac__row"><span>Order</span><b>Sample 0217</b></p>
-                    <p class="art-ac__row"><span>Fulfilment</span><b>Pickup, Saturday</b></p>
-                    <p class="art-ac__row"><span>Card</span><b>“Happy birthday, Ma”</b></p>
-                    <p class="art-ac__proof"><span>Payment proof</span><i></i></p>
-                    <p class="art-ac__acts"><span class="is-ok">Approve</span><span>Reject</span></p>
-                  </div>
-                  <div class="art-ac__msg" aria-hidden="true">
-                    <p class="art-ac__top"><i>AC</i><span>AC Shop of Flowers<small>Messenger</small></span></p>
-                    <p class="art-ac__bub">Payment confirmed. Here is your receipt.</p>
-                    <div class="art-ac__rcpt">
-                      <b>AC Shop of Flowers</b><span>Receipt</span>
-                      <p>Red roses bouquet</p><p>Pickup, Saturday</p><p class="art-ac__card">“Happy birthday, Ma”</p>
-                      <em>Paid</em>
-                    </div>
-                  </div>
-                </div>
-              )}
-              {p.key === 'machica' && (
-                <div class="art art-mx">
-                  <p class="sr-only">Illustration with sample data: when staff update an insurance record, the system sends an email and an SMS about the change and adds it to a spreadsheet report.</p>
-                  <div class="art-mx__rec" aria-hidden="true">
-                    <p class="art__k">Insurance record</p>
-                    <dl><div><dt>Record</dt><dd>Sample 0142</dd></div><div><dt>Client</dt><dd>Sample client</dd></div><div><dt>Status</dt><dd class="is-chg">Updated</dd></div></dl>
-                    <p class="art-mx__by">Saved by staff</p>
-                  </div>
-                  <svg class="art-mx__lines" viewBox="0 0 56 190" aria-hidden="true"><path d="M0 95 C 30 95, 26 30, 56 30 M0 95 H56 M0 95 C 30 95, 26 160, 56 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" /></svg>
-                  <div class="art-mx__out" aria-hidden="true">
-                    <div class="art-mx__mail"><p><span>To</span>sample@example.com</p><p><span>Subject</span>Record 0142 updated</p><p class="art-mx__body">Record 0142 changed status to Updated.</p></div>
-                    <p class="art-mx__sms"><span>SMS</span>Record 0142: status Updated.</p>
-                    <table class="art-mx__sheet"><thead><tr><th>Record</th><th>Status</th><th>Changed</th></tr></thead>
-                      <tbody><tr><td>0141</td><td>Active</td><td>May 09</td></tr><tr class="is-new"><td>0142</td><td>Updated</td><td>May 12</td></tr></tbody></table>
-                  </div>
-                </div>
-              )}
-              {p.key === 'deskflow' && desk.shot && (
-                <img src={u(desk.shot.src)} alt={desk.shot.alt} width="1440" height="900" loading="lazy" decoding="async" />
-              )}
-              <figcaption class="ex__label">{p.label}</figcaption>
-            </figure>
+            <Art slug={p.key} />
             <div class="ex__cap">
               <div>
                 <h3>{p.title}</h3>
@@ -426,23 +352,8 @@ const iconsShown: Record<string, number> = { ai: 6, web: 6, data: 5, mobile: 4, 
     </div>
   </section>
 
-  <nav class="tabbar" data-tabbar aria-label="Sections" slot="footer">
-    <span class="tabbar__ind" data-tab-ind aria-hidden="true"></span>
-    <a href="#main" data-tab="home"><span class="tabbar__i" set:html={ico(House)} /><span>Home</span></a>
-    <a href="#work" data-tab="work"><span class="tabbar__i" set:html={ico(BriefcaseBusiness)} /><span>Work</span></a>
-    <a href="#caps" data-tab="skills"><span class="tabbar__i" set:html={ico(Layers)} /><span>Skills</span></a>
-    <a href="#contact" data-tab="contact"><span class="tabbar__i" set:html={ico(Mail)} /><span>Contact</span></a>
-  </nav>
-  <footer class="foot" slot="footer">
-    <ul class="foot__links">
-      <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
-      <li><a href={person.linkedin} rel="me">LinkedIn</a></li>
-      <li><a href={person.onlinejobs} rel="me">OnlineJobs</a></li>
-      <li><a href={person.github} rel="me">GitHub</a></li>
-      <li><a href={u('/' + person.cvGeneral)} download>General CV, for roles outside IT</a></li>
-    </ul>
-    <p class="foot__note">© 2026 {person.name}, {person.location}. The workspace scene is digital artwork; private projects appear as labelled illustrations. <a href={person.repo}>Source on GitHub</a></p>
-  </footer>
+  <TabBar mode="home" slot="footer" />
+  <SiteFooter slot="footer" />
 </Noir>
 
 <script>

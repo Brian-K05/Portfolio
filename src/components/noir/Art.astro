@@ -1,0 +1,101 @@
+---
+/**
+ * Project exhibits (Noir). Private work is a labelled illustration (sample data where shown); public builds are real
+ * screenshots from local runs. Every depicted step restates src/data/cases.ts (the same facts as the PORTFOLIO-006 exhibits).
+ */
+import { u } from '../../lib/url';
+import { builds } from '../../data/cases';
+interface Props { slug: string; eager?: boolean }
+const { slug, eager = false } = Astro.props;
+const desk = builds.find((b) => b.name === 'DeskFlow')!;
+const label: Record<string, string> = {
+  'ac-shop': 'Illustration, sample data', machica: 'Illustration, sample data', apexed: 'Illustration, sample data',
+  'towards-safety': 'Illustration, sample data', csjs: 'Illustration, sample data', sign2text: 'Concept illustration',
+  'public-builds': 'Real screenshots from local runs, demo data', deskflow: 'Real screenshot, local run with demo data'
+};
+---
+<figure class:list={['ex__art', `ex__art--${slug}`]}>
+  {slug === 'ac-shop' && (
+    <div class="art art-ac">
+      <p class="sr-only">Illustration with sample data: on the staff desk, a payment proof waits for approval; in Messenger, the customer receives a receipt image with the card message on it.</p>
+      <div class="art-ac__desk" aria-hidden="true">
+        <p class="art__k">Staff desk: payment review</p>
+        <p class="art-ac__row"><span>Order</span><b>Sample 0217</b></p>
+        <p class="art-ac__row"><span>Fulfilment</span><b>Pickup, Saturday</b></p>
+        <p class="art-ac__row"><span>Card</span><b>“Happy birthday, Ma”</b></p>
+        <p class="art-ac__proof"><span>Payment proof</span><i></i></p>
+        <p class="art-ac__acts"><span class="is-ok">Approve</span><span>Reject</span></p>
+      </div>
+      <div class="art-ac__msg" aria-hidden="true">
+        <p class="art-ac__top"><i>AC</i><span>AC Shop of Flowers<small>Messenger</small></span></p>
+        <p class="art-ac__bub">Payment confirmed. Here is your receipt.</p>
+        <div class="art-ac__rcpt"><b>AC Shop of Flowers</b><span>Receipt</span><p>Red roses bouquet</p><p>Pickup, Saturday</p><p class="art-ac__card">“Happy birthday, Ma”</p><em>Paid</em></div>
+      </div>
+    </div>
+  )}
+  {slug === 'machica' && (
+    <div class="art art-mx">
+      <p class="sr-only">Illustration with sample data: when staff update an insurance record, the system sends an email and an SMS about the change and adds it to a spreadsheet report.</p>
+      <div class="art-mx__rec" aria-hidden="true">
+        <p class="art__k">Insurance record</p>
+        <dl><div><dt>Record</dt><dd>Sample 0142</dd></div><div><dt>Client</dt><dd>Sample client</dd></div><div><dt>Status</dt><dd class="is-chg">Updated</dd></div></dl>
+        <p class="art-mx__by">Saved by staff</p>
+      </div>
+      <svg class="art-mx__lines" viewBox="0 0 56 190" aria-hidden="true"><path d="M0 95 C 30 95, 26 30, 56 30 M0 95 H56 M0 95 C 30 95, 26 160, 56 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" /></svg>
+      <div class="art-mx__out" aria-hidden="true">
+        <div class="art-mx__mail"><p><span>To</span>sample@example.com</p><p><span>Subject</span>Record 0142 updated</p><p class="art-mx__body">Record 0142 changed status to Updated.</p></div>
+        <p class="art-mx__sms"><span>SMS</span>Record 0142: status Updated.</p>
+        <table class="art-mx__sheet"><thead><tr><th>Record</th><th>Status</th><th>Changed</th></tr></thead><tbody><tr><td>0141</td><td>Active</td><td>May 09</td></tr><tr class="is-new"><td>0142</td><td>Updated</td><td>May 12</td></tr></tbody></table>
+      </div>
+    </div>
+  )}
+  {slug === 'apexed' && (
+    <div class="art art-ax">
+      <p class="sr-only">Illustration with sample data: a customer asks a shop a question in Messenger; the assistant searches the shop's catalog, answers, creates the order and sends a receipt. Beside it, a Page post schedule where a failed post can be retried.</p>
+      <div class="art-ax__thread" aria-hidden="true">
+        <p class="art__k">Messenger, sample conversation</p>
+        <p class="art-ax__bub c">Do you have the denim jacket in size M?</p>
+        <p class="art-ax__note">searched the catalog</p>
+        <p class="art-ax__bub s">Yes, size M is in stock. Shall I place the order?</p>
+        <p class="art-ax__bub c">Yes, please.</p>
+        <p class="art-ax__note">order created, receipt sent</p>
+      </div>
+      <div class="art-ax__sched" aria-hidden="true">
+        <p class="art__k">Page posts</p>
+        <p class="art-ax__row"><span>Sat 10:00</span><b>New arrivals</b><em class="ok">Published</em></p>
+        <p class="art-ax__row is-fail"><span>Sun 18:00</span><b>Weekend sale</b><em>Failed <i>Retry</i></em></p>
+        <p class="art-ax__row"><span>Mon 09:00</span><b>Restock notice</b><em>Scheduled</em></p>
+      </div>
+    </div>
+  )}
+  {slug === 'towards-safety' && (
+    <div class="art art-duo" aria-hidden="true">
+      <div class="art-duo__card"><p class="art__k">Citizen app</p><b>Report sent with location</b><span class="art-duo__pin"></span></div>
+      <svg class="art-duo__arrow" viewBox="0 0 40 12"><path d="M0 6 H34 M28 1 L34 6 L28 11" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+      <div class="art-duo__card"><p class="art__k">Responder view</p><b>The incident appears and updates in real time</b></div>
+    </div>
+  )}
+  {slug === 'sign2text' && (
+    <div class="art art-s2t" aria-hidden="true">
+      <div class="art-s2t__tiles"><span>A</span><span>B</span><span class="on">C</span><span>D</span><span>E</span><span>F</span></div>
+      <svg class="art-s2t__hand" viewBox="0 0 112 84"><path d="M60 78 L42 66 L30 56 L22 46 L16 38 M60 78 L48 46 L45 30 L43 19 L42 9 M60 78 L60 44 L60 27 L60 15 L60 5 M60 78 L72 46 L75 30 L77 19 L78 10 M60 78 L82 52 L88 40 L92 32 L95 25 M42 66 L48 46 L60 44 L72 46 L82 52" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /><g fill="currentColor"><circle cx="60" cy="78" r="2.4" /><circle cx="42" cy="66" r="2.4" /><circle cx="48" cy="46" r="2.4" /><circle cx="60" cy="44" r="2.4" /><circle cx="72" cy="46" r="2.4" /><circle cx="82" cy="52" r="2.4" /><circle cx="42" cy="9" r="2.4" /><circle cx="60" cy="5" r="2.4" /><circle cx="78" cy="10" r="2.4" /><circle cx="95" cy="25" r="2.4" /><circle cx="16" cy="38" r="2.4" /></g></svg>
+    </div>
+  )}
+  {slug === 'csjs' && (
+    <div class="art art-duo" aria-hidden="true">
+      <div class="art-duo__card"><p class="art__k">Quiz, Grade 7 to 10</p><span class="art-duo__opts"><span>A</span><span class="on">B</span><span>C</span></span></div>
+      <div class="art-duo__card"><p class="art__k">Rankings</p><span class="art-duo__rank">1 Student A</span><span class="art-duo__rank">2 Student B</span><span class="art-duo__rank">3 Student C</span></div>
+    </div>
+  )}
+  {slug === 'public-builds' && (
+    <div class="art art-shots">
+      <img src={u('/work/deskflow.webp')} alt="DeskFlow staff queue, local run with demo data" width="1440" height="900" loading="lazy" decoding="async" />
+      <img src={u('/work/slotbook.webp')} alt="SlotBook booking calendar, local run with demo data" width="1440" height="900" loading="lazy" decoding="async" />
+      <img src={u('/work/paperout.webp')} alt="PaperOut job ticket, local run with demo data" width="1440" height="900" loading="lazy" decoding="async" />
+    </div>
+  )}
+  {slug === 'deskflow' && desk.shot && (
+    <img src={u(desk.shot.src)} alt={desk.shot.alt} width="1440" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  )}
+  <figcaption class="ex__label">{label[slug]}</figcaption>
+</figure>
