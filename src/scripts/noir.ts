@@ -107,14 +107,14 @@ const screenEl = $('[data-screen]');
 const rail = $('[data-rail]');
 const packet = $('[data-packet]');
 const T0 = 0.75, STEP = 0.04; // the flow lights over the last quarter: one step every 4% of the scene
-let progress = 0, railW = 0;
+let progress = 0;
 
 function onProgress(p: number) {
   progress = p;
   setLit(p < T0 ? 0 : Math.min(6, Math.floor((p - T0) / STEP + 1e-6) + 1), true);
   const k = Math.min(1, Math.max(0, (p - T0) / (STEP * 5)));
   rail.style.transform = `scaleX(${k})`;
-  packet.style.transform = `translateX(${k * railW}px)`;
+  packet.style.transform = `translateX(${k * 100}%)`;
   packet.style.opacity = k > 0 && k < 1 ? '1' : '0';
   hero.classList.toggle('is-gone', p > 0.2);
 }
@@ -142,7 +142,7 @@ async function loadCine() {
     gsap.matchMedia().add(CINE_Q, () => {
       root.classList.add('cine');
       const proxy = { t: 0 };
-      const sync = (p: number) => { cam.measure(); cam.apply(proxy.t); railW = rail.parentElement!.offsetWidth; onProgress(p); };
+      const sync = (p: number) => { cam.measure(); cam.apply(proxy.t); onProgress(p); };
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         // a refresh (resize) sweeps progress through 0 and back: ignore those updates or the chat replays its fade-in
@@ -246,7 +246,7 @@ function stageTo(i: number) {
   bubbles.forEach((b) => b.classList.toggle('is-stage', Number(b.dataset.bubble) === i + 1));
   const k = i / (nodes.length - 1);
   rail.style.transform = `scaleX(${k})`;
-  packet.style.transform = `translateX(${k * rail.parentElement!.offsetWidth}px)`;
+  packet.style.transform = `translateX(${k * 100}%)`; // the packet spans the rail: no width read, no forced layout
   packet.style.opacity = '1';
 }
 
@@ -269,7 +269,7 @@ function stepper(bar: HTMLElement, panels: HTMLElement[], label: string) {
     btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; b.classList.toggle('is-done', k < i); });
     panels.forEach((p, k) => p.classList.toggle('is-sel', k === i));
     if (h === 'pointer' && motionOK) { const p = panels[i]; p.classList.remove('is-anim'); void p.offsetWidth; p.classList.add('is-anim'); }
-    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btns[i].offsetLeft - (bar.clientWidth - btns[i].offsetWidth) / 2, behavior: h === 'pointer' && motionOK ? 'smooth' : ('instant' as ScrollBehavior) });
+    if (h !== 'init' && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btns[i].offsetLeft - (bar.clientWidth - btns[i].offsetWidth) / 2, behavior: h === 'pointer' && motionOK ? 'smooth' : ('instant' as ScrollBehavior) });
   };
   btns.forEach((b, i) => b.addEventListener('click', (e) => select(i, how(e))));
   bar.addEventListener('keydown', (e) => {
@@ -340,8 +340,7 @@ function railEnable() {
   exRail.addEventListener('scroll', onRail, { passive: true });
   exRail.addEventListener('scrollend', settle);
   ex.select(ex.index(), 'init');
-  railTo(ex.index(), false);
-  railFrame();
+  if (ex.index() !== 0) requestAnimationFrame(() => { railTo(ex.index(), false); railFrame(); }); // index 0 at scrollLeft 0 is already centred by CSS
 }
 function railDisable() {
   if (!railOn) return; railOn = false;
@@ -370,7 +369,7 @@ function tabTrack() {
   tabInd.classList.add('is-on');
 }
 addEventListener('scroll', () => { if (!tabRAF) tabRAF = requestAnimationFrame(tabTrack); }, { passive: true });
-tabTrack();
+tabRAF = requestAnimationFrame(tabTrack);
 /* Tab links: a smooth glide to the scene (instant under reduced motion), a real history entry, focus moved to the scene.
    Page-wide scroll-behavior stays off so keyboard focus scrolling is instant. */
 tabLinks.forEach((a) => a.addEventListener('click', (e) => {

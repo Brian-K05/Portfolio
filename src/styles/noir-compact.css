@@ -371,3 +371,14 @@
      they repainted (10.4% of frames > 33ms). Promoted: 4.2%. will-change only here, only on the elements that move. */
   .ex__art, .ex__cap, .ex__light, .ex__air { will-change: transform, opacity; }
 }
+
+/* ---------- Forced colours (Windows high contrast): state must survive without author colours (visual-qa, Gate D) ---------- */
+@media (forced-colors: active) {
+  .js .ex__tab::before { forced-color-adjust: none; background: CanvasText; }
+  .js .ex__tab[aria-selected="true"]::before { background: Highlight; box-shadow: none; }
+  .tabbar a[aria-current] { outline: 3px solid Highlight; outline-offset: -4px; }
+  .tabbar__ind { display: none; }
+  .cap[aria-selected="true"], .stepper--path .stepper__b[aria-selected="true"], .node[aria-pressed="true"], .js .tool__btn[aria-expanded="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .stepper__b[aria-selected="true"] .stepper__n { border: 3px solid Highlight; }
+  .rail__fill, .rail__packet::before { forced-color-adjust: none; background: Highlight; box-shadow: none; }
+}

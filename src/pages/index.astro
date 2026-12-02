@@ -1,15 +1,24 @@
 ---
-import Layout from '../layouts/Base.astro';
-import Receipt from '../components/Receipt.astro';
-import CarbonCopy from '../components/CarbonCopy.astro';
-import TicketCard from '../components/TicketCard.astro';
-import TimeCard from '../components/TimeCard.astro';
+/**
+ * Homepage (PORTFOLIO-007 Cinematic Noir, Gate D): the Gate C prototype accepted by the founder on desktop and on a real phone.
+ * Desktop: hero → camera push into the photographed monitor (live AC Shop flow) → capabilities → exhibition → process → about →
+ * work with me → contact. Under 1200px: the compact "Lit app" (MOBILE-DEC-001..006). Title, description and Person JSON-LD
+ * carried over from the PORTFOLIO-006 homepage (approved copy).
+ * Facts: src/data/work.ts, cases.ts, steps.ts, capabilities.ts only. Illustrations are labelled (DEC-07).
+ */
+import Noir from '../layouts/Noir.astro';
+import Icon from '../components/noir/Icon.astro';
+import IconSprite from '../components/noir/IconSprite.astro';
+import camera from '../scripts/noir-camera.js?raw';
+import { House, BriefcaseBusiness, Layers, Mail, X, PenLine, FileDown, UserRound, ExternalLink } from 'lucide-static';
+import { iconFill } from '../components/noir/icons';
+import { siGithub } from 'simple-icons';
 import { u } from '../lib/url';
-import { person, work } from '../data/work';
+import { person, work, path } from '../data/work';
+import { builds } from '../data/cases';
+import { steps, chat } from '../data/steps';
+import { groups, projectTitle } from '../data/capabilities';
 
-const featured = work.filter((w) => w.featured);
-const more = work.filter((w) => !w.featured);
-const tilt = ['-1.2deg', '.8deg', '-.5deg'];
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.role,
   url: 'https://brian-k05.github.io/Portfolio/', email: `mailto:${person.email}`,
@@ -18,145 +27,424 @@ const jsonLd = {
   knowsAbout: ['Laravel', 'Node.js', 'TypeScript', 'Next.js', 'React', 'Supabase', 'PostgreSQL', 'Qdrant', 'RAG', 'Claude API', 'Meta Messenger API', 'Kotlin'],
   sameAs: [person.github, person.linkedin, person.onlinejobs]
 };
+const ac = work.find((w) => w.slug === 'ac-shop')!;
+const mx = work.find((w) => w.slug === 'machica')!;
+const desk = builds.find((b) => b.name === 'DeskFlow')!;
+const cv = u('/' + person.cv);
+const img = (f: string) => u('/p7/' + f);
+/* The camera push only where its monitor text stays readable (>= 14px at the end): >= 1200px wide (MOBILE-DEC-006). */
+const CINE = '(min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)';
+const PHONE = '(max-width: 699px)';
+const TABLET_P = '(min-width: 700px) and (max-width: 1199px) and (orientation: portrait)';
+const nodeShort = ['Message', 'Catalog', 'Order', 'Payment QR', 'Approval', 'Receipt'];
+const chapter = ['Study', 'Internship', 'Contract', 'Independent', 'AC Shop', 'Now'];
+const ico = (svg: string) => svg.replace('<svg', '<svg aria-hidden="true" focusable="false"');
+
+const projects = [
+  { key: 'ac-shop', title: ac.title, meta: `${ac.kindLabel}, ${ac.period}`, chips: ac.status, summary: ac.summary, label: 'Illustration, sample data',
+    links: [{ label: 'Read the case study', href: u('/work/ac-shop/') }] },
+  { key: 'machica', title: mx.title, meta: `${mx.kindLabel}, ${mx.period}`, chips: mx.status, summary: mx.summary, label: 'Illustration, sample data',
+    links: [{ label: 'Read the case study', href: u('/work/machica/') }] },
+  { key: 'deskflow', title: desk.name, meta: 'Public build, 2026', chips: ['Live demo', 'Source on GitHub'], summary: desk.what, label: 'Real screenshot, local run with demo data',
+    links: [{ label: 'Open the live demo', href: desk.live!, note: 'It can take a minute to wake.' }, { label: 'Read the source', href: desk.source }] }
+];
+const next = 'https://brian-k05.github.io/Portfolio/contact/?sent=1'; // the live thank-you page (same as /contact/)
+
+/* Process: each step restates one cases.ts fact (built / reliability / pieces) or the approved About rules. */
+const process = [
+  { k: 'Workflow', t: 'Start from the real workflow', p: 'The shop already took orders on Messenger, so the desk kept Messenger as the channel.', slug: 'ac-shop', art: 'chat' },
+  { k: 'Data', t: 'Model the data', p: 'Insurance records got a Supabase data model, REST APIs and authentication.', slug: 'machica', art: 'table' },
+  { k: 'Core', t: 'Build the core', p: 'A Claude agent in a Supabase Edge Function searches the shop’s catalog.', slug: 'ac-shop', art: 'agent' },
+  { k: 'Channels', t: 'Connect the channels', p: 'A changed record sends an email, an SMS and a spreadsheet update.', slug: 'machica', art: 'fanout' },
+  { k: 'Tests', t: 'Test where money moves', p: 'Playwright tests cover sign-in, orders, payments, QR routing and the agent.', slug: 'ac-shop', art: 'tests' },
+  { k: 'Handover', t: 'Ship and hand over', p: 'A written handover moved the system to fresh production projects.', slug: 'ac-shop', art: 'live' }
+] as const;
+const offers = [
+  { t: 'Customer chats that answer themselves', p: 'Messenger replies that use your own product information, with orders landing in your system for staff to check.', proof: [['AC Shop of Flowers', '/work/ac-shop/'], ['Apexed', '/work/apexed/']] },
+  { t: 'Follow-ups that send themselves', p: 'Email, SMS and spreadsheet updates that go out when a record changes, so nobody has to remember to send them.', proof: [['Machica Firm', '/work/machica/']] },
+  { t: 'One desk for the work you track by hand', p: 'Bookings, requests or records in one web app, with roles and a clear status for every item.', proof: [['DeskFlow and SlotBook', '/work/public-builds/']] }
+];
+const iconsShown: Record<string, number> = { ai: 6, web: 6, data: 5, mobile: 4, lang: 4, ship: 3 };
 ---
-<Layout
+<Noir
   title="Brian Kyle Salor, Software Developer: backend, integrations and AI agents"
   description="Software developer in Taguig, Philippines: backend, integrations and AI automation, including a live point of sale and Messenger agent for a flower shop."
   jsonLd={jsonLd}
 >
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="grid hero__grid">
-      <div class="hero__copy">
-        <h1 id="hero-title" class="t-display hero__title">I build the systems behind the counter.</h1>
-        <p class="t-lede hero__lede">I'm a software developer in Taguig. A flower shop in Tacloban runs its orders through software I wrote: a point-of-sale desk for staff and a Messenger agent for customers.</p>
-        <div class="hero__ctas">
-          <a class="btn" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a>
-          <a class="btn btn--line" href={u('/work/')}>See the work</a>
-        </div>
-        <p class="hero__facts">Live since October 2026 and used every day by the owner and staff. I'm the only developer on it.</p>
-        <p class="hero__facts">Open to full-time, hybrid, onsite and remote roles, and to project work.</p>
-      </div>
-      <div class="hero__demo"><Receipt /></div>
+  <header class="nav" slot="nav">
+    <a class="nav__name" href={u('/')}>Brian Kyle Salor</a>
+    <nav class="nav__links" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#work-with-me">Work with me</a><a href="#contact">Contact</a></nav>
+    <a class="nav__cv" href={cv} download>Download CV</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="phone-menu" data-menu-button>Menu</button>
+    <div class="menu" id="phone-menu" data-menu hidden>
+      <nav aria-label="Main, phone"><a href="#main">Home</a><a href="#work">Work</a><a href="#caps">Skills</a><a href="#process">How I build</a><a href="#about">About</a><a href="#work-with-me">Work with me</a><a href="#contact">Contact</a><a href={u('/work/')}>All projects</a></nav>
     </div>
-  </section>
+  </header>
 
-  <CarbonCopy />
-
-  <section class="section wrap" aria-labelledby="rail-title">
-    <div class="grid">
-      <h2 id="rail-title" class="t-h2 rail__title">The work, on the rail.</h2>
-      <p class="t-small rail__hint">Live client work first. Open a ticket for the full case.</p>
-    </div>
-    <div class="rail">
-      <ul class="rail__tickets">
-        {featured.map((w, i) => <li><TicketCard w={w} size={i === 0 ? 'lg' : 'md'} tilt={tilt[i]} /></li>)}
-      </ul>
-    </div>
-    <div class="more">
-      <p class="t-small">Also on the rail</p>
-      <ul class="more__list">
-        {more.map((w) => <li><TicketCard w={w} size="sm" hook={false} /></li>)}
-      </ul>
-      <a class="txt-link" href={u('/work/')}>See all work as a list</a>
-    </div>
-  </section>
-
-  <section class="section on-slip" aria-labelledby="card-title">
-    <div class="wrap grid card">
-      <div class="card__head">
-        <h2 id="card-title" class="t-h2">My time card.</h2>
-        <p class="t-lede card__p">Most of it is 2026: an internship, a part-time contract and client projects, alongside my final semester. Since October I have run a live system for a flower shop.</p>
-        <a class="txt-link" href={u('/about/')}>More about me</a>
+  <div class="scene">
+    <section class="hero" data-hero aria-labelledby="hero-h">
+      <picture class="hero__bg" aria-hidden="true">
+        <source media={PHONE} type="image/avif" srcset={`${img('m-hero-600.avif')} 600w, ${img('m-hero-980.avif')} 980w`} sizes="100vw" />
+        <source media={PHONE} type="image/webp" srcset={`${img('m-hero-600.webp')} 600w, ${img('m-hero-980.webp')} 980w`} sizes="100vw" />
+        <source media={TABLET_P} type="image/avif" srcset={img('t-hero-1400.avif')} />
+        <source media={TABLET_P} type="image/webp" srcset={img('t-hero-1400.webp')} />
+        <source type="image/avif" srcset={`${img('workspace-900.avif')} 900w, ${img('workspace-1671.avif')} 1671w`} sizes="100vw" />
+        <img src={img('workspace-1671.webp')} srcset={`${img('workspace-900.webp')} 900w, ${img('workspace-1671.webp')} 1671w`} sizes="100vw" alt="" width="1671" height="941" fetchpriority="low" decoding="async" />
+      </picture>
+      <div class="hero__scrim" data-scrim></div>
+      <div class="hero__portrait" data-portrait-wrap>
+        <picture>
+          <source media={PHONE} type="image/avif" srcset={`${img('portrait-bust-420.avif')} 420w, ${img('portrait-bust-640.avif')} 640w`} sizes="72vw" />
+          <source media={PHONE} type="image/webp" srcset={`${img('portrait-bust-420.webp')} 420w, ${img('portrait-bust-640.webp')} 640w`} sizes="72vw" />
+          <source type="image/avif" srcset={`${img('portrait-480.avif')} 480w, ${img('portrait-600.avif')} 600w, ${img('portrait-740.avif')} 740w`} sizes="(min-width: 768px) 36vw, 84vw" />
+          <img data-portrait src={img('portrait-740.webp')} srcset={`${img('portrait-480.webp')} 480w, ${img('portrait-600.webp')} 600w, ${img('portrait-740.webp')} 740w`} sizes="(min-width: 768px) 36vw, 84vw"
+            alt="Brian Kyle Salor in a cream barong, lit by warm lamplight" width="740" height="1266" fetchpriority="high" />
+        </picture>
       </div>
-      <div class="card__wrap">
-        <TimeCard />
-      </div>
-    </div>
-  </section>
-
-  <section class="section on-ink" id="note" aria-labelledby="note-title">
-    <div class="wrap grid note">
-      <div class="note__head">
-        <h2 id="note-title" class="t-h2">Leave a note at the counter.</h2>
-        <p class="t-lede note__p">Hiring for a role, or have a project in mind? Pick one and the form opens with it selected, or email me at <a href={`mailto:${person.email}`}>{person.email}</a>.</p>
-        <div class="note__ctas">
-          <a class="btn btn--paper" href={u('/' + person.cv)} download>Download CV<span class="sr-only"> (PDF)</span></a>
-        </div>
-      </div>
-      <div class="pad">
-        <p class="pad__top">Order pad</p>
-        <p class="pad__q" id="pad-q">I'm writing about</p>
-        <ul class="pad__lines" aria-labelledby="pad-q">
-          <li><a href={u('/contact/')}>A role I'm hiring for</a></li>
-          <li><a href={u('/contact/?intent=project')}>A project for my business</a></li>
+      <div class="hero__copy" data-hero-copy>
+        <p class="hero__who" data-enter style="--d:0ms">Software developer in Taguig, Philippines</p>
+        <h1 id="hero-h" class="hero__h1" data-enter style="--d:0ms">I connect the systems a business runs on.</h1>
+        <ul class="hero__roles" data-enter style="--d:110ms;--rise:10px">
+          <li>AI integration and automation</li><li>Backend and system integration</li><li>Web and mobile applications</li>
         </ul>
+        <p class="hero__fact" data-enter style="--d:190ms;--rise:8px"><b>Live since October 2026:</b> the point of sale and Messenger agent a Tacloban flower shop runs on every day. I built it alone.</p>
+        <div class="hero__ctas" data-enter style="--d:190ms;--rise:8px">
+          <a class="btn btn--amber" data-cta="cv" href={cv} download>Download CV</a>
+          <a class="btn btn--glass" data-cta="work" href="#work">See the work</a>
+        </div>
+      </div>
+      <p class="hero__cue" data-cue aria-hidden="true">Scroll into the workspace</p>
+    </section>
+
+    <section class="stage" id="system" data-stage aria-labelledby="sys-h">
+      <div class="stage__pin">
+        <div class="stage__close" aria-hidden="true"></div>
+        <div class="world" data-world aria-hidden="true">
+          <picture>
+            <source media={CINE} type="image/avif" srcset={img('workspace-1671.avif')} />
+            <source media={CINE} type="image/webp" srcset={img('workspace-1671.webp')} />
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="1671" height="941" />
+          </picture>
+        </div>
+        <div class="stage__glow" data-glow aria-hidden="true"></div>
+        <div class="screen" data-screen>
+          <div class="screen__bar">
+            <h2 id="sys-h" class="screen__title">One order through AC Shop of Flowers</h2>
+            <span class="screen__label">Illustration, sample data</span>
+          </div>
+          <ol class="flow">
+            {steps.map((s, i) => (
+              <li><button class="node" type="button" data-node={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="node-detail">
+                <span class="node__n">{i + 1}</span><span class="node__k">{nodeShort[i]}</span><span class="node__t">{s.title}</span>
+              </button></li>
+            ))}
+          </ol>
+          <div class="rail" aria-hidden="true"><i class="rail__fill" data-rail></i><i class="rail__packet" data-packet></i></div>
+          <div class="screen__body">
+            <div class="chat">
+              <p class="chat__top">Messenger, sample conversation</p>
+              {chat.map((m) => (
+                <p class={`bub bub--${m.from}`} data-bubble={m.s}>
+                  <span>{m.t}</span>{m.qr && <i class="bub__qr" aria-hidden="true"></i>}{m.rc && <i class="bub__rc" aria-hidden="true"></i>}
+                </p>
+              ))}
+            </div>
+            <div class="detail" id="node-detail" data-node-detail>
+              {steps.map((s, i) => (
+                <div class:list={['detail__item', i === 0 && 'is-sel']} data-detail-item={i}>
+                  <p class="detail__k">Step {i + 1} of {steps.length}</p>
+                  <h3>{s.title}</h3>
+                  <p class="detail__plain">{s.plain}</p>
+                  <p class="detail__tech">{s.tech}</p>
+                </div>
+              ))}
+              <p class="detail__hint">Choose any step to read what happens there.</p>
+            </div>
+          </div>
+          <div class="screen__glass" aria-hidden="true"></div>
+        </div>
+        <div class="stage__shade" data-shade aria-hidden="true"></div>
+        <div class="stage__vignette" aria-hidden="true"></div>
+      </div>
+    </section>
+    <script is:inline set:html={camera}></script>
+  </div>
+
+  <section class="caps" id="caps" aria-labelledby="caps-h">
+    <div class="caps__bg" aria-hidden="true"></div>
+    <IconSprite names={groups.flatMap((g) => g.tools.flatMap((t) => (t.icon ? [t.icon] : [])))} />
+    <div class="caps__inner">
+      <header class="caps__head">
+        <h2 id="caps-h">What I build with</h2>
+        <p>Grouped by the job, largest first. Choose a group to see the project where I used each tool.</p>
+      </header>
+      <div class="caps__tabs" data-caps data-rv>
+        {groups.map((g) => (
+          <button type="button" class={`cap cap--${g.id}`} id={`cap-tab-${g.id}`} data-cap-tab={g.id}>
+            <span class="cap__name">{g.name}</span>
+            <span class="cap__count">{g.tools.length} tools</span>
+            <span class="cap__icons" aria-hidden="true">
+              {g.tools.slice(0, iconsShown[g.id]).map((t) => (t.icon ? <Icon name={t.icon} /> : <span class="cap__txt">{t.name}</span>))}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div class="caps__panels">
+        {groups.map((g) => {
+          const used = g.tools.filter((t) => t.at.length);
+          const cvOnly = g.tools.filter((t) => !t.at.length);
+          return (
+            <div class="cap-panel" id={`cap-panel-${g.id}`} data-cap-panel data-cap-group>
+              <h3>{g.name}</h3>
+              <p>{g.line}</p>
+              <ul class="tools">
+                {used.map((t, k) => (
+                  <li data-tool>
+                    <span class="tools__name">{t.icon && <Icon name={t.icon} size={18} />}{t.name}</span>
+                    <button class="tool__btn" type="button" data-tool-btn aria-expanded="false" aria-controls={`at-${g.id}-${k}`}>
+                      {t.icon ? <Icon name={t.icon} size={28} /> : <span class="tool__mono" aria-hidden="true">{t.name.slice(0, 2)}</span>}<span class="tool__name">{t.name}</span>
+                    </button>
+                    <span class="tools__at" id={`at-${g.id}-${k}`}><span class="tools__at-k">Used at</span>{t.at.map((s) => <a href={u(`/work/${s}/`)}>{projectTitle[s]}</a>)}</span>
+                  </li>
+                ))}
+              </ul>
+              {cvOnly.length > 0 && <p class="tools__cv">Also on my CV: {cvOnly.map((t) => t.name).join(', ')}.</p>}
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>
-</Layout>
 
-<style>
-  /* Hero */
-  .hero { padding-top: clamp(24px, 4vw, 56px); padding-bottom: clamp(64px, 7vw, 112px); }
-  .hero__grid { align-items: start; row-gap: 48px; }
-  .hero__copy { grid-column: 1 / span 7; padding-top: clamp(8px, 3vw, 40px); }
-  .hero__title { max-width: 13.5ch; }
-  .hero__lede { margin-top: 26px; max-width: 34em; color: #33363C; }
-  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .hero__facts { margin-top: 18px; font-size: var(--t-small); color: var(--grey); max-width: 46ch; }
-  .hero__facts + .hero__facts { margin-top: 4px; }
-  .hero__demo { grid-column: 8 / -1; }
-  @media (max-width: 1023px) {
-    .hero__copy, .hero__demo { grid-column: 1 / -1; }
-    .hero__demo { max-width: 520px; }
-  }
+  <section class="ex" id="work" aria-labelledby="ex-h">
+    <div class="ex__list">
+      <h2 id="ex-h">Selected work</h2>
+      <p class="ex__lede">Two systems people use at work, and one build you can open yourself. <a class="ex__all" href={u('/work/')}>See all projects</a></p>
+      <div class="ex__tabs" data-ex-tabs>
+        {projects.map((p) => (
+          <a class="ex__tab" href={`#ex-panel-${p.key}`} id={`ex-tab-${p.key}`} data-project-tab={p.key} data-title={p.title}>
+            <span class="ex__t">{p.title}</span><span class="ex__m">{p.meta}</span>
+          </a>
+        ))}
+      </div>
+      <div class="ex__nav">
+        <button type="button" class="ex__btn" data-project-prev aria-label="Previous project">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="ex__btn" data-project-next aria-label="Next project">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <p class="ex__status" data-project-status aria-live="polite">Project 1 of {projects.length}: {projects[0].title}</p>
+      </div>
+    </div>
 
+    <div class="ex__stage" data-ex-stage data-rv>
+      <div class="ex__atmos" aria-hidden="true">{projects.map((_, i) => <div class:list={['ex__air', `ex__air--${i}`]} data-air={i}></div>)}</div>
+      <div class="ex__lights" aria-hidden="true">{projects.map((_, i) => <div class:list={['ex__light', `ex__light--${i}`, i === 0 && 'is-on']} data-light={i}></div>)}</div>
+      <div class="ex__panels" data-ex-rail>
+        {projects.map((p, i) => (
+          <div class:list={['ex__panel', i === 0 && 'is-active']} id={`ex-panel-${p.key}`} data-project-panel>
+            <figure class="ex__art">
+              {p.key === 'ac-shop' && (
+                <div class="art art-ac">
+                  <p class="sr-only">Illustration with sample data: on the staff desk, a payment proof waits for approval; in Messenger, the customer receives a receipt image with the card message on it.</p>
+                  <div class="art-ac__desk" aria-hidden="true">
+                    <p class="art__k">Staff desk: payment review</p>
+                    <p class="art-ac__row"><span>Order</span><b>Sample 0217</b></p>
+                    <p class="art-ac__row"><span>Fulfilment</span><b>Pickup, Saturday</b></p>
+                    <p class="art-ac__row"><span>Card</span><b>“Happy birthday, Ma”</b></p>
+                    <p class="art-ac__proof"><span>Payment proof</span><i></i></p>
+                    <p class="art-ac__acts"><span class="is-ok">Approve</span><span>Reject</span></p>
+                  </div>
+                  <div class="art-ac__msg" aria-hidden="true">
+                    <p class="art-ac__top"><i>AC</i><span>AC Shop of Flowers<small>Messenger</small></span></p>
+                    <p class="art-ac__bub">Payment confirmed. Here is your receipt.</p>
+                    <div class="art-ac__rcpt">
+                      <b>AC Shop of Flowers</b><span>Receipt</span>
+                      <p>Red roses bouquet</p><p>Pickup, Saturday</p><p class="art-ac__card">“Happy birthday, Ma”</p>
+                      <em>Paid</em>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {p.key === 'machica' && (
+                <div class="art art-mx">
+                  <p class="sr-only">Illustration with sample data: when staff update an insurance record, the system sends an email and an SMS about the change and adds it to a spreadsheet report.</p>
+                  <div class="art-mx__rec" aria-hidden="true">
+                    <p class="art__k">Insurance record</p>
+                    <dl><div><dt>Record</dt><dd>Sample 0142</dd></div><div><dt>Client</dt><dd>Sample client</dd></div><div><dt>Status</dt><dd class="is-chg">Updated</dd></div></dl>
+                    <p class="art-mx__by">Saved by staff</p>
+                  </div>
+                  <svg class="art-mx__lines" viewBox="0 0 56 190" aria-hidden="true"><path d="M0 95 C 30 95, 26 30, 56 30 M0 95 H56 M0 95 C 30 95, 26 160, 56 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" /></svg>
+                  <div class="art-mx__out" aria-hidden="true">
+                    <div class="art-mx__mail"><p><span>To</span>sample@example.com</p><p><span>Subject</span>Record 0142 updated</p><p class="art-mx__body">Record 0142 changed status to Updated.</p></div>
+                    <p class="art-mx__sms"><span>SMS</span>Record 0142: status Updated.</p>
+                    <table class="art-mx__sheet"><thead><tr><th>Record</th><th>Status</th><th>Changed</th></tr></thead>
+                      <tbody><tr><td>0141</td><td>Active</td><td>May 09</td></tr><tr class="is-new"><td>0142</td><td>Updated</td><td>May 12</td></tr></tbody></table>
+                  </div>
+                </div>
+              )}
+              {p.key === 'deskflow' && desk.shot && (
+                <img src={u(desk.shot.src)} alt={desk.shot.alt} width="1440" height="900" loading="lazy" decoding="async" />
+              )}
+              <figcaption class="ex__label">{p.label}</figcaption>
+            </figure>
+            <div class="ex__cap">
+              <div>
+                <h3>{p.title}</h3>
+                <p class="ex__meta">{p.meta}</p>
+                <ul class="ex__chips">{p.chips.map((c) => <li>{c}</li>)}</ul>
+                <p class="ex__sum">{p.summary}</p>
+              </div>
+              <div class="ex__links">
+                {p.links.map((l) => (
+                  <p><a class="ex__link" href={l.href}>{l.label}</a>{'note' in l && l.note && <small>{l.note}</small>}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  /* Rail */
-  .rail__title { grid-column: 1 / span 7; }
-  .rail__hint { grid-column: 9 / -1; align-self: end; }
-  @media (max-width: 1023px) { .rail__title, .rail__hint { grid-column: 1 / -1; } .rail__hint { margin-top: 10px; } }
+  <section class="process" id="process" aria-labelledby="pr-h">
+    <div class="process__head">
+      <h2 id="pr-h">How I build a system</h2>
+      <p>Six steps, each from a project where it happened.</p>
+      <span class="process__label">Illustration, sample data</span>
+    </div>
+    <div class="stepper stepper--process" data-process-stepper hidden>
+      {process.map((s, i) => <button type="button" class="stepper__b" id={`ps-${i}`}><span class="stepper__n">{i + 1}</span><span class="stepper__k">{s.k}</span></button>)}
+    </div>
+    <ol class="track" data-process data-rv>
+      {process.map((s, i) => (
+        <li class="track__step" id={`pstep-${i}`} data-rv style={`--d:${i * 170}ms`}>
+          <span class="track__n" aria-hidden="true">{i + 1}</span>
+          <div class="track__body" id={`pbody-${i}`}>
+          <h3>{s.t}</h3>
+          <p>{s.p}</p>
+          <div class:list={['artefact', `artefact--${s.art}`]} data-artefact aria-hidden="true">
+            {s.art === 'chat' && <><span class="a-k">Messenger</span><span class="a-bub">Roses for Saturday pickup?</span></>}
+            {s.art === 'table' && <><span class="a-k">records</span><span class="a-row"><b>id</b><b>client</b><b>status</b></span><span class="a-row"><i>0142</i><i>Sample</i><i>Updated</i></span></>}
+            {s.art === 'agent' && <><span class="a-k">agent</span><code>search_catalog("roses")</code><code class="a-ok">2 available for Saturday</code></>}
+            {s.art === 'fanout' && <><span class="a-k">record 0142 changed</span><span class="a-chips"><span>Email</span><span>SMS</span><span>Sheet</span></span></>}
+            {s.art === 'tests' && <><span class="a-k">test areas</span><span class="a-list"><span>sign-in</span><span>orders</span><span>payments</span><span>QR routing</span><span>agent</span></span></>}
+            {s.art === 'live' && <><span class="a-stamp">Live</span><span class="a-k">Oct 2026 – present</span></>}
+          </div>
+          <a class="track__proj" href={u(`/work/${s.slug}/`)}>{projectTitle[s.slug]}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
 
-  /* Time card */
-  .card { align-items: start; row-gap: 40px; }
-  .card__head { grid-column: 1 / span 5; }
-  .card__p { margin: 18px 0 14px; color: #33363C; max-width: 40ch; }
-  .card__wrap { grid-column: 7 / -1; }
-  @media (max-width: 1023px) { .card__head, .card__wrap { grid-column: 1 / -1; } }
+  <section class="about" id="about" aria-labelledby="ab-h" data-rv>
+    <figure class="about__portrait">
+      <picture>
+        <source type="image/avif" srcset={`${img('portrait-bust-420.avif')} 420w, ${img('portrait-bust-640.avif')} 640w`} sizes="(min-width: 1024px) 34vw, 80vw" />
+        <img src={img('portrait-bust-640.webp')} srcset={`${img('portrait-bust-420.webp')} 420w, ${img('portrait-bust-640.webp')} 640w`} sizes="(min-width: 1024px) 34vw, 80vw"
+          alt="Brian Kyle Salor, head and shoulders, in a cream barong" width="640" height="678" loading="lazy" decoding="async" />
+      </picture>
+    </figure>
+    <div class="about__text">
+      <h2 id="ab-h">Software developer, based in Taguig.</h2>
+      <p class="about__lede">I build the backend and integrations a small business runs on: data models, APIs, Messenger, email and SMS automation, and AI agents that answer from the business’s own information.</p>
+      <div class="stepper stepper--path" data-path-stepper hidden>
+        {chapter.map((c, i) => <button type="button" class="stepper__b" id={`ch-${i}`}><span class="stepper__k">{c}</span></button>)}
+      </div>
+      <ol class="path" data-path>
+        {path.map((e, k) => (
+          <li class:list={['path__item', (e as { now?: boolean }).now && 'is-now']} id={`chap-${k}`} style={`--d:${180 + k * 50}ms`}>
+            <div class="path__body" id={`cbody-${k}`}><span class="path__when">{e.when}</span>
+            <span class="path__what"><b>{e.title}</b><span>{e.note}</span></span></div>
+          </li>
+        ))}
+      </ol>
+      <p class="about__creds">Also: TESDA Computer Systems Servicing NC II. <a href={u('/about/')}>The full story and certificates</a></p>
+      <p class="about__acts"><a class="btn btn--amber" href={cv} download>Download CV</a><a class="btn btn--glass" href="#contact" data-intent="Hiring">Write to me</a></p>
+    </div>
+  </section>
 
-  /* Note (contact) */
-  .note { align-items: center; row-gap: 48px; }
-  .note__head { grid-column: 1 / span 5; }
-  .note__p { margin-top: 16px; color: var(--on-ink-mute); max-width: 38ch; }
-  .note__p a { color: var(--on-ink); text-underline-offset: 3px; overflow-wrap: anywhere; display: inline-block; padding-block: 2px; }
-  .note__ctas { margin-top: 28px; }
-  .note :focus-visible { outline-color: var(--carbon-wash); }
-  .pad { grid-column: 7 / -1; background: var(--slip); color: var(--ink); border-radius: var(--r-paper); padding: clamp(22px, 2.6vw, 34px); transform: rotate(.8deg); filter: var(--paper-shadow); }
-  .pad :focus-visible { outline-color: var(--carbon); }
-  .pad__top { font-size: var(--t-small); color: var(--grey); padding-bottom: 12px; border-bottom: 2px dashed #B6B8BF; }
-  .pad__q { margin-top: 18px; font-size: 17px; }
-  .pad__lines { list-style: none; margin-top: 6px; }
-  .pad__lines a { display: block; padding: 16px 0 12px; border-bottom: 1px solid #C9CBD1; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); font-weight: 700; letter-spacing: -.015em; color: var(--carbon); text-decoration: none; }
-  @media (hover: hover) and (pointer: fine) { .pad__lines a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; } }
-  @media (max-width: 1023px) { .note__head, .pad { grid-column: 1 / -1; } .pad { transform: none; } }
+  <section class="wwm" id="work-with-me" aria-labelledby="ww-h">
+    <div class="wwm__head">
+      <h2 id="ww-h">Less copy-paste. More of the shop running itself.</h2>
+      <p>Small projects that connect the tools you already use. Each one links to a system I have built.</p>
+    </div>
+    <ul class="offers" data-rv>
+      {offers.map((o, k) => (
+        <li data-offer style={`--d:${k * 110}ms`}><h3>{o.t}</h3><p>{o.p}</p>
+          <p class="offers__proof">As built for {o.proof.map(([n, h], k) => <>{k > 0 && ' and '}<a href={u(h)}>{n}</a></>)}</p></li>
+      ))}
+    </ul>
+    <div class="wwm__foot">
+      <a class="btn btn--amber" href="#contact" data-intent="Project">Start a project</a>
+      <p>No package prices. Every project is scoped in writing first. <a href={u('/work-with-me/')}>How a project runs</a>. Hiring instead? <a href={cv} download>Download the CV</a>.</p>
+    </div>
+  </section>
 
-  /* One-time arrivals (PORTFOLIO-006 Gate D): tickets hang onto the rail; spring via linear(), no fill, no hidden start state. */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-    .rail__tickets :global(.ticket.is-hung) { animation: rail-hang 320ms linear(0, .38 8%, .82 18%, 1.05 30%, 1.06 38%, 1.01 52%, .99 66%, 1); }
-  }
-  @keyframes rail-hang { from { transform: rotate(calc(var(--tilt) - 5deg)) translateY(-4px); } to { transform: rotate(var(--tilt)); } }
-</style>
+  <section class="contact" id="contact" aria-labelledby="ct-h" data-rv>
+    <div class="contact__lamp" aria-hidden="true"></div>
+    <div class="contact__side">
+      <h2 id="ct-h">Write to me.</h2>
+      <p class="contact__lede">Pick what you’re writing about and the form asks only what it needs.</p>
+      <div class="actions" data-actions>
+        <a class="act" href={`mailto:${person.email}`}><span class="act__i" set:html={ico(Mail)} /><span class="act__k">Email</span><span class="act__v">{person.email}</span></a>
+        <a class="act" href={cv} download><span class="act__i" set:html={ico(FileDown)} /><span class="act__k">CV</span><span class="act__v">Software Developer CV (PDF)</span></a>
+        <a class="act" href={person.linkedin} rel="me"><span class="act__i" set:html={ico(UserRound)} /><span class="act__k">LinkedIn</span><span class="act__v">linkedin.com/in/briankylesalor</span></a>
+        <a class="act" href={person.github} rel="me"><span class="act__i"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={siGithub.path} fill={iconFill('siGithub')} /></svg></span><span class="act__k">GitHub</span><span class="act__v">github.com/Brian-K05</span></a>
+        <a class="act" href={person.onlinejobs} rel="me"><span class="act__i" set:html={ico(ExternalLink)} /><span class="act__k">OnlineJobs</span><span class="act__v">OnlineJobs profile</span></a>
+        <button class="act act--write" type="button" data-write data-intent-open="Hiring" aria-haspopup="dialog"><span class="act__i" set:html={ico(PenLine)} /><span class="act__k">Write a note</span><span class="act__v">Hiring or a project</span></button>
+      </div>
+    </div>
+    <dialog class="sheet" data-sheet aria-labelledby="sheet-h">
+      <div class="sheet__bar"><h3 id="sheet-h">Write a note</h3><button class="sheet__x" type="button" data-sheet-close aria-label="Close"><span set:html={ico(X)} /></button></div>
+      <div class="sheet__body" data-sheet-body></div>
+    </dialog>
+    <div class="contact__form" data-form-home>
+    <form class="note" action="https://formsubmit.co/f8449c711869699f8781e5337dc66716" method="POST" novalidate data-form>
+      <input type="hidden" name="_subject" value="Portfolio enquiry" data-subject />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value={next} />
+      <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <fieldset class="paths">
+        <legend>I’m writing about</legend>
+        <label class="path-opt"><input type="radio" name="intent" value="Hiring" checked /><span><b>A role I’m hiring for</b><small>Company, role and a short note</small></span></label>
+        <label class="path-opt"><input type="radio" name="intent" value="Project" /><span><b>A project for my business</b><small>What you want to change, and when</small></span></label>
+      </fieldset>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" /><p class="err" id="e-name" hidden>Please enter your name.</p></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" /><p class="err" id="e-email" hidden>Enter a full email address, like name@company.com.</p></div>
+      <div class="field when-hiring"><label for="f-company">Company and role <span class="opt">(optional)</span></label><input id="f-company" name="company_role" autocomplete="organization" /></div>
+      <div class="field when-project"><label for="f-scope">Budget and timeline <span class="opt">(optional)</span></label><input id="f-scope" name="budget_timeline" /></div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg" hidden>Please add a short message.</p></div>
+      <div class="note__send">
+        <button class="btn btn--amber" type="submit">Send note</button>
+        <p>Your note goes through Formsubmit, a third-party form service, to my Gmail inbox. This website has no database and does not store it.</p>
+      </div>
+    </form>
+    </div>
+  </section>
+
+  <nav class="tabbar" data-tabbar aria-label="Sections" slot="footer">
+    <span class="tabbar__ind" data-tab-ind aria-hidden="true"></span>
+    <a href="#main" data-tab="home"><span class="tabbar__i" set:html={ico(House)} /><span>Home</span></a>
+    <a href="#work" data-tab="work"><span class="tabbar__i" set:html={ico(BriefcaseBusiness)} /><span>Work</span></a>
+    <a href="#caps" data-tab="skills"><span class="tabbar__i" set:html={ico(Layers)} /><span>Skills</span></a>
+    <a href="#contact" data-tab="contact"><span class="tabbar__i" set:html={ico(Mail)} /><span>Contact</span></a>
+  </nav>
+  <footer class="foot" slot="footer">
+    <ul class="foot__links">
+      <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+      <li><a href={person.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={person.onlinejobs} rel="me">OnlineJobs</a></li>
+      <li><a href={person.github} rel="me">GitHub</a></li>
+      <li><a href={u('/' + person.cvGeneral)} download>General CV, for roles outside IT</a></li>
+    </ul>
+    <p class="foot__note">© 2026 {person.name}, {person.location}. The workspace scene is digital artwork; private projects appear as labelled illustrations. <a href={person.repo}>Source on GitHub</a></p>
+  </footer>
+</Noir>
 
 <script>
-  /* Arrivals play once, triggered just before the element scrolls into view (so the start pose is never seen still). */
-  const arrive = (sel: string, cls: string, desktopOnly: boolean) => {
-    if (desktopOnly && !matchMedia('(min-width: 1024px)').matches) return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      (e.target as HTMLElement).classList.add(cls); io.unobserve(e.target);
-    }), { rootMargin: '0px 0px 15% 0px' });
-    document.querySelectorAll(sel).forEach((el) => io.observe(el));
-  };
-  arrive('.rail__tickets .ticket', 'is-hung', true);
-  arrive('.timecard .timecard__stamp', 'is-landed', false);
+  import '../scripts/noir.ts';
 </script>
