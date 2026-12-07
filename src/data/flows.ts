@@ -60,7 +60,7 @@ export const flows: Record<string, Flow> = {
       ['TensorFlow Lite', 'on the device'],
       ['Letter', 'A to Z']
     ],
-    foot: 'Kotlin, Android. In progress.'
+    foot: 'Kotlin, Android.'
   },
   csjs: {
     title: 'Learning platform',

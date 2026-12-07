@@ -29,6 +29,7 @@ CSS = """
 
 HEADER = """    <h1>Brian Kyle L. Salor</h1>
     <p class="headline">{headline}</p>
+    <p class="contact"><strong>Available immediately</strong> for full-time roles | Onsite, hybrid or remote</p>
     <p class="contact">Taguig City, Philippines | +63 970 540 6985 | <a href="mailto:briankylesalor02@gmail.com">briankylesalor02@gmail.com</a></p>
     <p class="contact"><a href="https://brian-k05.github.io/Portfolio">brian-k05.github.io/Portfolio</a> | <a href="https://www.linkedin.com/in/briankylesalor">linkedin.com/in/briankylesalor</a> | <a href="https://github.com/Brian-K05">github.com/Brian-K05</a></p>
 """
@@ -46,8 +47,8 @@ MACHICA_LEAD = "Led feature design and development of an insurance workflow syst
 MACHICA_BUILD = "Built most of the backend: REST APIs, authentication, the Supabase data model, a data-management module, and Edge Functions; also contributed to the frontend."
 MACHICA_SUPPORT = "Provided desktop and printer technical support."
 FREELANCE = [
-    ("AC Shop of Flowers | October 2026 – Present", "Built and maintain a live point-of-sale and Messenger automation system for a flower shop, used daily by the owner and staff: orders, inventory, payment review, and a Claude agent in a Supabase Edge Function (React, TypeScript, Supabase, Vercel)."),
-    ("Sign2Text | April 2026 – Present", "Developed a Kotlin Android application for ASL alphabet recognition using camera-based hand landmark processing, MediaPipe, and on-device TensorFlow Lite inference."),
+    ("AC Shop of Flowers | October 2026 – November 2026", "Built a live point-of-sale and Messenger automation system for a flower shop, used daily by the owner and staff: orders, inventory, payment review, and a Claude agent in a Supabase Edge Function (React, TypeScript, Supabase, Vercel)."),
+    ("Sign2Text | 2026", "Developed a Kotlin Android application for ASL alphabet recognition using camera-based hand landmark processing, MediaPipe, and on-device TensorFlow Lite inference."),
     ("Towards Safety | February 2026 – October 2026", "Developed React and Expo applications for emergency reporting and response, integrating Supabase authentication, role-based access, real-time incident updates, GPS, and notifications."),
     ("CSJS Learning Platform | April 2026 – July 2026", "Developed a Grade 7–10 learning platform for Colegio de San Juan Samar using React, Vite, and Supabase: lessons, quizzes, rankings, authentication, and teacher administration."),
 ]
@@ -70,7 +71,7 @@ def skills(rows):
 
 
 def freelance():
-    out = '    <p class="role">Freelance Software Developer</p>\n    <p class="meta">Independent developer on each project | February 2026 – Present</p>\n'
+    out = '    <p class="role">Client and Independent Projects</p>\n    <p class="meta">Independent developer on each project | February 2026 – November 2026</p>\n'
     for title, bullet in FREELANCE:
         out += f'    <p class="proj">{title}</p>\n' + li([bullet])
     return out
@@ -124,7 +125,7 @@ DEV = page(
 
 # General entry-level: IT graduate for support, admin, data, and operations roles (including non-IT).
 GEN_BODY = """    <h2>Professional Summary</h2>
-    <p>Information Technology graduate (BSIT, June 2026) with a 486-hour internship, hands-on technical support experience, and practical office tools. Provided desktop and printer support, led the build of an insurance workflow system used by office staff, and worked on a startup customer-chat platform. Available for onsite, hybrid, or remote work. English: strongest in writing, conversational in speaking.</p>
+    <p>Information Technology graduate (BSIT, June 2026) with a 486-hour internship, hands-on technical support experience, and practical office tools. Provided desktop and printer support, led the build of an insurance workflow system used by office staff, and worked on a startup customer-chat platform. English: strongest in writing, conversational in speaking.</p>
 
     <h2>Skills</h2>
     <p class="skill"><strong>Technical Support:</strong> Desktop and printer support, troubleshooting, system servicing (TESDA CSS NC II)</p>
@@ -147,9 +148,9 @@ GEN_BODY = """    <h2>Professional Summary</h2>
         <li>Worked in a multi-developer team: debugging, testing, and delivering assigned features.</li>
     </ul>
     <p class="role">Independent Developer</p>
-    <p class="meta">February 2026 – Present</p>
+    <p class="meta">February 2026 – November 2026</p>
     <ul>
-        <li>Built and maintain a live point-of-sale and Messenger ordering system for AC Shop of Flowers, used daily by the owner and staff.</li>
+        <li>Built a live point-of-sale and Messenger ordering system for AC Shop of Flowers, used daily by the owner and staff.</li>
         <li>Also built an Android sign-language recognition app, an emergency reporting app, and a school learning platform on my own.</li>
     </ul>
 

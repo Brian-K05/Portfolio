@@ -49,7 +49,7 @@ export const cases: Case[] = [
       "The Messenger webhook checks Meta's request signature (HMAC SHA-256) and rejects any message that is unsigned or does not match.",
       'Messaging credentials stay outside the repository; a written handover moved the system to fresh production projects.'
     ],
-    outcome: ['Live since handover and used daily by the shop owner and staff (October 2026 – present).'],
+    outcome: ['Live since October 2026 and used daily by the shop owner and staff.'],
     notClaimed: ['Order volumes, revenue or time saved.', 'Screenshots: the live desk holds real customer data, so it is shown as a flow only.']
   },
   {
@@ -123,7 +123,7 @@ export const cases: Case[] = [
     role: 'Independent developer',
     team: 'Built on my own',
     stack: ['Kotlin', 'Android', 'MediaPipe', 'TensorFlow Lite'],
-    statusLine: 'In progress since April 2026.',
+    statusLine: 'Finished in 2026.',
     did: 'I am building a Kotlin Android app that reads hand signs from the camera with MediaPipe and classifies them on the phone with a TensorFlow Lite model.',
     problem: 'The goal: read the ASL alphabet from a phone camera, with the model running on the device.',
     built: [
@@ -132,7 +132,7 @@ export const cases: Case[] = [
     ],
     pieces: ['MediaPipe hand landmarks are classified by a TensorFlow Lite model that runs on the phone.'],
     reliability: [],
-    outcome: ['In progress since April 2026. It reads single letters, A to Z.'],
+    outcome: ['Finished in 2026. It reads single letters, A to Z.'],
     notClaimed: ['Accuracy figures, a public release or full sign-language translation (letters only).']
   },
   {
