@@ -325,14 +325,14 @@ function tabTrack() {
 }
 addEventListener('scroll', () => { if (!tabRAF) tabRAF = requestAnimationFrame(tabTrack); }, { passive: true });
 tabRAF = requestAnimationFrame(tabTrack);
-/* Tab links: a smooth glide to the scene (instant under reduced motion), a real history entry, focus moved to the scene.
+/* Tab links: a smooth glide to the scene on a tap (instant from the keyboard and under reduced motion), a real history entry, focus moved to the scene.
    Page-wide scroll-behavior stays off so keyboard focus scrolling is instant. */
 tabLinks.forEach((a) => a.addEventListener('click', (e) => {
   const target = document.querySelector<HTMLElement>(a.getAttribute('href')!);
   if (!target) return;
   e.preventDefault();
   if (location.hash !== a.hash) history.pushState(null, '', a.hash);
-  target.scrollIntoView({ behavior: motionOK ? 'smooth' : ('instant' as ScrollBehavior), block: 'start' });
+  target.scrollIntoView({ behavior: motionOK && how(e) === 'pointer' ? 'smooth' : ('instant' as ScrollBehavior), block: 'start' }); // keyboard: instant
   if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
 }));

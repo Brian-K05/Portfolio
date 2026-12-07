@@ -28,7 +28,7 @@
     transition: transform 240ms var(--ease-out), opacity 200ms var(--ease-out); }
   .tabbar a { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; border-radius: 16px;
     color: var(--mist); font: 500 .78125rem/1 var(--sans); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 140ms var(--ease-out), color 160ms ease; }
-  .tabbar a:active { transform: scale(.94); }
+  .tabbar a:active { transform: scale(.96); }
   .tabbar a[aria-current] { color: var(--ivory); }
   .tabbar a[aria-current] .tabbar__i { color: var(--amber); }
   .tabbar__i { display: grid; transition: color 160ms ease; }
@@ -36,7 +36,7 @@
   .tabbar a:focus-visible { outline: 2px solid var(--amber); outline-offset: -3px; }
   .tabbar__ind { position: absolute; z-index: 0; top: 6px; left: 6px; width: calc((100% - 12px) / 4); height: calc(100% - 12px); border-radius: 16px; opacity: 0;
     background: radial-gradient(80% 90% at 50% 0%, rgb(227 154 76 / .24), transparent 72%), rgb(233 220 203 / .05); box-shadow: inset 0 1px 0 rgb(227 154 76 / .55);
-    transition: transform 300ms var(--ease-out), opacity 200ms ease; }
+    transition: transform 240ms var(--ease-out), opacity 200ms ease; }
   .tabbar__ind.is-on { opacity: 1; }
   html.sheet-open .tabbar, html.typing .tabbar { transform: translate(-50%, 150%); opacity: 0; visibility: hidden; transition: transform 200ms var(--ease-out), opacity 160ms ease, visibility 0s linear 200ms; }
   /* header: the bar carries the sections; Menu keeps every scene, About included (MOBILE-DEC-002) */
@@ -73,8 +73,8 @@
   .node__t { display: none; }
   .node:active { transform: scale(.96); }
   .rail { display: block; margin: 0 calc(100% / 12); }
-  .rail__fill { transition: transform 380ms var(--ease-in-out); }
-  .rail__packet { transition: transform 380ms var(--ease-in-out), opacity 200ms ease; }
+  .rail__fill { transition: transform 300ms var(--ease-in-out); }
+  .rail__packet { transition: transform 300ms var(--ease-in-out), opacity 200ms ease; }
   .screen__body { grid-template-columns: 1fr; gap: 12px; }
   .js .bub:not(.is-stage) { display: none; }
   .js .bub.is-stage { animation: bub-in 260ms var(--ease-out) both; }
@@ -181,7 +181,7 @@
   .stepper--process { justify-content: space-between; margin-top: 22px; }
   .stepper--process::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 16px; height: 1px; background: linear-gradient(90deg, rgb(227 154 76 / .25), var(--amber) 50%, rgb(227 154 76 / .25)); }
   .stepper__b { position: relative; flex: 1 1 0; min-width: 44px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 64px; font: 500 .75rem/1.15 var(--sans); color: var(--mist); text-align: center; }
-  .stepper__b:active .stepper__n { transform: scale(.92); }
+  .stepper__b:active .stepper__n { transform: scale(.96); }
   .stepper__n { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--night); border: 1px solid rgb(227 154 76 / .35); color: var(--mist); font: 500 13px var(--mono);
     transition: transform 200ms var(--ease-out), border-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
   .stepper__b.is-done .stepper__n { border-color: rgb(227 154 76 / .8); color: var(--ivory); }
@@ -237,7 +237,7 @@
   .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
   .act { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto; column-gap: 12px; align-items: center; min-height: 60px; padding: 10px 12px; border: 1px solid rgb(233 220 203 / .12); border-radius: 16px;
     background: rgb(233 220 203 / .04); text-align: left; transition: transform 140ms var(--ease-out); }
-  .act:active { transform: scale(.97); }
+  .act:active { transform: scale(.96); }
   .act__i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgb(227 154 76 / .12); color: var(--amber); }
   .act__i svg { width: 20px; height: 20px; }
   .act__k { font: 600 .9375rem/1.2 var(--sans); color: var(--ivory); }
@@ -258,7 +258,7 @@
   .sheet__bar h3 { font: 600 1.125rem var(--sans); }
   .sheet__x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--ivory); }
   .sheet__x svg { width: 22px; height: 22px; }
-  .sheet__x:active { transform: scale(.94); }
+  .sheet__x:active { transform: scale(.96); }
   .sheet__body { overflow-y: auto; overscroll-behavior: contain; padding: 6px 20px 20px; }
   .sheet .note { border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; }
   .paths { grid-template-columns: 1fr; }
@@ -285,8 +285,8 @@
   .hero__ctas { margin-top: 18px; gap: 10px; }
   .hero__ctas .btn { min-height: 48px; padding: 0 20px; flex: 1 1 auto; }
   @media (prefers-reduced-motion: no-preference) {
-    .js .hero__portrait::before { animation: lamp-warm 1400ms var(--ease-out) both; }
-    .js .hero__portrait img { animation: settle 1600ms var(--ease-out) both; }
+    .js .hero__portrait::before { animation: lamp-warm 600ms var(--ease-out) both; }
+    .js .hero__portrait img { animation: settle 600ms var(--ease-out) both; } /* rule 4: the hero has landed by 600ms */
   }
 }
 
@@ -382,3 +382,7 @@
   .stepper__b[aria-selected="true"] .stepper__n { border: 3px solid Highlight; }
   .rail__fill, .rail__packet::before { forced-color-adjust: none; background: Highlight; box-shadow: none; }
 }
+
+/* Keyboard-started changes are instant (html.kbd from noir-shell.ts): the flow stations, rail and packet, the stage's messages, a tool's disclosure. */
+html.kbd .rail__fill, html.kbd .rail__packet, html.kbd .node { transition: none; }
+html.kbd.js .bub.is-stage, html.kbd.js [data-tool].is-open .tools__at { animation: none; }

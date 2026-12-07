@@ -33,7 +33,7 @@ import { person } from '../../data/work';
         <ul class="build__pts" data-points>{b.points.map((p) => <li>{p}</li>)}</ul>
         <p class="build__links">
           {b.live && <a class="btn btn--amber" href={b.live} rel="noopener">Open the live demo<span class="sr-only"> (opens DeskFlow on Render)</span></a>}
-          <a class="btn btn--glass" href={b.source} rel="noopener">Source on GitHub</a>
+          <a class="btn btn--glass" href={b.source} rel="noopener">Source on GitHub<span class="sr-only"> for {b.name}</span></a>
         </p>
         {b.live && <p class="build__warn">Free hosting: the first load after a quiet spell can take about a minute.</p>}
       </div>

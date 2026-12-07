@@ -26,6 +26,11 @@ if (menuBtn && menu) {
   document.addEventListener('click', (e) => { if (!menu.hidden && !(e.target as HTMLElement).closest('[data-menu], [data-menu-button]')) setMenu(false); });
 }
 
+/* ---------- Input modality: keyboard-started state changes are instant (motion-interaction rule 5; review-animations
+   standard 2). html.kbd is set by any key and cleared by the next pointer press; CSS drops the transitions under it. */
+document.addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) root.classList.add('kbd'); }, true);
+document.addEventListener('pointerdown', () => root.classList.remove('kbd'), true);
+
 /* ---------- Tab bar: virtual keyboard and focus ---------- */
 const typingField = (el: Element | null) => !!el && (el as HTMLElement).matches?.('input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]), textarea');
 document.addEventListener('focusin', (e) => { if (typingField(e.target as Element)) root.classList.add('typing'); });
