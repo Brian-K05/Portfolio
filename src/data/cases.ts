@@ -84,20 +84,20 @@ export const cases: Case[] = [
   {
     slug: 'machica',
     role: 'IT Intern, software development and technical support',
-    team: 'Led feature design and development with one co-intern',
+    team: 'Led research, development and implementation in a two-person intern team (me and one co-intern)',
     stack: ['Node.js', 'REST APIs', 'Supabase', 'Edge Functions', 'Gmail SMTP', 'Semaphore SMS', 'Excel reporting'],
-    statusLine: 'Used by staff at the end of the internship. No public URL; the company owns the system.',
-    did: 'With one co-intern, I led feature design and development, and built most of the backend: REST APIs, authentication, the Supabase data model, and the email, SMS and spreadsheet automation.',
+    statusLine: 'Still in use by three staff in the Maxin department. No public URL; the company owns the system.',
+    did: 'I led research, development and implementation in a two-person intern team, and built most of the backend: REST APIs, authentication, the Supabase data model, and the email, SMS and spreadsheet automation.',
     problem: 'The Maxin department of Machica Firm handled insurance records through slow, manual steps, and updates went out only when someone sent them.',
     built: [
-      'Led feature design and development of the Maxin Insurance Data Management System, a data management and process automation system for the Maxin department of Machica Firm, with one co-intern.',
+      'Led research, development and implementation of the Maxin Insurance Data Management System, a data management and process automation system for the Maxin department of Machica Firm, in a two-person intern team.',
       'Built most of the backend: REST APIs, authentication, the Supabase data model, a data-management module with CRUD for insurance records, and Edge Functions.',
       'Email, SMS and spreadsheet automation (Gmail SMTP, Semaphore SMS, Excel reporting and document generation), so routine updates no longer depended on manual steps.',
       'Contributed to the frontend.'
     ],
     pieces: ['Supabase for authentication and data, with Edge Functions for server-side tasks.', 'Notifications and reports triggered from the records themselves.'],
     reliability: ['Deployed, tested and maintained the live system over the 486-hour internship.', 'Also provided office desktop and printer support.'],
-    outcome: ['Leadership approved the deployment.', 'Three staff members were using it when the internship ended (candidate-stated).'],
+    outcome: ['Leadership approved the deployment.', 'Still in use by three staff in the Maxin department (candidate-stated, December 2026).'],
     notClaimed: ['Time saved, error rates or other metrics.', 'Screenshots: the live system belongs to the company.']
   },
   {

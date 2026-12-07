@@ -36,7 +36,7 @@ export const bench: Bench[] = [
     tab: 'Maxin',
     rel: 'Internship, Machica Firm',
     title: 'One record through Maxin, Machica Firm',
-    note: 'Led with one co-intern during my internship. Shown as a flow; the company owns the system.',
+    note: 'I led its two-person intern team. Still in use by three staff; the company owns the system.',
     short: ['Record', 'Saved', 'Trigger', 'Email, SMS', 'Reports'],
     steps: [
       { title: 'Staff add or update an insurance record', plain: 'Office staff enter the record in the data-management module.', tech: 'CRUD for insurance records; sign-in with Supabase Auth.' },
