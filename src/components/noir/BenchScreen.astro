@@ -1,0 +1,70 @@
+---
+/**
+ * The homepage workbench (PORTFOLIO-008): the monitor at the end of the camera push shows several of Brian's systems.
+ * A tablist picks the project; each pane is one flow (labelled illustration). Copy: src/data/bench.ts (restates cases.ts).
+ * No-JS: the tabs hide and every flow reads as a list. Scripts: noir.ts ("System flow").
+ */
+import { bench } from '../../data/bench';
+import { flows } from '../../data/flows';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="screen screen--bench" data-screen>
+  <div class="screen__bar">
+    <h2 id="sys-h" class="screen__title">Systems I've built</h2>
+    <span class="screen__label">Illustration, sample data</span>
+  </div>
+  <div class="bench__tabs" role="tablist" aria-label="Projects" data-bench-tabs>
+    {bench.map((p, i) => (
+      <button type="button" role="tab" class="bench__tab" id={`bt-${p.key}`} aria-controls={`bp-${p.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'} data-bench-tab={i}>
+        <span class="bench__t">{p.tab}</span><span class="bench__r">{p.rel}</span>
+      </button>
+    ))}
+  </div>
+  {bench.map((p, pi) => (
+    <div class:list={['bench__pane', pi === 0 && 'is-active']} role="tabpanel" id={`bp-${p.key}`} aria-labelledby={`bt-${p.key}`} data-bench-pane={pi} tabindex="-1" style={`--n:${p.steps.length}`}>
+      <div class="bench__head">
+        <h3 class="bench__h">{p.title}</h3>
+        <p class="bench__note">{p.note} <a href={base + p.href}>Read the case study<span class="sr-only">: {p.tab}</span></a></p>
+      </div>
+      <ol class="flow">
+        {p.steps.map((s, i) => (
+          <li><button class="node" type="button" data-node={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`nd-${p.key}`}>
+            <span class="node__n">{i + 1}</span><span class="node__k">{p.short[i]}</span><span class="node__t">{s.title}</span>
+          </button></li>
+        ))}
+      </ol>
+      <div class="rail" aria-hidden="true"><i class="rail__fill" data-rail></i><i class="rail__packet" data-packet></i></div>
+      <div class="screen__body">
+        {p.chat && (
+          <div class="chat">
+            <p class="chat__top">Messenger, sample conversation</p>
+            {p.chat.map((m) => (
+              <p class={`bub bub--${m.from}`} data-bubble={m.s}>
+                <span>{m.t}</span>{m.qr && <i class="bub__qr" aria-hidden="true"></i>}{m.rc && <i class="bub__rc" aria-hidden="true"></i>}
+              </p>
+            ))}
+          </div>
+        )}
+        {!p.chat && p.flow && flows[p.flow] && (
+          <div class="bench__path">
+            <p class="chat__top">How it fits together</p>
+            <ol>{flows[p.flow].lines.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol>
+            <p class="bench__foot">{flows[p.flow].foot}</p>
+          </div>
+        )}
+        <div class="detail" id={`nd-${p.key}`} data-node-detail>
+          {p.steps.map((s, i) => (
+            <div class:list={['detail__item', i === 0 && 'is-sel']} data-detail-item={i}>
+              <p class="detail__k">Step {i + 1} of {p.steps.length}</p>
+              <h4>{s.title}</h4>
+              <p class="detail__plain">{s.plain}</p>
+              <p class="detail__tech">{s.tech}</p>
+            </div>
+          ))}
+          <p class="detail__hint">Choose any step to read what happens there.</p>
+        </div>
+      </div>
+    </div>
+  ))}
+  <div class="screen__glass" aria-hidden="true"></div>
+</div>

@@ -66,7 +66,7 @@
   .screen { max-width: 720px; padding: 18px 16px 16px; gap: 14px; border-radius: 18px; border-color: #26364D; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .9), 0 0 0 1px rgb(110 168 255 / .08), 0 0 90px -24px rgb(110 168 255 / .45); }
   .screen__bar { flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 12px; }
   .screen__title { font-size: 1.0625rem; }
-  html:not(.cine) .flow { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  html:not(.cine) .flow { grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 6px; }
   .node { min-height: 60px; padding: 8px 2px; align-items: center; justify-content: center; text-align: center; gap: 3px; border-radius: 12px; }
   .node__n { font-size: 13px; }
   .node__k { display: block; font: 500 .75rem/1.15 var(--sans); color: #C9D6E8; }
@@ -82,7 +82,7 @@
   .bub { max-width: 90%; font-size: .9375rem; }
   .bub--sys { font-size: .75rem; }
   .detail { padding: 16px; }
-  .detail h3 { margin-top: 6px; font-size: 1.1875rem; }
+  .detail h3, .detail h4 { margin-top: 6px; font-size: 1.1875rem; }
   .detail__plain { font-size: 1rem; }
   .detail__tech { font-size: .84375rem; margin-top: 12px; padding-top: 12px; }
   .detail__hint { padding-top: 12px; font-size: .8125rem; }
@@ -386,3 +386,18 @@
 /* Keyboard-started changes are instant (html.kbd from noir-shell.ts): the flow stations, rail and packet, the stage's messages, a tool's disclosure. */
 html.kbd .rail__fill, html.kbd .rail__packet, html.kbd .node { transition: none; }
 html.kbd.js .bub.is-stage, html.kbd.js [data-tool].is-open .tools__at { animation: none; }
+
+/* Workbench on phones and tablets (PORTFOLIO-008): the project tabs scroll sideways; the next one peeks */
+@media (max-width: 1199px) {
+  .bench__tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px; scroll-padding-inline: 16px; }
+  .bench__tabs::-webkit-scrollbar { display: none; }
+  .bench__tab { flex: 0 0 auto; min-height: 48px; padding: 7px 12px; }
+  .bench__t { font-size: .9375rem; }
+  .bench__r { font-size: .75rem; }
+  .bench__pane { gap: 12px; }
+  .bench__head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .bench__h { font-size: 1rem; }
+  .bench__note { font-size: .8125rem; }
+  .screen--bench .node { min-height: 60px; }
+  .bench__path { display: none; }
+}

@@ -43,7 +43,7 @@ APEXED = {
     "teamfull": "Contributed to a multi-developer team building an AI-assisted retail point-of-sale and Meta Messenger automation platform (still in development), across the Next.js/TypeScript frontend, Laravel API, and Supabase authentication.",
     "sched": "Built a Facebook Page post scheduler (scheduled publishing, retry, status polling); contributed to the Next.js/TypeScript frontend, Laravel API, and Supabase authentication.",
 }
-MACHICA_LEAD = "Led feature design and development of an insurance workflow system with one co-intern using Node.js and Supabase, integrating email, SMS, and spreadsheet automation; deployment was approved and three staff were using it at internship completion."
+MACHICA_LEAD = "Led feature design and development of the Maxin Insurance Data Management System (for Machica's Maxin department) with one co-intern using Node.js and Supabase, integrating email, SMS, and spreadsheet automation; deployment was approved and three staff were using it at internship completion."
 MACHICA_BUILD = "Built most of the backend: REST APIs, authentication, the Supabase data model, a data-management module, and Edge Functions; also contributed to the frontend."
 MACHICA_SUPPORT = "Provided desktop and printer technical support."
 FREELANCE = [
@@ -112,7 +112,7 @@ def page(title, headline, summary, skill_rows, apexed, machica, projects_h="Sele
 DEV = page(
     "Brian Kyle L. Salor — Software Developer",
     "Software Developer | Full-Stack, Backend &amp; AI Integration",
-    "Software Developer (BSIT, June 2026) building backends, integrations and AI automation. Sole developer of a live point-of-sale and Messenger system used daily by a flower shop; led an internship insurance workflow system with one co-intern; contributed to a startup Messenger and RAG platform.",
+    "Software Developer (BSIT, June 2026) building backends, integrations and AI automation. Sole developer of a live point-of-sale and Messenger system used daily by a flower shop; led the Maxin insurance data management system at Machica Firm with one co-intern; contributed to a startup Messenger and RAG platform.",
     [("Languages", "JavaScript, TypeScript, PHP, Python, Kotlin"),
      ("Web &amp; Backend", "React, Next.js, Node.js, Express, Laravel, REST APIs"),
      ("Mobile", "React Native, Expo, Android (Kotlin)"),
@@ -125,7 +125,7 @@ DEV = page(
 
 # General entry-level: IT graduate for support, admin, data, and operations roles (including non-IT).
 GEN_BODY = """    <h2>Professional Summary</h2>
-    <p>Information Technology graduate (BSIT, June 2026) with a 486-hour internship, hands-on technical support experience, and practical office tools. Provided desktop and printer support, led the build of an insurance workflow system used by office staff, and worked on a startup customer-chat platform. English: strongest in writing, conversational in speaking.</p>
+    <p>Information Technology graduate (BSIT, June 2026) with a 486-hour internship, hands-on technical support experience, and practical office tools. Provided desktop and printer support, led the build of the Maxin Insurance Data Management System used by office staff, and worked on a startup customer-chat platform. English: strongest in writing, conversational in speaking.</p>
 
     <h2>Skills</h2>
     <p class="skill"><strong>Technical Support:</strong> Desktop and printer support, troubleshooting, system servicing (TESDA CSS NC II)</p>
@@ -138,7 +138,7 @@ GEN_BODY = """    <h2>Professional Summary</h2>
     <p class="meta">Machica Firm, Inc. | February 2026 – May 2026 | 486 hours</p>
     <ul>
         <li>Provided desktop and printer technical support to office staff.</li>
-        <li>Led development of an insurance workflow system with one co-intern, including email, SMS, and spreadsheet automation; three staff members were using it at internship completion.</li>
+        <li>Led development of the Maxin Insurance Data Management System with one co-intern, including email, SMS, and spreadsheet automation; three staff members were using it at internship completion.</li>
         <li>Deployed, tested, and maintained the system over the internship.</li>
     </ul>
     <p class="role">Software Developer (Part-Time, Contract)</p>

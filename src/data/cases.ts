@@ -88,9 +88,9 @@ export const cases: Case[] = [
     stack: ['Node.js', 'REST APIs', 'Supabase', 'Edge Functions', 'Gmail SMTP', 'Semaphore SMS', 'Excel reporting'],
     statusLine: 'Used by staff at the end of the internship. No public URL; the company owns the system.',
     did: 'With one co-intern, I led feature design and development, and built most of the backend: REST APIs, authentication, the Supabase data model, and the email, SMS and spreadsheet automation.',
-    problem: 'The office handled insurance records through slow, manual steps, and updates went out only when someone sent them.',
+    problem: 'The Maxin department of Machica Firm handled insurance records through slow, manual steps, and updates went out only when someone sent them.',
     built: [
-      'Led feature design and development of an insurance data management and process automation system, with one co-intern.',
+      'Led feature design and development of the Maxin Insurance Data Management System, a data management and process automation system for the Maxin department of Machica Firm, with one co-intern.',
       'Built most of the backend: REST APIs, authentication, the Supabase data model, a data-management module with CRUD for insurance records, and Edge Functions.',
       'Email, SMS and spreadsheet automation (Gmail SMTP, Semaphore SMS, Excel reporting and document generation), so routine updates no longer depended on manual steps.',
       'Contributed to the frontend.'

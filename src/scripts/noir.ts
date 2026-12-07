@@ -81,17 +81,31 @@ const step = (d: number) => (e: MouseEvent) => ex.select((ex.index() + d + exTab
 $('[data-project-next]').addEventListener('click', step(1));
 $('[data-project-prev]').addEventListener('click', step(-1));
 
-/* ---------- System flow ---------- */
-const nodes = $$('[data-node]');
-const items = $$('[data-detail-item]');
-const bubbles = $$('[data-bubble]');
+/* ---------- System flow: the workbench (PORTFOLIO-008) ----------
+   One pane per project behind an APG tablist (automatic activation). The scene drives the selected pane's steps.
+   motion-interaction rule 5: a pointer switch crossfades the pane (200ms opacity); keyboard and reduced motion are instant. */
+const benchTabs = $$('[data-bench-tab]');
+const panes = $$('[data-bench-pane]');
+let pane = panes[0];
+let nodes: HTMLElement[] = [], items: HTMLElement[] = [], bubbles: HTMLElement[] = [];
+let rail!: HTMLElement, packet!: HTMLElement;
 let picked = -1, lit = -1, shown = 0;
+const bind = (p: HTMLElement) => {
+  pane = p;
+  nodes = $$('[data-node]', p); items = $$('[data-detail-item]', p); bubbles = $$('[data-bubble]', p);
+  rail = $('[data-rail]', p); packet = $('[data-packet]', p);
+  picked = -1; lit = -1;
+};
+bind(pane);
 const show = (i: number) => {
   shown = i;
   nodes.forEach((n, k) => n.setAttribute('aria-pressed', String(k === i)));
   items.forEach((d, k) => d.classList.toggle('is-sel', k === i));
 };
-nodes.forEach((n, i) => n.addEventListener('click', () => { picked = i; show(i); if (isCompact()) stageTo(i); }));
+panes.forEach((p) => $$('[data-node]', p).forEach((n, i) => n.addEventListener('click', () => {
+  if (p !== pane) return;
+  picked = i; show(i); if (isCompact()) stageTo(i);
+})));
 const setLit = (c: number, follow: boolean) => {
   if (c !== lit) {
     lit = c;
@@ -100,21 +114,44 @@ const setLit = (c: number, follow: boolean) => {
   }
   if (picked < 0 && follow) { const want = Math.max(0, c - 1); if (want !== shown) show(want); }
 };
+function selectBench(i: number, h: How) {
+  const next = panes[i];
+  if (!next || next === pane) return;
+  benchTabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+  pane.classList.remove('is-active', 'is-enter');
+  next.classList.add('is-active');
+  bind(next); show(0);
+  if (h === 'pointer' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    next.classList.add('is-enter');
+    next.addEventListener('animationend', () => next.classList.remove('is-enter'), { once: true });
+  }
+  if (isCompact()) stageTo(0);
+  else if (root.classList.contains('cine')) onProgress(progress);
+  else { rail.style.transform = ''; packet.style.transform = ''; packet.style.opacity = ''; setLit(nodes.length, false); }
+}
+benchTabs.forEach((t, i) => t.addEventListener('click', (e) => selectBench(i, how(e))));
+$('[data-bench-tabs]').addEventListener('keydown', (e) => {
+  const cur = benchTabs.indexOf(document.activeElement as HTMLElement);
+  if (cur < 0) return;
+  const n = benchTabs.length;
+  const j = e.key === 'ArrowRight' ? (cur + 1) % n : e.key === 'ArrowLeft' ? (cur - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+  if (j < 0) return;
+  e.preventDefault(); benchTabs[j].focus(); selectBench(j, 'key');
+});
 
 /* ---------- Camera push ---------- */
 const cam = (window as unknown as { __noirCam?: Cam }).__noirCam;
 const stage = $('[data-stage]');
 const hero = $('[data-hero]');
 const screenEl = $('[data-screen]');
-const rail = $('[data-rail]');
-const packet = $('[data-packet]');
 const T0 = 0.75, STEP = 0.04; // the flow lights over the last quarter: one step every 4% of the scene
 let progress = 0;
 
 function onProgress(p: number) {
   progress = p;
-  setLit(p < T0 ? 0 : Math.min(6, Math.floor((p - T0) / STEP + 1e-6) + 1), true);
-  const k = Math.min(1, Math.max(0, (p - T0) / (STEP * 5)));
+  const n = nodes.length;
+  setLit(p < T0 ? 0 : Math.min(n, Math.floor((p - T0) / STEP + 1e-6) + 1), true);
+  const k = Math.min(1, Math.max(0, (p - T0) / (STEP * (n - 1))));
   rail.style.transform = `scaleX(${k})`;
   packet.style.transform = `translateX(${k * 100}%)`;
   packet.style.opacity = k > 0 && k < 1 ? '1' : '0';
@@ -124,7 +161,7 @@ function staticState() {
   cam?.reset();
   rail.style.transform = ''; packet.style.transform = ''; packet.style.opacity = '';
   hero.classList.remove('is-gone');
-  setLit(6, false);
+  setLit(nodes.length, false);
 }
 /* 2.4.11: focus never lands on something the scene hides. Keyboard moves are instant. */
 const go = (p: number) => {

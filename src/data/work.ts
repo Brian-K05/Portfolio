@@ -44,12 +44,12 @@ export const work: Work[] = [
   },
   {
     slug: 'machica',
-    title: 'Machica Firm',
+    title: 'Maxin',
     kind: 'internship',
-    kindLabel: 'Internship',
+    kindLabel: 'Internship at Machica Firm',
     period: 'Feb – May 2026',
     status: ['Used by staff', 'No public URL'],
-    summary: 'An insurance workflow system I led with one co-intern. Three staff were using it when the internship ended.',
+    summary: 'The Maxin insurance data management system at Machica Firm, which I led with one co-intern. Three staff were using it when the internship ended.',
     stack: ['Node.js', 'Supabase', 'Email', 'SMS'],
     featured: true
   },
@@ -110,7 +110,7 @@ export const stack = ['Laravel', 'Node.js', 'TypeScript', 'React', 'Next.js', 'S
 
 export const path = [
   { when: '2022 – June 2026', title: 'BSIT, Leyte Normal University', note: 'Competence in Practicum Award' },
-  { when: 'Feb – May 2026', title: 'IT Intern, Machica Firm', note: 'Led an insurance workflow system with one co-intern, 486 hours' },
+  { when: 'Feb – May 2026', title: 'IT Intern, Machica Firm', note: 'Led the Maxin insurance data management system with one co-intern, 486 hours' },
   { when: 'Feb – Aug 2026', title: 'Software Developer, Apexed', note: 'Part-time contract alongside the internship and final semester. Messenger and RAG.' },
   { when: 'Feb – Oct 2026', title: 'Independent projects', note: 'Sign2Text, Towards Safety, CSJS' },
   { when: 'Oct – Nov 2026', title: 'AC Shop of Flowers', note: 'Sole developer of a live point of sale and Messenger automation, in daily use' },

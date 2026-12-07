@@ -4,11 +4,11 @@
  * Desktop: hero → camera push into the photographed monitor (live AC Shop flow) → capabilities → exhibition → process → about →
  * work with me → contact. Under 1200px: the compact "Lit app" (MOBILE-DEC-001..006). Title, description and Person JSON-LD
  * carried over from the PORTFOLIO-006 homepage (approved copy).
- * Facts: src/data/work.ts, cases.ts, steps.ts, capabilities.ts only. Illustrations are labelled (DEC-07).
+ * Facts: src/data/work.ts, cases.ts, steps.ts, bench.ts, capabilities.ts only. Illustrations are labelled (DEC-07).
  */
 import Noir from '../layouts/Noir.astro';
 import Icon from '../components/noir/Icon.astro';
-import FlowScreen from '../components/noir/FlowScreen.astro';
+import BenchScreen from '../components/noir/BenchScreen.astro';
 import Art from '../components/noir/Art.astro';
 import TabBar from '../components/noir/TabBar.astro';
 import SiteFooter from '../components/noir/SiteFooter.astro';
@@ -20,7 +20,6 @@ import { siGithub } from 'simple-icons';
 import { u } from '../lib/url';
 import { person, work, path } from '../data/work';
 import { builds } from '../data/cases';
-import { steps, chat } from '../data/steps';
 import { groups, projectTitle } from '../data/capabilities';
 
 const jsonLd = {
@@ -112,7 +111,7 @@ const iconsShown: Record<string, number> = { ai: 6, web: 6, data: 5, mobile: 4, 
         <ul class="hero__roles" data-enter style="--d:110ms;--rise:10px">
           <li>AI integration and automation</li><li>Backend and system integration</li><li>Web and mobile applications</li>
         </ul>
-        <p class="hero__fact" data-enter style="--d:190ms;--rise:8px"><b>Live since October 2026:</b> the point of sale and Messenger agent a Tacloban flower shop runs on every day. I built it alone.</p>
+        <p class="hero__fact" data-enter style="--d:190ms;--rise:8px"><b>Available now</b> for full-time roles and client projects. Recent work: a live point of sale for a flower shop, the Maxin insurance data system at Machica Firm, and a Messenger AI platform at Apexed.</p>
         <div class="hero__ctas" data-enter style="--d:190ms;--rise:8px">
           <a class="btn btn--amber" data-cta="cv" href={cv} download>Download CV</a>
           <a class="btn btn--glass" data-cta="work" href="#work">See the work</a>
@@ -132,7 +131,7 @@ const iconsShown: Record<string, number> = { ai: 6, web: 6, data: 5, mobile: 4, 
           </picture>
         </div>
         <div class="stage__glow" data-glow aria-hidden="true"></div>
-        <FlowScreen />
+        <BenchScreen />
         <div class="stage__shade" data-shade aria-hidden="true"></div>
         <div class="stage__vignette" aria-hidden="true"></div>
       </div>

@@ -9,7 +9,7 @@ export type Slug = 'ac-shop' | 'machica' | 'apexed' | 'towards-safety' | 'sign2t
 
 export const projectTitle: Record<Slug, string> = {
   'ac-shop': 'AC Shop of Flowers',
-  machica: 'Machica Firm',
+  machica: 'Maxin, Machica Firm',
   apexed: 'Apexed',
   'towards-safety': 'Towards Safety',
   sign2text: 'Sign2Text',
